@@ -216,6 +216,8 @@ body.rtl .timeline-item{border-left:none;border-right:3px solid var(--gold);bord
 body.rtl .pub-badge{align-self:flex-end}
 body.rtl .dropdown-text{text-align:right}
 body.rtl .dropdown-item:hover{transform:translateX(-3px)}
+body.rtl #about blockquote{border-left:none!important;border-right:3px solid var(--gold)!important}
+body.rtl #about ul{margin:10px 25px 15px 0!important}
 
 @media(max-width:920px){
   nav{padding:10px 16px;min-height:64px;height:64px;background:#07111f!important;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -830,7 +832,7 @@ Accéder au Dashboard →
 <section id="about">
   <div class="reveal">
     <div class="section-tag" data-i18n="about_tag">À propos</div>
-    <h2 class="section-title"><span data-i18n="about_title_1">Qui</span> <span class="gold" data-i18n="about_title_2">suis-je</span> ?</h2>
+    <h2 class="section-title"><span data-i18n="about_title_1">Qui</span> <span class="gold" data-i18n="about_title_2">suis-je</span> <span data-i18n="about_qmark">?</span></h2>
     <div class="divider"></div>
   </div>
   <div class="about-grid">
@@ -838,19 +840,19 @@ Accéder au Dashboard →
       <div class="about-img">NB</div>
       <div class="about-card">
         <h4 data-i18n="about_loc">📍 Localisation</h4>
-        <p style="color:var(--white-dim);margin:0;font-size:.92em">Kelaa Des Sraghna · Maroc</p>
+        <p data-i18n="about_loc_v" style="color:var(--white-dim);margin:0;font-size:.92em">Kelaa Des Sraghna · Maroc</p>
       </div>
       <div class="about-card">
         <h4 data-i18n="about_form">🎓 Formation actuelle</h4>
-        <p style="color:var(--white-dim);margin:0;font-size:.92em">Master AMSO · FSJESKS · Université Cadi Ayyad</p>
+        <p data-i18n="about_form_v" style="color:var(--white-dim);margin:0;font-size:.92em">Master AMSO · FSJESKS · Université Cadi Ayyad</p>
       </div>
       <div class="about-card">
         <h4 data-i18n="about_orig">📍 Origine</h4>
-        <p style="color:var(--white-dim);margin:0;font-size:.92em">Errachidia · Père de 3 enfants</p>
+        <p data-i18n="about_orig_v" style="color:var(--white-dim);margin:0;font-size:.92em">Errachidia · Père de 3 enfants</p>
       </div>
       <div class="about-card">
         <h4 data-i18n="about_certif">🏆 Certifications</h4>
-        <p style="color:var(--white-dim);margin:0;font-size:.92em">CAIL · MCE · Microsoft Office Specialist</p>
+        <p data-i18n="about_certif_v" style="color:var(--white-dim);margin:0;font-size:.92em">CAIL · MCE · Microsoft Office Specialist</p>
       </div>
     </div>
     <div class="about-text reveal">
@@ -864,10 +866,10 @@ Accéder au Dashboard →
       <h3 style="color:var(--gold);margin:25px 0 15px;font-size:1.2em" data-i18n="about_dig_title">💻 Expertise numérique certifiée</h3>
       <p data-i18n="about_p4">Convaincu que le numérique transforme l'éducation, j'ai obtenu plusieurs certifications de référence :</p>
       <ul style="color:var(--white-dim);margin:10px 0 15px 25px">
-        <li><strong style="color:var(--gold)">Critical AI Literacy Learning (CAIL)</strong> — certification de pointe en IA critique</li>
-        <li><strong style="color:var(--gold)">Microsoft Certified Educator (MCE)</strong> — compétences numériques pour enseignants</li>
-        <li><strong style="color:var(--gold)">Microsoft Office Specialist</strong> — Word & PowerPoint 2019</li>
-        <li><strong style="color:var(--gold)">Teams EDU</strong> — environnements collaboratifs</li>
+        <li data-i18n="about_cert_1"><strong style="color:var(--gold)">Critical AI Literacy Learning (CAIL)</strong> — certification de pointe en IA critique</li>
+        <li data-i18n="about_cert_2"><strong style="color:var(--gold)">Microsoft Certified Educator (MCE)</strong> — compétences numériques pour enseignants</li>
+        <li data-i18n="about_cert_3"><strong style="color:var(--gold)">Microsoft Office Specialist</strong> — Word & PowerPoint 2019</li>
+        <li data-i18n="about_cert_4"><strong style="color:var(--gold)">Teams EDU</strong> — environnements collaboratifs</li>
       </ul>
       
       <h3 style="color:var(--gold);margin:25px 0 15px;font-size:1.2em" data-i18n="about_com_title">🤝 Leadership communautaire</h3>
@@ -881,14 +883,14 @@ Accéder au Dashboard →
       <div class="publication-box">
         <span class="pub-label" data-i18n="pub_label">📄 Publication scientifique internationale</span>
         <h4><a href="https://revues.imist.ma/index.php/AJMET/article/view/65683" target="_blank" rel="noopener" style="color:var(--white);text-decoration:none" data-i18n="pub_title">"L'intelligence artificielle comme levier de transformation des pratiques managériales dans les établissements scolaires publics : une revue de littérature systématique selon la méthode PRISMA 2020"</a></h4>
-        <p class="pub-journal">African Journal of Management Engineering and Technology · Vol. 4, N°2, 2026 · pp. 153-165</p>
+        <p class="pub-journal" data-i18n="pub_journal">African Journal of Management Engineering and Technology · Vol. 4, N°2, 2026 · pp. 153-165</p>
         <p class="pub-authors" data-i18n="pub_authors">Co-auteurs : Nouib A., Boulkhir L., Boulahcen N. — SupMoTI Rabat, Maroc</p>
         <div class="pub-tags">
           <span class="pub-tag-item">PRISMA 2020</span>
-          <span class="pub-tag-item">IA &amp; Éducation</span>
+          <span class="pub-tag-item" data-i18n="pub_tag_ai">IA &amp; Éducation</span>
           <span class="pub-tag-item">AJMET</span>
         </div>
-        <a href="https://revues.imist.ma/index.php/AJMET/article/view/65683" target="_blank" rel="noopener" style="display:inline-block;margin-top:15px;padding:10px 20px;background:var(--gold);color:var(--navy);border-radius:6px;font-weight:bold;font-size:0.9em">📖 Lire la publication →</a>
+        <a href="https://revues.imist.ma/index.php/AJMET/article/view/65683" target="_blank" rel="noopener" data-i18n="pub_read_btn" style="display:inline-block;margin-top:15px;padding:10px 20px;background:var(--gold);color:var(--navy);border-radius:6px;font-weight:bold;font-size:0.9em">📖 Lire la publication →</a>
       </div>
       
       <h3 style="color:var(--gold);margin:30px 0 15px;font-size:1.3em" data-i18n="about_parcours">Mon parcours</h3>
@@ -1231,6 +1233,144 @@ const TRANSLATIONS={fr:{nav_themes:"Thèmes",nav_about:"À propos",nav_pubs:"Pub
 Object.assign(TRANSLATIONS.fr, {"yt_hero": "YouTube · NBProf AMSO", "yt_kicker": "NOUVEAU SUR YOUTUBE", "yt_desc": "Du S1 au S3, révisez les modules du Master Audit et Management Stratégique des Organisations avec des vidéos courtes et des cas pratiques. Retrouvez aussi des repères pour votre PFE, du choix du sujet à la soutenance.", "yt_channel": "Découvrir la chaîne YouTube", "yt_credit": "Chaîne de Noamane Boulahcen. Contenus préparés avec Advisory Growth (NB, MAH et YAT).", "yt_short": "Voir le premier Short", "yt_duration": "Présentation · 30 s"});
 Object.assign(TRANSLATIONS.ar, {"yt_hero": "يوتيوب · NBProf AMSO", "yt_kicker": "جديد على يوتيوب", "yt_desc": "راجع وحدات ماستر التدقيق والتدبير الاستراتيجي للمنظمات من الفصل الأول إلى الفصل الثالث عبر فيديوهات قصيرة وحالات تطبيقية. ستجد أيضا إرشادات لمشروع نهاية الدراسة، من اختيار الموضوع إلى المناقشة.", "yt_channel": "اكتشف القناة على يوتيوب", "yt_credit": "قناة نعمان بولحسن. يُعَدّ المحتوى بالتعاون مع مجموعة Advisory Growth ‏(NB، MAH وYAT).", "yt_short": "شاهد أول فيديو قصير", "yt_duration": "فيديو تعريفي · 30 ثانية"});
 Object.assign(TRANSLATIONS.en, {"yt_hero": "YouTube · NBProf AMSO", "yt_kicker": "NEW ON YOUTUBE", "yt_desc": "Review the Audit and Strategic Management master’s modules from semesters 1 to 3 with short videos and practical cases. Find guidance for your final project, from choosing a topic to preparing your defense.", "yt_channel": "Explore the YouTube channel", "yt_credit": "Noamane Boulahcen’s channel. Content prepared with Advisory Growth (NB, MAH and YAT).", "yt_short": "Watch the first Short", "yt_duration": "Introduction · 30 sec"});
+Object.assign(TRANSLATIONS.fr, {
+  about_qmark: "?",
+  about_loc_v: "Kelaa Des Sraghna · Maroc",
+  about_form_v: "Master AMSO · FSJESKS · Université Cadi Ayyad",
+  about_orig: "📍 Origine",
+  about_orig_v: "Errachidia · Père de 3 enfants",
+  about_certif: "🏆 Certifications",
+  about_certif_v: "CAIL · MCE · Microsoft Office Specialist",
+  about_p1: "Originaire d'Errachidia et père de 3 enfants, je suis <strong style='color:var(--gold)'>enseignant au Ministère de l'Éducation Nationale du Maroc depuis 23 ans</strong>. Diplômé du CFI Kénitra avec une formation bilingue arabe-français, j'ai eu l'opportunité d'enseigner <strong style='color:var(--gold)'>TOUTES les disciplines sur TOUS les niveaux du primaire</strong>.",
+  about_p2: "Au fil des années, j'ai élargi mon expertise vers le collège, le lycée et l'université, accompagnant les élèves de la préparation au baccalauréat jusqu'à la rédaction de leurs <strong style='color:var(--gold)'>Projets de Fin d'Études</strong>.",
+  about_ped_title: "🧠 Expertise pédagogique",
+  about_p3: "Ma passion pour l'innovation pédagogique m'a conduit à me former en continu sur <strong style='color:var(--gold)'>7 approches pédagogiques majeures</strong> : pédagogie d'intégration, par compétences (APC), de projet, différenciée, de l'erreur, du jeu et de résolution de problèmes. J'intègre également les approches récentes comme l'enseignement explicite et le programme des écoles pionnières.",
+  about_dig_title: "💻 Expertise numérique certifiée",
+  about_p4: "Convaincu que le numérique transforme l'éducation, j'ai obtenu plusieurs certifications de référence :",
+  about_cert_1: "<strong style='color:var(--gold)'>Critical AI Literacy Learning (CAIL)</strong> — certification de pointe en IA critique",
+  about_cert_2: "<strong style='color:var(--gold)'>Microsoft Certified Educator (MCE)</strong> — compétences numériques pour enseignants",
+  about_cert_3: "<strong style='color:var(--gold)'>Microsoft Office Specialist</strong> — Word & PowerPoint 2019",
+  about_cert_4: "<strong style='color:var(--gold)'>Teams EDU</strong> — environnements collaboratifs",
+  about_com_title: "🤝 Leadership communautaire",
+  about_p5: "Convaincu que le partage est la clé de l'évolution collective, j'ai <strong style='color:var(--gold)'>créé et anime plusieurs groupes WhatsApp d'enseignants</strong> pour favoriser l'échange de bonnes pratiques entre collègues.",
+  about_rech_title: "🔬 Recherche et académique",
+  about_p6: "Aujourd'hui, en plus de mon poste d'enseignant, je suis étudiant en <strong style='color:var(--gold)'>Master AMSO (Audit et Management Stratégique des Organisations)</strong> à l'Université Cadi Ayyad et auteur d'une publication scientifique internationale (AJMET 2026) sur l'intelligence artificielle dans le management scolaire.",
+  about_quote: "\"L'éducation est l'arme la plus puissante pour changer le monde. Et la combinaison de la pédagogie, du numérique et de la patience face à l'innovation est ce qui distingue les véritables pédagogues du 21ème siècle.\"",
+  pub_journal: "African Journal of Management Engineering and Technology · Vol. 4, N°2, 2026 · pp. 153-165",
+  pub_authors: "Co-auteurs : Nouib A., Boulkhir L., Boulahcen N. — SupMoTI Rabat, Maroc",
+  pub_tag_ai: "IA & Éducation",
+  pub_read_btn: "📖 Lire la publication →",
+  tl1_d: "Formation bilingue arabe-français en sciences de l'éducation. Diplôme de Professeur des Écoles Primaires.",
+  tl2_t: "2002-aujourd'hui — Enseignant polyvalent",
+  tl2_d: "23 ans d'enseignement. Tous les niveaux (primaire → université). Toutes les disciplines.",
+  tl_ped_t: "Formations pédagogiques continues",
+  tl_ped_d: "7 pédagogies maîtrisées : intégration, APC, projet, différenciée, erreur, jeu, résolution de problèmes + enseignement explicite + écoles pionnières.",
+  tl_microsoft_t: "Certifications Microsoft",
+  tl_microsoft_d: "Microsoft Office Specialist (Word & PowerPoint), Microsoft Certified Educator (MCE) [1], Teams EDU.",
+  tl3_t: "Créateur de contenu YouTube",
+  tl3_d: "Création de vidéos pédagogiques pour aider les élèves sans soutien scolaire à domicile.",
+  tl_com_t: "Leadership communautaire",
+  tl_com_d: "Création de groupes WhatsApp d'enseignants pour le partage de bonnes pratiques.",
+  tl4_t: "2019-2021 — Licence Économie et Gestion",
+  tl4_d: "Université Cadi Ayyad — Formation en sciences économiques et gestion des organisations.",
+  tl5_d: "Audit et Management Stratégique des Organisations — FSJESKS, Université Cadi Ayyad. Niveau M1.",
+  tl_cail_t: "2026 — Certification CAIL",
+  tl_cail_d: "Critical AI Literacy Learning : certification de pointe en littératie critique de l'intelligence artificielle pour l'éducation.",
+  tl6_d: "\"L'IA comme levier de transformation managériale\" — AJMET, Vol. 4, N°2, pp. 153-165."
+});
+Object.assign(TRANSLATIONS.ar, {
+  about_qmark: "؟",
+  about_loc_v: "قلعة السراغنة · المغرب",
+  about_form_v: "ماستر AMSO · الكلية متعددة التخصصات بقلعة السراغنة · جامعة القاضي عياض",
+  about_orig: "📍 الأصل",
+  about_orig_v: "الراشيدية · أب لثلاثة أطفال",
+  about_certif: "🏆 الشهادات",
+  about_certif_v: "CAIL · MCE · أخصائي مايكروسوفت أوفيس",
+  about_p1: "أنا من مواليد الراشيدية وأب لثلاثة أطفال، <strong style='color:var(--gold)'>أستاذ بوزارة التربية الوطنية بالمغرب منذ 23 سنة</strong>. خريج مركز تكوين المعلمين بالقنيطرة بتكوين ثنائي اللغة (العربية والفرنسية)، أتيحت لي فرصة تدريس <strong style='color:var(--gold)'>جميع المواد في جميع مستويات التعليم الابتدائي</strong>.",
+  about_p2: "على مر السنين، وسعت خبرتي نحو التعليم الإعدادي والثانوي والجامعي، مواكبًا التلاميذ والطلبة من الاستعداد للبكالوريا إلى إنجاز <strong style='color:var(--gold)'>مشاريع نهاية الدراسة</strong>.",
+  about_ped_title: "🧠 الخبرة البيداغوجية",
+  about_p3: "قادني شغفي بالابتكار البيداغوجي إلى التكوين المستمر في <strong style='color:var(--gold)'>7 مقاربات بيداغوجية كبرى</strong>: بيداغوجيا الإدماج، المقاربة بالكفايات، المشروع، البيداغوجيا الفارقية، الخطأ، اللعب، وحل المشكلات. كما أدمج المقاربات الحديثة مثل التدريس الصريح وبرنامج مدارس الريادة.",
+  about_dig_title: "💻 الخبرة الرقمية المعتمدة",
+  about_p4: "إيمانًا مني بأن الرقمنة تحوّل التعليم، حصلت على عدة شهادات مرجعية:",
+  about_cert_1: "<strong style='color:var(--gold)'>التكوين النقدي في الذكاء الاصطناعي (CAIL)</strong> — شهادة متقدمة في محو الأمية النقدية للذكاء الاصطناعي",
+  about_cert_2: "<strong style='color:var(--gold)'>مربي مايكروسوفت المعتمد (MCE)</strong> — الكفايات الرقمية للأساتذة",
+  about_cert_3: "<strong style='color:var(--gold)'>أخصائي مايكروسوفت أوفيس (MOS)</strong> — Word وPowerPoint 2019",
+  about_cert_4: "<strong style='color:var(--gold)'>Teams EDU</strong> — بيئات التعلم التشاركية",
+  about_com_title: "🤝 القيادة المجتمعية",
+  about_p5: "إيمانًا مني بأن التقاسم هو مفتاح التطور الجماعي، <strong style='color:var(--gold)'>أنشأت وأدير عدة مجموعات واتساب للأساتذة</strong> لتشجيع تبادل الممارسات الجيدة بين الزملاء.",
+  about_rech_title: "🔬 البحث والعمل الأكاديمي",
+  about_p6: "اليوم، إلى جانب عملي كأستاذ، أنا طالب في <strong style='color:var(--gold)'>ماستر التدقيق والتدبير الاستراتيجي للمنظمات (AMSO)</strong> بجامعة القاضي عياض ومؤلف منشور علمي دولي (AJMET 2026) حول الذكاء الاصطناعي في التدبير المدرسي.",
+  about_quote: "«التعليم هو أقوى سلاح لتغيير العالم. والجمع بين البيداغوجيا والرقمنة والصبر في مواجهة الابتكار هو ما يميز المربين الحقيقيين في القرن الحادي والعشرين.»",
+  pub_journal: "المجلة الإفريقية لهندسة التدبير والتكنولوجيا (AJMET) · المجلد 4، العدد 2، 2026 · ص. 153-165",
+  pub_authors: "المؤلفون المشاركون: نويب أ.، بولخير ل.، بولحسن ن. — SupMoTI الرباط، المغرب",
+  pub_tag_ai: "الذكاء الاصطناعي والتعليم",
+  pub_read_btn: "📖 قراءة المنشور ←",
+  tl1_t: "2000-2002 — مركز تكوين المعلمين بالقنيطرة (CFI)",
+  tl1_d: "تكوين ثنائي اللغة (العربية والفرنسية) في علوم التربية. دبلوم أستاذ التعليم الابتدائي.",
+  tl2_t: "2002-اليوم — أستاذ متعدد التخصصات",
+  tl2_d: "23 سنة من التدريس. جميع المستويات (من الابتدائي إلى الجامعي). جميع المواد.",
+  tl_ped_t: "تكوينات بيداغوجية مستمرة",
+  tl_ped_d: "إتقان 7 مقاربات بيداغوجية: الإدماج، المقاربة بالكفايات، المشروع، الفارقية، الخطأ، اللعب، حل المشكلات + التدريس الصريح + مدارس الريادة.",
+  tl_microsoft_t: "شهادات مايكروسوفت",
+  tl_microsoft_d: "أخصائي مايكروسوفت أوفيس (Word وPowerPoint)، مربي مايكروسوفت المعتمد (MCE)، وTeams EDU.",
+  tl3_t: "صانع محتوى على يوتيوب",
+  tl3_d: "إنتاج فيديوهات تعليمية لمساعدة التلاميذ الذين لا يستفيدون من الدعم المدرسي في المنزل.",
+  tl_com_t: "القيادة المجتمعية",
+  tl_com_d: "إنشاء مجموعات واتساب للأساتذة لتبادل الممارسات الجيدة.",
+  tl4_t: "2019-2021 — الإجازة في الاقتصاد والتدبير",
+  tl4_d: "جامعة القاضي عياض — تكوين في العلوم الاقتصادية وتدبير المنظمات.",
+  tl5_t: "2025-اليوم — ماستر AMSO",
+  tl5_d: "التدقيق والتدبير الاستراتيجي للمنظمات — الكلية متعددة التخصصات بقلعة السراغنة (FSJESKS)، جامعة القاضي عياض. السنة الأولى (M1).",
+  tl_cail_t: "2026 — شهادة CAIL",
+  tl_cail_d: "شهادة متقدمة في محو الأمية النقدية للذكاء الاصطناعي في التعليم (Critical AI Literacy Learning).",
+  tl6_t: "2026 — منشور علمي دولي",
+  tl6_d: "«الذكاء الاصطناعي كرافعة للتحول الإداري» — مجلة AJMET، المجلد 4، العدد 2، ص. 153-165."
+});
+Object.assign(TRANSLATIONS.en, {
+  about_qmark: "?",
+  about_loc_v: "Kelaa Des Sraghna · Morocco",
+  about_form_v: "Master AMSO · FSJESKS · Cadi Ayyad University",
+  about_orig: "📍 Origin",
+  about_orig_v: "Errachidia · Father of 3",
+  about_certif: "🏆 Certifications",
+  about_certif_v: "CAIL · MCE · Microsoft Office Specialist",
+  about_p1: "Originally from Errachidia and father of 3, I have been a <strong style='color:var(--gold)'>teacher at the Ministry of National Education of Morocco for 23 years</strong>. A graduate of CFI Kenitra with bilingual Arabic-French training, I have taught <strong style='color:var(--gold)'>ALL subjects across ALL primary school levels</strong>.",
+  about_p2: "Over the years, I expanded my expertise to middle school, high school and university, supporting students from baccalaureate preparation to their <strong style='color:var(--gold)'>final-year theses</strong>.",
+  about_ped_title: "🧠 Pedagogical expertise",
+  about_p3: "My passion for educational innovation led me to continuously train in <strong style='color:var(--gold)'>7 major pedagogical approaches</strong>: integration, competency-based (APC), project-based, differentiated, error-based, game-based and problem-solving pedagogy. I also integrate recent approaches such as explicit instruction and the Pioneer Schools program.",
+  about_dig_title: "💻 Certified digital expertise",
+  about_p4: "Convinced that digital tools transform education, I earned several benchmark certifications:",
+  about_cert_1: "<strong style='color:var(--gold)'>Critical AI Literacy Learning (CAIL)</strong> — advanced certification in critical AI literacy",
+  about_cert_2: "<strong style='color:var(--gold)'>Microsoft Certified Educator (MCE)</strong> — digital competencies for educators",
+  about_cert_3: "<strong style='color:var(--gold)'>Microsoft Office Specialist</strong> — Word & PowerPoint 2019",
+  about_cert_4: "<strong style='color:var(--gold)'>Teams EDU</strong> — collaborative learning environments",
+  about_com_title: "🤝 Community leadership",
+  about_p5: "Believing that sharing drives collective progress, I <strong style='color:var(--gold)'>created and lead several WhatsApp groups for teachers</strong> to foster the exchange of best practices among colleagues.",
+  about_rech_title: "🔬 Research & academia",
+  about_p6: "Today, alongside my teaching position, I am a <strong style='color:var(--gold)'>Master AMSO (Audit and Strategic Management of Organizations)</strong> student at Cadi Ayyad University and author of an international scientific publication (AJMET 2026) on AI in school management.",
+  about_quote: "\"Education is the most powerful weapon to change the world. Combining pedagogy, digital tools, and patience toward innovation is what defines true educators of the 21st century.\"",
+  pub_journal: "African Journal of Management Engineering and Technology · Vol. 4, No. 2, 2026 · pp. 153-165",
+  pub_authors: "Co-authors: Nouib A., Boulkhir L., Boulahcen N. — SupMoTI Rabat, Morocco",
+  pub_tag_ai: "AI & Education",
+  pub_read_btn: "📖 Read the publication →",
+  tl1_d: "Bilingual Arabic-French training in educational sciences. Primary School Teacher Diploma.",
+  tl2_t: "2002-present — Multidisciplinary teacher",
+  tl2_d: "23 years of teaching. All levels (primary → university). All subjects.",
+  tl_ped_t: "Ongoing pedagogical training",
+  tl_ped_d: "7 mastered pedagogies: integration, APC, project, differentiated, error, game, problem-solving + explicit instruction + Pioneer Schools.",
+  tl_microsoft_t: "Microsoft certifications",
+  tl_microsoft_d: "Microsoft Office Specialist (Word & PowerPoint), Microsoft Certified Educator (MCE), Teams EDU.",
+  tl3_t: "YouTube content creator",
+  tl3_d: "Educational videos helping students who lack tutoring support at home.",
+  tl_com_t: "Community leadership",
+  tl_com_d: "Created WhatsApp groups for teachers to share best practices.",
+  tl4_t: "2019-2021 — Bachelor in Economics & Management",
+  tl4_d: "Cadi Ayyad University — Training in economic sciences and organizational management.",
+  tl5_d: "Audit and Strategic Management of Organizations — FSJESKS, Cadi Ayyad University. Year 1 (M1).",
+  tl_cail_t: "2026 — CAIL Certification",
+  tl_cail_d: "Critical AI Literacy Learning: advanced certification in critical AI literacy for education.",
+  tl6_d: "\"AI as a lever for managerial transformation\" — AJMET, Vol. 4, No. 2, pp. 153-165."
+});
 let currentLang='fr';
 const ARTICLE_SLUGS={1:'ia-transformer-ecole-marocaine',2:'analyse-swot-methode-erreurs',3:'methode-prisma-2020-guide-complet',4:'audit-organisationnel-scolaire',5:'erreurs-fatales-memoire-master',6:'culture-entreprise-motivation-performance',7:'comprendre-ne-suffit-pas-pour-retenir'};
 const ARTICLE_FR_ONLY={};
