@@ -24,8 +24,18 @@ button{cursor:pointer;min-height:44px}
 .top{padding:16px 5%;display:flex;justify-content:space-between;gap:12px 18px;align-items:center;flex-wrap:wrap;background:#07111f;border-bottom:1px solid #29405a}
 .top a,.foot a{color:#04e0ed;text-decoration:none}.top nav{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;letter-spacing:1px}.top .logo{font-size:26px;font-weight:800;color:#e8c46d}
 .foot{text-align:center;padding:35px 16px;background:#060d17;border-top:1px solid #29405a;color:#aebdd1;font-size:14px}
+.lang-switcher{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,.05);padding:3px;border-radius:999px;border:1px solid #29405a;flex-shrink:0}
+.lang-btn{background:transparent;border:0;color:#aebdd1;padding:6px 10px;min-height:34px;border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;line-height:1;transition:all .2s ease}
+.lang-btn:hover:not(.active){color:#f0f5fc;background:rgba(255,255,255,.08)}
+.lang-btn.active{background:#e8c46d;color:#05131e;font-weight:700}
+#google_translate_element,.goog-te-banner-frame.skiptranslate,.goog-te-balloon-frame,iframe.skiptranslate{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+html[dir=rtl] svg,html[dir=rtl] .stage,html[dir=rtl] .calc{direction:ltr}
+html[dir=rtl] #chs button{text-align:right}
 </style>
-<header class="top"><a class="logo" href="index.html">#NBProf</a><nav><a href="index.html">ACCUEIL</a><a href="amso2026.html">AMSO 2026</a><a href="amso-m231-audit-marketing-strategique.html">COURS M231</a><a href="quiz.html?m=m231">QUIZ</a></nav></header>
+<header class="top"><a class="logo notranslate" href="index.html">#NBProf</a><nav><a href="index.html">ACCUEIL</a><a href="amso2026.html">AMSO 2026</a><a href="amso-m231-audit-marketing-strategique.html">COURS M231</a><a href="quiz.html?m=m231">QUIZ</a></nav><div class="lang-switcher notranslate" role="group" aria-label="Langue de traduction"><button type="button" class="lang-btn active" data-lang="fr" onclick="setPageLang('fr',this)">🇫🇷 FR</button><button type="button" class="lang-btn" data-lang="ar" onclick="setPageLang('ar',this)">🇲🇦 AR</button><button type="button" class="lang-btn" data-lang="en" onclick="setPageLang('en',this)">🇬🇧 EN</button></div></header>
+<div id="google_translate_element" class="notranslate" aria-hidden="true"></div>
 <style>
 .app{display:grid;grid-template-columns:270px minmax(0,1fr);background:#102137;color:#f0f5fc}
 .side{background:#0c1a2c;padding:22px 14px}
@@ -336,6 +346,68 @@ const start=d=>{d=d||{};if(d.vals)vals=d.vals;an=d.an||{};qi=d.qi||0;scene(d.cur
 start();
 }
 </script><footer class="foot"><p>© 2026 NBProf · Master AMSO · Document pédagogique non officiel</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="amso2026.html">← Retour à AMSO 2026</a></p></footer>
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({pageLanguage:'fr',includedLanguages:'fr,ar,en',autoDisplay:false},'google_translate_element');
+}
+(function(){
+  function getCookieLang(){
+    var m=document.cookie.match(/(?:^|;\s*)googtrans=\/fr\/(ar|en)(?:;|$)/);
+    return m?m[1]:'fr';
+  }
+  function setGoogCookie(lang){
+    var h=location.hostname;
+    if(lang==='fr'){
+      document.cookie='googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      if(h)document.cookie='googtrans=;path=/;domain=.'+h+';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    }else{
+      var v='/fr/'+lang;
+      document.cookie='googtrans='+v+';path=/';
+      if(h)document.cookie='googtrans='+v+';path=/;domain=.'+h;
+    }
+  }
+  function markBtn(lang){
+    document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
+    document.documentElement.setAttribute('dir',lang==='ar'?'rtl':'ltr');
+  }
+  function triggerCombo(lang,tries){
+    var sel=document.querySelector('.goog-te-combo');
+    if(sel){
+      sel.value=lang==='fr'?'':lang;
+      sel.dispatchEvent(new Event('change'));
+      return;
+    }
+    if(tries>0)setTimeout(function(){triggerCombo(lang,tries-1);},200);
+  }
+  window.setPageLang=function(lang){
+    setGoogCookie(lang);
+    markBtn(lang);
+    if(lang==='fr'){
+      var sel=document.querySelector('.goog-te-combo');
+      if(sel){sel.value='';sel.dispatchEvent(new Event('change'));}
+      location.reload();
+      return;
+    }
+    if(!document.getElementById('nbp-gt-script')){
+      var s=document.createElement('script');
+      s.id='nbp-gt-script';
+      s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      s.async=true;
+      document.head.appendChild(s);
+    }
+    triggerCombo(lang,30);
+  };
+  var initLang=getCookieLang();
+  markBtn(initLang);
+  if(initLang!=='fr'){
+    var s=document.createElement('script');
+    s.id='nbp-gt-script';
+    s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    s.async=true;
+    document.head.appendChild(s);
+  }
+})();
+</script>
 <!-- Cloudflare Web Analytics — nbprof.com -->
 <script data-cf-beacon='{"token":"ecf82d9260a34bfc8a6fc1cbc861f541"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
 </body></html>
