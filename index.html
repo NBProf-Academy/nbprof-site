@@ -714,51 +714,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+  <!-- ══ TABLEAU DE BORD UNIVERSEL : étiquette d'accueil (début) ══ -->
   <section id="dashboard-tool">
-
-<div class="reveal">
-
-<div class="section-tag">
-Outil Professionnel
-</div>
-
-<h2 class="section-title">
-<span>Tableau de Bord</span>
-<span class="gold">Intelligent NBProf</span>
-</h2>
-
-<div class="divider"></div>
-
-<p class="section-sub">
-Analysez automatiquement vos KPI,
-vos objectifs, vos écarts,
-vos risques et votre performance globale.
-</p>
-
-</div>
-
-<div class="theme-card reveal"
-style="max-width:800px;margin:auto;text-align:center">
-
-<span class="theme-icon">📊</span>
-
-<h3>
-Dashboard de Performance
-</h3>
-
-<p>
-Commerce, Banque, Éducation,
-Santé, Industrie,
-Audit et Management Stratégique.
-</p>
-
-<a href="/dashboard/" class="btn">
-Accéder au Dashboard →
-</a>
-
-</div>
-
-</section>
+<style>
+#dashboard-tool{text-align:center}
+#dashboard-tool .divider,#dashboard-tool .section-sub{margin-inline:auto}
+.nbd{--ok:#5fd6c9;--mid:#f0c65c;--low:#ff8f7d;position:relative;max-width:1080px;margin:44px auto 0;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);border-radius:24px;border:1px solid rgba(231,198,107,.32);background:linear-gradient(135deg,rgba(16,32,54,.94),rgba(9,17,33,.96) 60%,rgba(33,24,62,.94));box-shadow:0 30px 80px rgba(0,0,0,.42);overflow:hidden}
+.nbd-txt{padding:clamp(24px,4vw,46px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.nbd h3{font-size:clamp(1.55rem,2.7vw,2.1rem);line-height:1.22;letter-spacing:-.02em;color:#f5f8ff;text-wrap:balance}
+.rtl .nbd h3{letter-spacing:0}
+.nbd p{color:rgba(230,239,255,.78);font-size:1.02rem}
+.nbd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nbd-chips button{font:inherit;font-size:.92rem;min-height:40px;padding:6px 15px;border-radius:999px;border:1px solid rgba(230,239,255,.24);background:rgba(255,255,255,.04);color:#dfe8f8;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.nbd-chips button:hover{border-color:var(--gold)}
+.nbd-chips button[aria-pressed=true]{background:rgba(95,214,201,.16);border-color:var(--ok);color:#fff}
+.nbd a.nbd-go{display:inline-flex;align-items:center;gap:10px;margin-top:4px;padding:14px 26px;border-radius:12px;font-weight:700;color:#0a1322;background:linear-gradient(135deg,#f6d879,#d9ad42);transition:transform .2s,box-shadow .2s}
+.nbd a.nbd-go:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(231,198,107,.3)}
+.nbd-go svg{width:18px;height:18px;flex:none}.rtl .nbd-go svg{transform:scaleX(-1)}
+.nbd :focus-visible{outline:2px solid #fff;outline-offset:3px}
+.nbd-facts{font-size:.92rem!important;margin-top:auto}
+.nbd-scr{position:relative;padding:clamp(22px,3vw,36px);border-inline-start:1px solid rgba(230,239,255,.1);background:radial-gradient(circle at 50% 24%,rgba(95,214,201,.13),transparent 60%);display:flex;flex-direction:column;gap:14px}
+.nbd-ring{position:relative;width:min(230px,66%);margin-inline:auto}
+.nbd-ring svg{display:block;width:100%;height:auto}
+.nbd-ring line{stroke:rgba(230,239,255,.15);stroke-width:4;stroke-linecap:round;transition:stroke .25s}
+.nbd-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.nbd-num strong{font-size:clamp(2rem,4vw,2.7rem);line-height:1;color:#fff;font-variant-numeric:tabular-nums;direction:ltr}
+.nbd-num span{font-size:.85rem;color:rgba(230,239,255,.78)}
+.nbd-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;font-size:.92rem;color:#e6efff;line-height:1.4}
+.nbd-row b{font-variant-numeric:tabular-nums;font-weight:600;direction:ltr}
+.nbd-row i{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(230,239,255,.11);overflow:hidden}
+.nbd-row i::after{content:"";display:block;height:100%;width:var(--w);border-radius:3px;background:var(--c);transition:width .7s cubic-bezier(.2,.8,.2,1),background .3s}
+.nbd p.nbd-ex{font-size:.82rem;color:rgba(230,239,255,.66)}
+@media(max-width:860px){.nbd-txt{padding:24px 20px}.nbd-scr{padding:24px 20px}.nbd a.nbd-go{padding:14px 16px}.nbd{grid-template-columns:minmax(0,1fr)}.nbd-scr{border-inline-start:0;border-top:1px solid rgba(230,239,255,.1)}.nbd a.nbd-go{width:100%;justify-content:center}}
+</style>
+    <div class="reveal">
+      <div class="section-tag" data-i18n="nbd_tag">Pour tous les domaines</div>
+      <h2 class="section-title"><span data-i18n="nbd_t1">Tableau de bord</span> <span class="gold" data-i18n="nbd_t2">universel NBProf</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="nbd reveal">
+      <div class="nbd-txt">
+        <h3 data-i18n="nbd_h">Vos objectifs, votre score, vos priorités</h3>
+        <p data-i18n="nbd_p">Saisissez ou importez vos chiffres. Le tableau calcule les écarts et montre où agir en premier. Choisissez un domaine pour voir un exemple.</p>
+        <div class="nbd-chips" id="nbdChips"></div>
+        <a class="nbd-go" id="nbdGo" href="/dashboard/"><span data-i18n="nbd_go">Ouvrir le tableau de bord</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <p class="nbd-facts" data-i18n="nbd_f">11 modèles prêts, en français, arabe et anglais. Sans compte : vos données restent sur votre appareil.</p>
+      </div>
+      <div class="nbd-scr">
+        <div class="nbd-ring"><svg viewBox="0 0 200 200" id="nbdRing" aria-hidden="true"></svg><div class="nbd-num"><strong id="nbdNum"></strong><span data-i18n="nbd_s">Score global</span></div></div>
+        <div id="nbdRows" style="display:grid;gap:11px"></div>
+        <p class="nbd-ex" data-i18n="nbd_ex">Chiffres d'exemple. Taux d'atteinte de chaque objectif.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ══ TABLEAU DE BORD UNIVERSEL : étiquette d'accueil (fin) ══ -->
 
 <!-- OUTILS IA POUR DOCTORANTS -->
 <section id="outils-ia">
@@ -1397,6 +1406,42 @@ const observer=new IntersectionObserver((entries)=>{entries.forEach((entry,i)=>{
 document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 function handleSubmit(e){e.preventDefault();setTimeout(()=>{document.getElementById('formStatus').className='form-status success';},500);}
 document.addEventListener('DOMContentLoaded',()=>{renderArticles();});
+
+/* ══ Tableau de bord universel : textes et aperçu animé de l'accueil ══ */
+Object.assign(TRANSLATIONS.fr,{nbd_tag:"Pour tous les domaines",nbd_t1:"Tableau de bord",nbd_t2:"universel NBProf",nbd_h:"Vos objectifs, votre score, vos priorités",nbd_p:"Saisissez ou importez vos chiffres. Le tableau calcule les écarts et montre où agir en premier. Choisissez un domaine pour voir un exemple.",nbd_go:"Ouvrir le tableau de bord",nbd_f:"11 modèles prêts, en français, arabe et anglais. Sans compte : vos données restent sur votre appareil.",nbd_s:"Score global",nbd_ex:"Chiffres d'exemple. Taux d'atteinte de chaque objectif."});
+Object.assign(TRANSLATIONS.ar,{nbd_tag:"لكل المجالات",nbd_t1:"لوحة القيادة",nbd_t2:"الشاملة NBProf",nbd_h:"أهدافك ونتيجتك وأولوياتك",nbd_p:"أدخل أرقامك أو استوردها. تحسب اللوحة الفوارق وتبيّن من أين تبدأ. اختر مجالا لرؤية مثال.",nbd_go:"فتح لوحة القيادة",nbd_f:"11 نموذجا جاهزا بالعربية والفرنسية والإنجليزية. دون حساب: تبقى بياناتك على جهازك.",nbd_s:"النتيجة الإجمالية",nbd_ex:"أرقام للتوضيح. نسبة إنجاز كل هدف."});
+Object.assign(TRANSLATIONS.en,{nbd_tag:"For every field",nbd_t1:"Universal",nbd_t2:"NBProf dashboard",nbd_h:"Your targets, your score, your priorities",nbd_p:"Enter or import your figures. The dashboard works out the gaps and shows where to act first. Pick a field to see an example.",nbd_go:"Open the dashboard",nbd_f:"11 ready-made templates in French, Arabic and English. No account: your data stays on your device.",nbd_s:"Overall score",nbd_ex:"Example figures. Achievement rate for each target."});
+(function(){
+  /* [fr, ar, en, poids, taux d'atteinte] */
+  const D=[{"n":["Commerce","التجارة","Retail"],"k":[["Chiffre d'affaires","رقم المعاملات","Revenue",5,96.3],["Satisfaction client","رضا الزبائن","Customer satisfaction",4,97.5],["Productivité","الإنتاجية","Productivity",3,84],["Clients","الزبائن","Customers",3,107.1],["Délai de livraison","أجل التسليم","Delivery time",2,88]]},{"n":["École","المدرسة","School"],"k":[["Taux de réussite","نسبة النجاح","Pass rate",5,95.6],["Moyenne générale","المعدل العام","Average grade",4,95.4],["Absentéisme","نسبة الغياب","Absenteeism",3,70],["Abandon scolaire","الهدر المدرسي","Dropout rate",4,110],["Programme réalisé","إنجاز المقرر","Curriculum covered",3,94]]},{"n":["Santé","الصحة","Health"],"k":[["Satisfaction des patients","رضا المرضى","Patient satisfaction",5,96.7],["Attente aux urgences","الانتظار في المستعجلات","Emergency waiting time",4,71.1],["Taux d'occupation des lits","نسبة ملء الأسرة","Bed occupancy",3,97.5],["Durée moyenne de séjour","متوسط مدة الإقامة","Average length of stay",3,104],["Infections nosocomiales","عدوى المستشفيات","Hospital-acquired infections",5,90]]},{"n":["Administration","الإدارة","Public sector"],"k":[["Exécution du budget","تنفيذ الميزانية","Budget execution",5,92.6],["Délai de traitement","أجل معالجة الملفات","Processing time",4,70],["Dossiers traités","الملفات المعالجة","Cases processed",3,104.6],["Satisfaction des usagers","رضا المرتفقين","User satisfaction",4,88.8],["Services en ligne","الخدمات الرقمية","Services online",3,95]]},{"n":["Projet","مشروع","Project"],"k":[["Avancement","نسبة التقدم","Progress",5,91.4],["Budget consommé","الميزانية المستهلكة","Budget used",4,95.7],["Livrables remis","المخرجات المسلمة","Deliverables handed over",4,91.7],["Retard","التأخر","Delay",3,20],["Satisfaction des parties prenantes","رضا الأطراف المعنية","Stakeholder satisfaction",3,103.5]]},{"n":["Budget personnel","ميزانية شخصية","Personal budget"],"k":[["Épargne du mois","ادخار الشهر","Monthly savings",5,86.7],["Dépenses","المصاريف","Spending",5,92.5],["Livres lus","الكتب المقروءة","Books read",2,100],["Heures d'étude","ساعات الدراسة","Study hours",4,107.5],["Séances de sport","حصص الرياضة","Workouts",3,75]]}];
+  const $=id=>document.getElementById(id),chips=$('nbdChips'),rows=$('nbdRows'),ring=$('nbdRing'),num=$('nbdNum'),T=60;
+  let cur=0,shown=0,raf=0,timer=0;
+  const L=()=>Math.max(0,['fr','ar','en'].indexOf(document.documentElement.lang));
+  const fmt=v=>{const s=v.toFixed(1);return(L()===2?s:s.replace('.',','))+(L()===0?'\u202f%':'%')};
+  const col=p=>p>=100?'var(--ok)':p>=90?'var(--mid)':'var(--low)';
+  for(let i=0;i<T;i++){const a=(i/T*360-90)*Math.PI/180,l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',100+80*Math.cos(a));l.setAttribute('y1',100+80*Math.sin(a));l.setAttribute('x2',100+93*Math.cos(a));l.setAttribute('y2',100+93*Math.sin(a));ring.append(l)}
+  D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{stop();show(i)};chips.append(b)});
+  D[0].k.forEach(()=>rows.insertAdjacentHTML('beforeend','<div class="nbd-row"><span></span><b></b><i></i></div>'));
+  function paint(v,c){num.textContent=fmt(v);[...ring.children].forEach((l,i)=>l.style.stroke=i<Math.round(v/100*T)?c:'')}
+  function show(i,jump){
+    cur=i;const d=D[i],l=L(),W=d.k.reduce((a,k)=>a+k[3],0),s=d.k.reduce((a,k)=>a+k[3]*Math.min(100,k[4]),0)/W,c=col(s);
+    [...chips.children].forEach((b,j)=>{b.textContent=D[j].n[l];b.setAttribute('aria-pressed',j===i)});
+    [...rows.children].forEach((r,j)=>{const k=d.k[j];r.children[0].textContent=k[l];r.children[1].textContent=fmt(k[4]);r.children[2].style.cssText='--w:'+Math.min(100,k[4])+'%;--c:'+col(k[4])});
+    cancelAnimationFrame(raf);
+    if(jump||matchMedia('(prefers-reduced-motion:reduce)').matches){shown=s;return paint(s,c)}
+    const from=shown,t0=performance.now();(function step(t){const x=Math.min(1,Math.max(0,(t-t0)/700)),e=1-Math.pow(1-x,3);shown=from+(s-from)*e;paint(shown,c);if(x<1)raf=requestAnimationFrame(step)})(t0);
+  }
+  function lang(){$('nbdGo').href='/dashboard/?lang='+['fr','ar','en'][L()];show(cur,true)}
+  /* Une seule visite automatique des domaines, arrêtée dès que le visiteur interagit */
+  const card=document.querySelector('.nbd');
+  function stop(){clearInterval(timer);timer=-1}
+  ['pointerenter','focusin','touchstart'].forEach(e=>card.addEventListener(e,stop,{passive:true,once:true}));
+  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting||timer)return;o.disconnect();shown=0;show(0);
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let n=0;timer=setInterval(()=>{show((cur+1)%D.length);if(++n>=D.length)stop()},3200)}},{threshold:.35}).observe(card);
+  new MutationObserver(lang).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  lang();
+})();
 </script>
 <!-- Cloudflare Web Analytics — nbprof.com -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ecf82d9260a34bfc8a6fc1cbc861f541"}'></script>
