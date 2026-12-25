@@ -1,987 +1,768 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
-  <script src="/nbprof-analytics.js"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NBProf Dashboard SaaS v2</title>
-
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<!-- SheetJS — lecture Excel -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<!-- PDF.js — lecture PDF -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<!-- jsPDF + AutoTable — export PDF -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<!-- html2canvas — capture graphiques -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Les données d'un lien partagé sont retirées de l'adresse AVANT le chargement des outils de statistiques. -->
+<script>
+(function(){var h=location.hash;if(h.indexOf('#d=')===0||h.indexOf('#j=')===0){window.__shared=h.slice(1);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}})();
+</script>
+<script src="/nbprof-analytics.js"></script>
+<title>NBProf Dashboard — tableau de bord de performance universel</title>
+<meta name="description" content="Tableau de bord gratuit pour suivre vos objectifs : entreprise, école, santé, association, projet ou budget personnel. Français, العربية, English.">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NBProf Dashboard">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2A4A'/%3E%3Cpath d='M8 22v-6M14 22V11M20 22v-8M26 22V8' stroke='%23C8922A' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lora:wght@600;700&display=swap">
 <style>
-:root {
+:root{
   --navy:#1B2A4A; --gold:#C8922A; --teal:#0D7377;
-  --green:#16A34A; --red:#DC2626; --orange:#EA580C;
-  --light:#EEF2F7; --white:#FFFFFF; --border:#E2E8F0;
-  --muted:#64748B; --text:#1E293B;
+  --bg:#EEF2F7; --surf:#fff; --surf2:#F6F8FB; --ink:#1B2A4A; --ink2:#4A5872; --mute:#5F6C82;
+  --line:#DCE3EC; --axis:#B5C0CF; --accent:#0D7377; --on-accent:#fff; --wash:#E3F1F1;
+  --good:#12883F; --warn:#E39A12; --bad:#CC3333; --good-t:#0B6B30; --warn-t:#835300; --bad-t:#A92424;
+  --good-w:#E0F3E7; --warn-w:#FDF0D2; --bad-w:#FBE3E3;
+  --sans:"DM Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;
+  --serif:"Lora","IBM Plex Sans Arabic",Georgia,"Noto Sans Arabic",serif;
+  color-scheme:light;
 }
-*{ box-sizing:border-box; margin:0; padding:0; }
-body{ font-family:Arial,sans-serif; background:var(--light); color:var(--text); }
+:root[data-theme=dark]{
+  --bg:#0F1729; --surf:#18233B; --surf2:#1F2C48; --ink:#EDF1F8; --ink2:#BBC6D9; --mute:#98A6BE;
+  --line:#2C3A58; --axis:#4A5A7C; --accent:#3FB6B3; --on-accent:#0B1424; --wash:#17393F;
+  --good:#2FAE62; --warn:#E9A92B; --bad:#E55C5C; --good-t:#6FD798; --warn-t:#F3C464; --bad-t:#FF9B9B;
+  --good-w:#16382B; --warn-w:#3D3215; --bad-w:#43222B; color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:15px/1.5 var(--sans);background:var(--bg);color:var(--ink);min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2{font-family:var(--serif);line-height:1.25;text-wrap:balance}
+h2{font-size:18px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* ── HEADER ── */
-header{
-  background:var(--navy); padding:18px 28px;
-  border-bottom:3px solid var(--gold);
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
-}
-.hdr-brand h1{ color:var(--gold); font-size:20px; }
-.hdr-brand p { color:#94A3B8; font-size:12px; margin-top:3px; }
-.hdr-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+/* Structure */
+#app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
+.side{background:var(--navy);color:#C9D3E4;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}
+.brand{display:block;color:#fff;text-decoration:none;font:700 20px/1.2 var(--serif);padding-inline:10px}
+.brand small{display:block;font:500 12.5px/1.4 var(--sans);color:#E0B45F;margin-top:3px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:11px;background:none;border:0;border-radius:9px;padding:10px;text-align:start;font-weight:500}
+.nav button:hover{background:#ffffff12;color:#fff}
+.nav button[aria-current]{background:#ffffff1c;color:#fff;font-weight:600}
+.nav button[aria-current] svg{color:#E0B45F}
+.side .foot{margin-top:auto;font-size:12.5px;line-height:1.5;color:#A5B3CB;padding-inline:10px}
+.side a{color:#E0B45F}
+.main{min-width:0;padding:20px 26px 48px;max-width:1240px;width:100%;margin-inline:auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.top .ttl{flex:1 1 260px;min-width:0}
+.top h1{font-size:25px;overflow-wrap:anywhere}
+.top p{color:var(--mute);font-size:14px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surf);font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.sm{min-height:34px;padding:5px 11px;font-size:13.5px}
+.btn.ic{padding:8px;min-width:40px}
+.btn.dng{color:var(--bad-t)}
+.btn:disabled{opacity:.45;cursor:default}
+select,input,textarea{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-height:38px;width:100%;min-width:0}
+select:hover,input:hover,textarea:hover{border-color:var(--axis)}
+input[type=checkbox]{width:19px;height:19px;min-height:0;accent-color:var(--accent);flex:none}
+textarea{resize:vertical;line-height:1.55}
+.tools select{width:auto}
+.note{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--warn-w);color:var(--warn-t);border-radius:11px;padding:10px 14px;margin-bottom:16px;font-weight:500;font-size:14.5px}
+.note>div{display:flex;gap:8px;flex-wrap:wrap}
+.note .btn{color:var(--ink)}
+.card{background:var(--surf);border-radius:14px;padding:18px 20px;margin-bottom:16px;border:1px solid var(--line)}
+.card>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:12px}
+.sub{color:var(--mute);font-size:14px;max-width:68ch}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g2>.card{margin-bottom:16px}
+.empty{padding:28px 10px;text-align:center;color:var(--ink2)}
+.empty .btn{margin-top:12px}
 
-/* ── BUTTONS ── */
-.btn{
-  padding:8px 16px; border:none; border-radius:8px; font-size:13px;
-  font-weight:600; cursor:pointer; transition:.15s; display:inline-flex;
-  align-items:center; gap:6px; white-space:nowrap;
-}
-.btn:hover{ opacity:.85; transform:translateY(-1px); }
-.btn-navy  { background:var(--navy);   color:#fff; }
-.btn-teal  { background:var(--teal);   color:#fff; }
-.btn-gold  { background:var(--gold);   color:#fff; }
-.btn-green { background:var(--green);  color:#fff; }
-.btn-red   { background:var(--red);    color:#fff; }
-.btn-slate { background:#64748B;       color:#fff; }
-.btn-print { background:#7C3AED;       color:#fff; }
-.btn-sm    { padding:6px 12px; font-size:12px; }
+/* Score */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 34px;align-items:center}
+.score{font:700 62px/1 var(--sans);letter-spacing:-.03em}
+.score small{font-size:30px;font-weight:600;letter-spacing:0}
+.hero .k{font-weight:600;color:var(--ink2);margin-bottom:6px}
+.delta{font-size:14px;color:var(--ink2);margin-top:8px}
+.scale{position:relative;margin:26px 0 30px}
+.scale .tr{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}
+.scale .tr i{display:block}
+.scale .pt{position:absolute;top:-7px;width:4px;height:28px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--surf);transform:translateX(-50%)}
+[dir=rtl] .scale .pt{transform:translateX(50%)}
+.scale .tk{position:absolute;top:20px;font-size:12.5px;color:var(--mute);transform:translateX(-50%)}
+[dir=rtl] .scale .tk{transform:translateX(50%)}
+.counts{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.st b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font-size:12px;line-height:1}
+.st.good{color:var(--good-t)} .st.good b{background:var(--good)}
+.st.warn{color:var(--warn-t)} .st.warn b{background:var(--warn);color:#1b1400}
+.st.bad{color:var(--bad-t)} .st.bad b{background:var(--bad)}
+.st.none{color:var(--mute)} .st.none b{background:var(--axis)}
 
-/* ── CONTAINER ── */
-.container{ padding:20px 24px; max-width:1200px; margin:0 auto; }
+/* Tableaux */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-weight:600;font-size:13px;color:var(--mute);text-align:start;padding:6px 10px;border-bottom:1px solid var(--axis);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+.r{text-align:end}
+th:first-child,td:first-child{padding-inline-start:0} th:last-child,td:last-child{padding-inline-end:0}
+.kn{font-weight:600;overflow-wrap:anywhere} .kn small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.un{color:var(--mute);font-size:12.5px}
+.bar{position:relative;height:12px;min-width:120px;background:var(--surf2);border-radius:0 4px 4px 0}
+[dir=rtl] .bar{border-radius:4px 0 0 4px}
+.bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:inherit}
+.bar u{position:absolute;inset-block:-4px;inset-inline-start:80%;border-inline-start:1.5px dashed var(--ink2)}
+.good>i,i.good{background:var(--good)} .warn>i,i.warn{background:var(--warn)} .bad>i,i.bad{background:var(--bad)}
+.edit td{padding:6px 5px} .edit input,.edit select{padding-inline:8px}
+.edit .n{text-align:end;font-variant-numeric:tabular-nums}
+.x{border:0;background:none;color:var(--mute);border-radius:7px;width:36px;height:36px;display:grid;place-items:center}
+.x:hover{color:var(--bad-t);background:var(--bad-w)}
+.scroll{overflow-x:auto}
 
-/* ── CARD ── */
-.card{
-  background:var(--white); padding:20px; border-radius:12px;
-  margin-bottom:20px; border-left:4px solid var(--gold);
-  box-shadow:0 2px 10px rgba(0,0,0,.06);
-}
-.card-title{ color:var(--navy); font-size:15px; font-weight:700; margin-bottom:14px; }
+/* Graphiques */
+.chart{position:relative;direction:ltr}
+.chart svg{display:block;width:100%;height:auto;font-family:var(--sans)}
+.chart text{fill:var(--mute);font-size:12px} .chart text.v{fill:var(--ink);font-weight:700;font-size:13px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surf);font-size:13px;line-height:1.45;border-radius:8px;padding:7px 10px;white-space:nowrap;transform:translate(-50%,-100%);display:none;z-index:3}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin-top:6px}
+.leg span{display:inline-flex;align-items:center;gap:7px} .leg i{width:20px;border-top:2px solid var(--accent)} .leg .t{border-top:2px dashed var(--ink2)} .leg .p{border-top:2px dotted var(--accent)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.pr:last-child{border:0}
+.pr .b{grid-column:1/-1;height:10px;display:block}.pr .b i{display:block;height:100%;background:var(--accent);border-radius:0 4px 4px 0;min-width:2px}
+[dir=rtl] .pr .b i{border-radius:4px 0 0 4px}
+.read{list-style:none;display:grid;gap:10px}
+.read li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.read .st{padding-top:3px}
 
-/* ── IMPORT ZONE ── */
-.import-grid{
-  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;
-}
-.drop-zone{
-  border:2px dashed var(--border); border-radius:10px; padding:20px;
-  text-align:center; cursor:pointer; transition:.2s; background:#F8FAFC;
-  position:relative;
-}
-.drop-zone:hover, .drop-zone.dragover{ border-color:var(--teal); background:#F0FDFA; }
-.drop-zone input[type=file]{ position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
-.drop-icon{ font-size:28px; margin-bottom:6px; }
-.drop-label{ font-size:13px; font-weight:600; color:var(--navy); }
-.drop-sub  { font-size:11px; color:var(--muted); margin-top:3px; }
-.import-status{
-  font-size:12px; padding:6px 10px; border-radius:6px;
-  margin-top:8px; display:none;
-}
-.status-ok  { background:#DCFCE7; color:#166534; display:block; }
-.status-err { background:#FEE2E2; color:#991B1B; display:block; }
-.status-info{ background:#EFF6FF; color:#1E40AF; display:block; }
+/* Import */
+.drop{border:2px dashed var(--axis);border-radius:12px;padding:20px;text-align:center;background:var(--surf2);position:relative}
+.drop.on{border-color:var(--accent);background:var(--wash)}
+.drop input{position:absolute;inset:0;opacity:0;height:100%;cursor:pointer}
+.drop{display:grid;place-content:center;min-height:110px}
+.drop strong{display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.f{display:grid;gap:4px;font-size:13.5px;font-weight:600;color:var(--ink2)} .f input,.f select,.f textarea{font-weight:400;font-size:15px;color:var(--ink)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500} .chk input{margin-top:2px}
+.mt{margin-top:14px}
 
-/* ── SAISIE GRID ── */
-.saisie-row{
-  display:grid; grid-template-columns:2fr 1fr 1fr auto auto;
-  gap:10px; align-items:end;
-}
-.inp-group label{ font-size:11px; color:var(--muted); display:block; margin-bottom:3px; }
-.inp-group input, .inp-group select{
-  width:100%; padding:8px 10px; border:1px solid var(--border);
-  border-radius:8px; font-size:13px; color:var(--text); background:#F8FAFC;
-}
-.inp-group input:focus, select:focus{
-  outline:none; border-color:var(--teal); background:#fff;
-}
+/* Risques */
+.mx{display:grid;grid-template-columns:26px repeat(5,minmax(0,1fr));gap:3px;max-width:430px}
+.mx>div{min-height:50px;border-radius:6px;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;font-size:13px;color:var(--mute)}
+.mx .l{background:var(--good-w)} .mx .m{background:var(--warn-w)} .mx .h{background:var(--bad-w)}
+.mx b{background:var(--ink);color:var(--surf);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px}
+.mx .ax{min-height:24px}
+.sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} .sw textarea{min-height:130px}
 
-/* ── DATA LIST ── */
-.data-row{
-  display:flex; align-items:center; gap:10px;
-  padding:7px 0; border-bottom:1px solid #F1F5F9; flex-wrap:wrap;
+/* Dialogues, menu, message */
+dialog{border:0;border-radius:16px;padding:0;margin:auto;width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 32px);background:var(--surf);color:var(--ink)}
+dialog::backdrop{background:#0b1424a6}
+.dlg{padding:20px 22px}
+.dlg header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
+.dlg footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.tpls button{background:var(--surf2);border:1px solid var(--line);border-radius:10px;padding:11px 13px;text-align:start;font-weight:600}
+.tpls button:hover{border-color:var(--accent);background:var(--wash)}
+.tpls small{display:block;font-weight:400;color:var(--mute);font-size:13px;line-height:1.4}
+.mi{display:grid;gap:4px}
+.mi button{display:grid;grid-template-columns:24px 1fr;gap:0 12px;align-items:center;text-align:start;border:0;background:none;border-radius:10px;padding:10px 12px;font-weight:600}
+.mi button:hover{background:var(--surf2)} .mi small{grid-column:2;font-weight:400;color:var(--mute);font-size:13.5px}
+#toast{position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--surf);border:0;border-radius:11px;padding:10px 16px;font-weight:500;display:none;gap:14px;align-items:center;z-index:50}
+#toast.on{display:flex} #toast button{background:none;border:0;font-weight:700;text-decoration:underline;color:inherit}
+
+/* Présentation */
+.present #app{grid-template-columns:minmax(0,1fr)} .present .side,.present .tools>*:not(.keep),.present .note{display:none!important}
+.present .main{max-width:1500px;zoom:1.15}
+
+#report{display:none}
+@media(max-width:1000px){.g2{grid-template-columns:minmax(0,1fr);gap:0} .drop{margin-bottom:14px}}
+@media(max-width:820px){
+  #app{display:block}
+  .side{position:fixed;inset:auto 0 0 0;height:auto;z-index:20;padding:5px 6px calc(5px + env(safe-area-inset-bottom));display:block}
+  .brand,.side .foot{display:none}
+  .nav{flex-direction:row;justify-content:space-between}
+  .nav button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;padding:6px 2px;font-size:12px;text-align:center}
+  .nav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .main{padding:14px 14px 100px}
+  #toast{bottom:84px}
+  .top h1{font-size:21px} .card{padding:15px}
+  .hero{grid-template-columns:minmax(0,1fr)} .score{font-size:54px}
+  .cards thead{display:none} .cards,.cards tbody{display:block}
+  .hm{display:none}
+  .edit.cards tr{grid-template-columns:repeat(6,minmax(0,1fr))} .edit.cards td{grid-column:span 2} .edit.cards .w{grid-column:span 5;order:-2} .edit.cards td:last-child{grid-column:span 1;order:-1} .edit.cards td.nb{grid-column:span 1;order:-3;align-self:center} .edit.cards .nb+.w{grid-column:span 4} .edit.duo td[data-l]{grid-column:span 3}
+  .cards tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .cards tbody tr:last-child{border:0}
+  .cards td{display:block;padding:0!important;border:0;text-align:start}
+  .cards td[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--mute);margin-bottom:2px}
+  .cards .w{grid-column:1/-1}
+  .sw{grid-template-columns:minmax(0,1fr)}
 }
-.data-row b{ width:140px; font-size:13px; color:var(--navy); }
-.data-row input{
-  width:90px; padding:5px 8px; border:1px solid var(--border);
-  border-radius:6px; font-size:13px;
-}
-.data-row label{ font-size:11px; color:var(--muted); }
-.btn-del{
-  background:#FEE2E2; color:var(--red); border:none;
-  border-radius:6px; padding:4px 10px; cursor:pointer; font-size:12px;
-}
-
-/* ── KPI GRID ── */
-.kpi-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
-.kpi-card{
-  padding:16px; border-radius:10px; background:var(--white);
-  box-shadow:0 2px 8px rgba(0,0,0,.07); border-top:3px solid var(--teal);
-}
-.kpi-lbl{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
-.kpi-val{ font-size:26px; font-weight:700; color:var(--navy); margin:5px 0 3px; }
-.kpi-pct{ font-size:13px; font-weight:600; margin-bottom:7px; }
-.bar    { height:5px; background:var(--border); border-radius:3px; overflow:hidden; }
-.fill   { height:100%; border-radius:3px; transition:width .6s ease; }
-
-/* ── SCORE ── */
-#score{ font-size:46px; font-weight:700; text-align:center; margin:8px 0; }
-#score-lbl{ text-align:center; font-size:13px; color:var(--muted); margin-bottom:10px; }
-
-/* ── TABLE ── */
-table{ width:100%; border-collapse:collapse; font-size:13px; }
-th{ background:var(--navy); color:#fff; padding:9px 10px; text-align:center; font-size:12px; }
-td{ border:1px solid var(--border); padding:8px 10px; text-align:center; }
-tr:hover td{ background:#F8FAFC; }
-.pill{ padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; }
-.p-g{ background:#DCFCE7; color:#166534; }
-.p-o{ background:#FEF3C7; color:#92400E; }
-.p-r{ background:#FEE2E2; color:#991B1B; }
-
-/* ── DIAG ── */
-.diag{ padding:11px 14px; border-radius:8px; margin:6px 0; font-size:13px; font-weight:500; }
-.good{ background:#DCFCE7; color:#166534; }
-.warn{ background:#FEF3C7; color:#92400E; }
-.bad { background:#FEE2E2; color:#991B1B; }
-
-/* ── SWOT ── */
-.swot{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.swot > div{ padding:12px; border-radius:8px; font-size:13px; line-height:1.7; }
-.sf{ background:#EFF6FF; color:#1E3A5F; border-left:3px solid #3B82F6; }
-.sw{ background:#FEF3C7; color:#7C3B00; border-left:3px solid var(--gold); }
-.so{ background:#DCFCE7; color:#14532D; border-left:3px solid var(--green); }
-.st{ background:#FEE2E2; color:#881337; border-left:3px solid var(--red); }
-.swot h4{ font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:5px; }
-
-/* ── GRID ── */
-.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-canvas{ max-height:260px !important; }
-
-/* ── EXPORT BAR ── */
-.export-bar{
-  background:var(--white); border-radius:12px; padding:14px 20px;
-  margin-bottom:20px; border-left:4px solid #7C3AED;
-  box-shadow:0 2px 10px rgba(0,0,0,.06);
-  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
-}
-.export-bar span{ font-size:13px; font-weight:600; color:var(--navy); margin-right:4px; }
-
-/* ── PROGRESS BAR ── */
-.prog-overlay{
-  position:fixed; inset:0; background:rgba(27,42,74,.7);
-  display:none; align-items:center; justify-content:center; z-index:999;
-}
-.prog-box{
-  background:#fff; border-radius:14px; padding:28px 36px;
-  text-align:center; min-width:300px;
-}
-.prog-title{ font-size:15px; font-weight:700; color:var(--navy); margin-bottom:14px; }
-.prog-track{ height:8px; background:var(--border); border-radius:4px; overflow:hidden; margin-bottom:10px; }
-.prog-fill2{ height:100%; background:var(--teal); border-radius:4px; transition:width .3s; }
-.prog-msg{ font-size:12px; color:var(--muted); }
-
-/* ── SECTION LABEL ── */
-.sec-lbl{
-  font-size:11px; font-weight:600; letter-spacing:.08em;
-  text-transform:uppercase; color:var(--muted); margin:0 0 10px;
-  display:flex; align-items:center; gap:8px;
-}
-.sec-lbl::after{ content:''; flex:1; height:1px; background:var(--border); }
-
-/* ── FOOTER ── */
-footer{
-  background:var(--navy); color:#94A3B8; text-align:center;
-  padding:20px; margin-top:30px; border-top:3px solid var(--gold);
-}
-footer h3{ color:var(--gold); font-size:18px; margin-bottom:4px; }
-footer a { color:var(--gold); text-decoration:none; }
-
-/* ── PRINT STYLES ── */
+@media(prefers-reduced-motion:no-preference){.bar i,.pr i,.scale .pt{transition:.35s ease-out}}
 @media print{
-  header .hdr-actions, .export-bar, .drop-zone, .saisie-row,
-  .btn-slate, .btn-del, #data-list, .btn-reset-wrap,
-  .import-grid, .prog-overlay{ display:none !important; }
-  .card{ break-inside:avoid; border-left:none; box-shadow:none; border:1px solid #ddd; }
-  body{ background:#fff; }
-  .grid2{ grid-template-columns:1fr 1fr; }
-}
-
-@media(max-width:768px){
-  .grid2,.import-grid{ grid-template-columns:1fr; }
-  .saisie-row{ grid-template-columns:1fr 1fr; }
+  @page{size:A4;margin:14mm}
+  :root,:root[data-theme=dark]{--bg:#fff;--surf:#fff;--surf2:#EDF1F6;--ink:#1B2A4A;--ink2:#4A5872;--mute:#5F6C82;--line:#DCE3EC;--axis:#B5C0CF;--accent:#0D7377;--good:#12883F;--warn:#E39A12;--bad:#CC3333;--good-t:#0B6B30;--warn-t:#835300;--bad-t:#A92424;--good-w:#E0F3E7;--warn-w:#FDF0D2;--bad-w:#FBE3E3;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:10.5pt} #app,#toast,dialog{display:none!important}
+  #report{display:block}
+  #report .rh{border-bottom:3px solid var(--gold);padding-bottom:10px;margin-bottom:16px}
+  #report h1{font-size:20pt} #report h2{font-size:13pt;margin:20px 0 8px;break-after:avoid}
+  #report table{font-size:9.5pt} #report td{padding:6px 8px} #report tr,#report .kb,#report li{break-inside:avoid}
+  #report .bar{min-width:90px} #report .hero{grid-template-columns:auto 1fr}
+  #report .sw>div{break-inside:avoid} #report .sw{grid-template-columns:1fr 1fr} #report h3{font-size:10.5pt}
+  #report .rf{margin-top:22px;color:var(--mute);font-size:9pt}
 }
 </style>
 </head>
 <body>
-
-<!-- ══ PROGRESS OVERLAY ════════════════════════════════════════════════ -->
-<div class="prog-overlay" id="prog-overlay">
-  <div class="prog-box">
-    <div class="prog-title" id="prog-title">Génération du PDF…</div>
-    <div class="prog-track"><div class="prog-fill2" id="prog-bar" style="width:0%"></div></div>
-    <div class="prog-msg"  id="prog-msg">Initialisation…</div>
-  </div>
-</div>
-
-<!-- ══ HEADER ════════════════════════════════════════════════════════════ -->
-<header>
-  <div class="hdr-brand">
-    <h1>🎯 NBProf Performance Intelligence Dashboard</h1>
-    <p>Management • Audit • Contrôle de Gestion • Performance Organisationnelle</p>
-  </div>
-  <div class="hdr-actions">
-    <button class="btn btn-green" onclick="exportPDF()">⬇ Télécharger PDF</button>
-    <button class="btn btn-print" onclick="printDashboard()">🖨️ Imprimer</button>
-    <button class="btn btn-gold"  onclick="exportExcel()">📊 Export Excel</button>
-  </div>
-</header>
-
-<div class="container" id="dashboard-content">
-
-  <!-- ══ IMPORT ════════════════════════════════════════════════════════════ -->
-  <p class="sec-lbl">📥 Importation de données</p>
-  <div class="card">
-    <div class="card-title">⚙️ Importer un fichier Excel ou PDF</div>
-    <div class="import-grid">
-
-      <!-- Excel -->
-      <div>
-        <div class="drop-zone" id="drop-xl"
-          ondragover="ev.preventDefault();this.classList.add('dragover')"
-          ondragleave="this.classList.remove('dragover')"
-          ondrop="handleDrop(event,'xl')">
-          <input type="file" accept=".xlsx,.xls,.csv" onchange="handleFile(this.files[0],'xl')">
-          <div class="drop-icon">📊</div>
-          <div class="drop-label">Glisser ou cliquer pour importer</div>
-          <div class="drop-sub">Excel (.xlsx, .xls) ou CSV (.csv)</div>
-          <div class="drop-sub" style="margin-top:6px;color:#0D7377;font-weight:600">
-            Format attendu : colonne A = Indicateur, B = Objectif, C = Réalisé
-          </div>
-        </div>
-        <div class="import-status" id="status-xl"></div>
-      </div>
-
-      <!-- PDF -->
-      <div>
-        <div class="drop-zone" id="drop-pdf"
-          ondragover="ev.preventDefault();this.classList.add('dragover')"
-          ondragleave="this.classList.remove('dragover')"
-          ondrop="handleDrop(event,'pdf')">
-          <input type="file" accept=".pdf" onchange="handleFile(this.files[0],'pdf')">
-          <div class="drop-icon">📄</div>
-          <div class="drop-label">Glisser ou cliquer pour importer</div>
-          <div class="drop-sub">PDF contenant un tableau de données</div>
-          <div class="drop-sub" style="margin-top:6px;color:#0D7377;font-weight:600">
-            Le PDF sera analysé pour extraire Indicateur / Objectif / Réalisé
-          </div>
-        </div>
-        <div class="import-status" id="status-pdf"></div>
-      </div>
-    </div>
-
-    <!-- Modèle téléchargeable -->
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <span style="font-size:12px;color:var(--muted)">Pas de fichier ? Télécharger le modèle :</span>
-      <button class="btn btn-teal btn-sm" onclick="downloadTemplate()">⬇ Modèle Excel vierge</button>
-    </div>
-  </div>
-
-  <!-- ══ SAISIE MANUELLE ═══════════════════════════════════════════════════ -->
-  <p class="sec-lbl">✏️ Saisie manuelle</p>
-  <div class="card">
-    <div class="card-title">⚙️ Configuration & Saisie</div>
-
-    <!-- Secteur -->
-    <div style="margin-bottom:14px" class="inp-group">
-      <label>Secteur d'activité</label>
-      <select id="secteur" onchange="compute()" style="width:280px">
-        <option>Commerce / Ventes</option>
-        <option>Banque / Finance</option>
-        <option>Éducation</option>
-        <option>Santé</option>
-        <option>Industrie</option>
-      </select>
-    </div>
-
-    <!-- Ajout -->
-    <div class="saisie-row">
-      <div class="inp-group">
-        <label>Nom de l'indicateur</label>
-        <input id="i-nom" placeholder="Ex : Chiffre d'affaires">
-      </div>
-      <div class="inp-group">
-        <label>Objectif</label>
-        <input id="i-obj" type="number" placeholder="Ex : 320">
-      </div>
-      <div class="inp-group">
-        <label>Réalisé</label>
-        <input id="i-real" type="number" placeholder="Ex : 308">
-      </div>
-      <div class="inp-group">
-        <label>&nbsp;</label>
-        <button class="btn btn-teal" onclick="addRow()">+ Ajouter</button>
-      </div>
-      <div class="inp-group">
-        <label>&nbsp;</label>
-        <button class="btn btn-navy" onclick="compute()">⚡ Générer</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ══ DONNÉES MODIFIABLES ══════════════════════════════════════════════ -->
-  <div class="card">
-    <div class="card-title">📋 Données modifiables</div>
-    <div id="data-list"></div>
-    <div class="btn-reset-wrap" style="margin-top:10px">
-      <button class="btn btn-slate btn-sm" onclick="resetData()">↺ Réinitialiser</button>
-    </div>
-  </div>
-
-  <!-- ══ EXPORT BAR ════════════════════════════════════════════════════════ -->
-  <div class="export-bar">
-    <span>📤 Exporter l'analyse :</span>
-    <button class="btn btn-green btn-sm" onclick="exportPDF()">⬇ PDF complet</button>
-    <button class="btn btn-print btn-sm" onclick="printDashboard()">🖨️ Imprimer</button>
-    <button class="btn btn-gold  btn-sm" onclick="exportExcel()">📊 Excel</button>
-    <button class="btn btn-teal  btn-sm" onclick="exportCSV()">📋 CSV</button>
-  </div>
-
-  <!-- ══ KPI ═══════════════════════════════════════════════════════════════ -->
-  <div class="card" id="section-kpi">
-    <div class="card-title" id="title-kpi">📊 Indicateurs clés de performance</div>
-    <div class="kpi-grid" id="kpi-zone"></div>
-  </div>
-
-  <!-- ══ SCORE ═════════════════════════════════════════════════════════════ -->
-  <div class="card" id="section-score">
-    <div class="card-title" id="title-gauge">🎯 Score global de performance</div>
-    <div id="score">—</div>
-    <div id="score-lbl"></div>
-    <canvas id="gauge"></canvas>
-  </div>
-
-  <!-- ══ TABLE ═════════════════════════════════════════════════════════════ -->
-  <div class="card" id="section-table">
-    <div class="card-title" id="title-table">🔍 Analyse détaillée des écarts</div>
-    <div style="overflow-x:auto">
-      <table>
-        <thead>
-          <tr>
-            <th>Indicateur</th><th>Objectif</th><th>Réalisé</th>
-            <th>Écart</th><th>Taux</th><th>Statut</th>
-          </tr>
-        </thead>
-        <tbody id="table-body"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- ══ CHARTS ════════════════════════════════════════════════════════════ -->
-  <div class="grid2" id="section-charts">
-    <div class="card">
-      <div class="card-title" id="title-chart">📈 Comparaison Objectif / Réalisé</div>
-      <canvas id="chart"></canvas>
-    </div>
-    <div class="card">
-      <div class="card-title">🕸️ Radar de performance</div>
-      <canvas id="radar"></canvas>
-    </div>
-  </div>
-
-  <!-- ══ RISK + SWOT ═══════════════════════════════════════════════════════ -->
-  <div class="grid2" id="section-riskswot">
-    <div class="card">
-      <div class="card-title">⚠️ Matrice des risques</div>
-      <div id="risk-zone"></div>
-    </div>
-    <div class="card">
-      <div class="card-title">🔲 Analyse SWOT</div>
-      <div id="swot-zone"></div>
-    </div>
-  </div>
-
-  <!-- ══ DIAGNOSTIC ════════════════════════════════════════════════════════ -->
-  <div class="card" id="section-diag">
-    <div class="card-title">🤖 Recommandations automatiques</div>
-    <div id="diag-zone"></div>
-  </div>
-
-</div><!-- /container -->
-
-<!-- ══ FOOTER ════════════════════════════════════════════════════════════ -->
-<footer>
-  <h3>NBProf®</h3>
-  <p>Plateforme de Management • Audit • Contrôle de Gestion • Performance Organisationnelle</p>
-  <p style="margin-top:5px">🌐 <a href="https://www.nbprof.com" target="_blank">www.nbprof.com</a></p>
-</footer>
-
-<!-- ══════════════════════════════ SCRIPT ═══════════════════════════════ -->
+<div id="app"></div>
+<div id="report"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:20px">Ce tableau de bord a besoin de JavaScript.</p></noscript>
 <script>
-// ── PDF.js worker ────────────────────────────────────────────────────────
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+'use strict';
+/* ═══ TEXTES : [français, العربية, English] ═══ */
+const TX={
+ tagline:['Tableau de bord universel','لوحة قيادة لكل المجالات','Universal dashboard'],
+ synth:['Synthèse','الملخص','Overview'],data:['Données','البيانات','Data'],plan:['Actions','الإجراءات','Actions'],risk:['Risques','المخاطر','Risks'],set:['Réglages','الإعدادات','Settings'],
+ riskFull:['Risques et SWOT','المخاطر وتحليل SWOT','Risks and SWOT'],planFull:["Plan d'action",'خطة العمل','Action plan'],
+ local:['Vos données restent sur cet appareil.','بياناتك تبقى على هذا الجهاز.','Your data stays on this device.'],
+ exp:['Exporter','تصدير','Export'],undo:['Annuler la dernière modification','تراجع عن آخر تعديل','Undo last change'],undoS:['Annuler','تراجع','Undo'],
+ present:['Mode présentation','وضع العرض','Presentation mode'],exitP:['Quitter la présentation','إنهاء العرض','Exit presentation'],theme:['Mode clair ou sombre','الوضع الفاتح أو الداكن','Light or dark mode'],
+ lang:['Langue','اللغة','Language'],period:['Période','الفترة','Period'],
+ sampleN:["Exemple : ces chiffres sont fictifs.",'مثال: هذه الأرقام غير حقيقية.','Example: these figures are made up.'],startMine:['Créer mon tableau','إنشاء لوحتي','Create my dashboard'],
+ sharedN:["Tableau reçu par lien. Il n'est pas encore enregistré ici.",'لوحة وصلت عبر رابط، وهي غير محفوظة هنا بعد.','Dashboard opened from a link. It is not saved here yet.'],keep:['Enregistrer une copie','حفظ نسخة','Save a copy'],close:['Fermer','إغلاق','Close'],
+ score:['Score global','النتيجة الإجمالية','Overall score'],vsPrev:['{d} points par rapport à {p}','{d} نقطة مقارنة مع {p}','{d} points vs {p}'],same:['Stable par rapport à {p}','مستقر مقارنة مع {p}','No change vs {p}'],
+ good:['Atteint','مُحقَّق','On target'],warn:['Proche','قريب','Close'],bad:['En écart','دون الهدف','Off target'],none:['À remplir','للتعبئة','To fill in'],
+ kpi:['Indicateur','المؤشر','Indicator'],kpis:['Indicateurs','المؤشرات','Indicators'],target:['Objectif','الهدف','Target'],actual:['Réalisé','المُنجَز','Actual'],gap:['Écart','الفارق','Gap'],rate:["Taux d'atteinte",'نسبة الإنجاز','Achievement'],status:['Statut','الحالة','Status'],trend:['Évolution','التطور','Trend'],
+ unit:['Unité','الوحدة','Unit'],dir:['Sens','الاتجاه','Direction'],up:['Plus haut = mieux','الأعلى أفضل','Higher is better'],down:['Plus bas = mieux','الأقل أفضل','Lower is better'],weight:['Poids','الوزن','Weight'],
+ rateH:["Le trait pointillé marque 100 % de l'objectif.",'الخط المتقطع يمثل 100% من الهدف.','The dashed mark is 100% of target.'],
+ trendT:['Évolution dans le temps','التطور عبر الزمن','Change over time'],proj:['Projection','توقع','Projection'],need2:['Ajoutez une deuxième période dans Données pour voir une évolution.','أضف فترة ثانية في البيانات لرؤية التطور.','Add a second period under Data to see a trend.'],
+ prioT:['Où agir en premier','من أين نبدأ','Where to act first'],prioS:['Points que chaque indicateur fait perdre au score, selon son retard et son poids.','النقاط التي يفقدها كل مؤشر من النتيجة حسب تأخره ووزنه.','Points each indicator costs the score, from its shortfall and weight.'],prio0:['Aucun retard : tous les indicateurs remplis atteignent leur objectif.','لا تأخر: كل المؤشرات المعبأة حققت أهدافها.','Nothing behind: every filled-in indicator meets its target.'],pts:['pts','نقطة','pts'],addAct:['Créer une action','إنشاء إجراء','Create action'],
+ radar:['Vue radar','مخطط راداري','Radar view'],radarS:["Taux d'atteinte par indicateur, limité à 120 %.",'نسبة إنجاز كل مؤشر، بحد أقصى 120%.','Achievement per indicator, capped at 120%.'],
+ readT:['Lecture automatique','قراءة تلقائية','Automatic reading'],
+ rScore0:['Le score est de {s}. Objectifs globalement atteints.','النتيجة {s}. الأهداف محققة إجمالا.','The score is {s}. Targets are met overall.'],
+ rScore1:['Le score est de {s}. Proche des objectifs, quelques ajustements suffisent.','النتيجة {s}. قريب من الأهداف وتكفي بعض التعديلات.','The score is {s}. Close to target, a few adjustments should do.'],
+ rScore2:['Le score est de {s}. Les retards demandent un plan correctif.','النتيجة {s}. التأخر يستدعي خطة تصحيحية.','The score is {s}. The shortfalls call for a corrective plan.'],
+ rPrio:['« {k} » pèse le plus : {p} points perdus. Le ramener à son objectif porterait le score à {s}.','«{k}» هو الأكثر تأثيرا: {p} نقطة مفقودة. بلوغ هدفه يرفع النتيجة إلى {s}.','“{k}” weighs most: {p} points lost. Bringing it to target would lift the score to {s}.'],
+ rBest:['« {k} » est le meilleur résultat, à {s} de son objectif.','«{k}» هو أفضل نتيجة: {s} من هدفه.','“{k}” is the best result, at {s} of target.'],
+ rFall:['« {k} » recule depuis deux périodes de suite.','«{k}» في تراجع منذ فترتين متتاليتين.','“{k}” has worsened two periods in a row.'],
+ rProjOk:['Si la tendance se poursuit, « {k} » atteindrait son objectif à la prochaine période.','إذا استمر الاتجاه، قد يبلغ «{k}» هدفه في الفترة القادمة.','If the trend continues, “{k}” would reach its target next period.'],
+ rMiss:["{n} indicateur(s) sans valeur ne comptent pas dans le score.",'{n} مؤشر(ات) دون قيمة لا تدخل في النتيجة.','{n} indicator(s) with no value are left out of the score.'],
+ rLate:["{n} action(s) ont dépassé leur échéance.",'{n} إجراء(ات) تجاوزت موعدها.','{n} action(s) are past their due date.'],
+ noData:["Aucun chiffre pour cette période. Saisissez ou importez vos valeurs.",'لا توجد أرقام لهذه الفترة. أدخل قيمك أو استوردها.','No figures for this period. Enter or import your values.'],goData:['Remplir les données','تعبئة البيانات','Fill in data'],
+ dataS:["Modifiez directement les cases. Tout s'enregistre au fur et à mesure.",'عدّل الخانات مباشرة، ويتم الحفظ تلقائيا.','Edit the cells directly. Everything saves as you go.'],
+ addK:['Ajouter un indicateur','إضافة مؤشر','Add indicator'],newK:['Nouvel indicateur','مؤشر جديد','New indicator'],del:['Supprimer','حذف','Delete'],
+ addP:['Ajouter une période','إضافة فترة','Add period'],delP:['Supprimer cette période','حذف هذه الفترة','Delete this period'],pName:['Nom de la période','اسم الفترة','Period name'],pHelp:['Exemples : 2026-12, T1 2027, Semaine 3. Les objectifs sont repris de la dernière période.','أمثلة: 2026-12 أو T1 2027 أو الأسبوع 3. تُنقل الأهداف من آخر فترة.','Examples: 2026-12, Q1 2027, Week 3. Targets are copied from the latest period.'],
+ imp:['Importer','استيراد','Import'],impS:["Pour la période affichée. Vous vérifiez les colonnes avant de valider.",'للفترة المعروضة. ستراجع الأعمدة قبل التأكيد.','For the period shown. You check the columns before confirming.'],
+ drop:['Déposez un fichier ou touchez pour choisir','أفلت ملفا هنا أو انقر للاختيار','Drop a file or tap to choose'],dropS:['Excel (.xlsx), CSV, PDF avec tableau','Excel (.xlsx) أو CSV أو PDF به جدول','Excel (.xlsx), CSV, PDF with a table'],
+ paste:['Ou collez des cellules copiées depuis Excel ou Google Sheets','أو ألصق خلايا منسوخة من Excel أو Google Sheets','Or paste cells copied from Excel or Google Sheets'],pasteB:['Lire le texte collé','قراءة النص الملصق','Read pasted text'],model:['Télécharger un modèle Excel','تنزيل نموذج Excel','Download an Excel template'],
+ mapT:['Vérifier les colonnes','مراجعة الأعمدة','Check the columns'],mapS:["{n} indicateur(s) prêts à importer.",'{n} مؤشر(ات) جاهزة للاستيراد.','{n} indicator(s) ready to import.'],ignore:['Ignorer','تجاهل','Ignore'],repl:['Remplacer mes indicateurs','استبدال مؤشراتي','Replace my indicators'],replH:["Sinon, les indicateurs du même nom sont mis à jour et les autres ajoutés.",'وإلا فسيتم تحديث المؤشرات ذات الاسم نفسه وإضافة الباقي.','Otherwise, indicators with the same name are updated and the others added.'],cancel:['Fermer sans changer','إغلاق دون تغيير','Close without changes'],
+ impOk:['{n} indicateur(s) importé(s)','تم استيراد {n} مؤشر(ات)','{n} indicator(s) imported'],impNo:["Aucun tableau lisible dans ce fichier. Il faut au moins un nom, un objectif et un réalisé par ligne.",'لا يوجد جدول مقروء في الملف. يلزم اسم وهدف ومُنجَز في كل سطر.','No readable table in this file. Each row needs at least a name, a target and an actual.'],impXls:["L'ancien format .xls n'est pas lu. Dans Excel, enregistrez le fichier en .xlsx puis réessayez.",'صيغة .xls القديمة غير مدعومة. احفظ الملف بصيغة .xlsx ثم أعد المحاولة.','The old .xls format is not supported. Save the file as .xlsx in Excel and try again.'],libNo:["Ce module se charge par Internet. Vérifiez la connexion, puis réessayez. Le CSV et le collage marchent hors ligne.",'هذه الوحدة تُحمَّل عبر الإنترنت. تحقق من الاتصال ثم أعد المحاولة. يعمل CSV واللصق دون إنترنت.','This module loads from the internet. Check your connection and try again. CSV and paste work offline.'],busy:['Lecture en cours…','جارٍ القراءة…','Reading…'],
+ action:['Action','الإجراء','Action'],owner:['Responsable','المسؤول','Owner'],due:['Échéance','الموعد','Due date'],todo:['À faire','للإنجاز','To do'],doing:['En cours','قيد الإنجاز','In progress'],done:['Terminée','مكتمل','Done'],late:['En retard','متأخر','Overdue'],noAct:['Aucune action pour le moment.','لا توجد إجراءات حاليا.','No actions yet.'],newAct:['Ajouter une action','إضافة إجراء','Add action'],fixK:['Ramener « {k} » à son objectif','إعادة «{k}» إلى هدفه','Bring “{k}” back to target'],anyK:['Général','عام','General'],
+ mx:['Matrice des risques','مصفوفة المخاطر','Risk matrix'],mxS:['Probabilité (vertical) × impact (horizontal), de 1 à 5.','الاحتمال (عمودي) × الأثر (أفقي) من 1 إلى 5.','Likelihood (vertical) × impact (horizontal), 1 to 5.'],rk:['Risque','الخطر','Risk'],prob:['Probabilité','الاحتمال','Likelihood'],impact:['Impact','الأثر','Impact'],crit:['Criticité','الحدة','Severity'],newR:['Ajouter un risque','إضافة خطر','Add risk'],sugR:['Proposer depuis mes indicateurs','اقتراح من مؤشراتي','Suggest from my indicators'],sugR0:["Aucun indicateur en retard à proposer.",'لا يوجد مؤشر متأخر لاقتراحه.','No indicator is behind, nothing to suggest.'],rkK:['Ne pas atteindre « {k} »','عدم بلوغ هدف «{k}»','Missing “{k}”'],noR:['Aucun risque pour le moment.','لا توجد مخاطر حاليا.','No risks yet.'],
+ low:['Faible (1 à 5)','ضعيف (1 إلى 5)','Low (1 to 5)'],mid:['Modéré (6 à 12)','متوسط (6 إلى 12)','Moderate (6 to 12)'],high:['Élevé (15 et plus)','مرتفع (15 فأكثر)','High (15 and up)'],
+ swot:['Analyse SWOT','تحليل SWOT','SWOT analysis'],s:['Forces','نقاط القوة','Strengths'],w:['Faiblesses','نقاط الضعف','Weaknesses'],o:['Opportunités','الفرص','Opportunities'],t:['Menaces','التهديدات','Threats'],swF:['Remplir forces et faiblesses','تعبئة القوة والضعف','Fill strengths and weaknesses'],perL:['Une idée par ligne','فكرة في كل سطر','One idea per line'],
+ this:['Ce tableau','هذه اللوحة','This dashboard'],name:['Nom du tableau','اسم اللوحة','Dashboard name'],org:['Organisation','المؤسسة','Organisation'],cur:['Devise','العملة','Currency'],thr:['Seuils de statut','عتبات الحالة','Status thresholds'],thO:['Atteint à partir de (%)','مُحقَّق ابتداء من (%)','On target from (%)'],thW:['Proche à partir de (%)','قريب ابتداء من (%)','Close from (%)'],cap:["Compter chaque indicateur à 100 % au maximum",'احتساب كل مؤشر بحد أقصى 100%','Count each indicator at 100% at most'],capH:["Un très bon résultat ne masque alors pas un retard ailleurs.",'حتى لا تُخفي نتيجة ممتازة تأخرا في مؤشر آخر.','So one very good result does not hide a shortfall elsewhere.'],
+ mine:['Mes tableaux','لوحاتي','My dashboards'],newD:['Nouveau tableau','لوحة جديدة','New dashboard'],open:['Ouvrir','فتح','Open'],opened:['Affiché','معروضة','Showing'],dup:['Dupliquer','نسخ','Duplicate'],copyOf:['Copie de {n}','نسخة من {n}','Copy of {n}'],
+ bak:['Sauvegarde','النسخ الاحتياطي','Backup'],bakS:["Les données vivent dans ce navigateur. Gardez une sauvegarde pour changer d'appareil ou en cas d'effacement du navigateur.",'تُحفظ البيانات في هذا المتصفح. احتفظ بنسخة لنقلها إلى جهاز آخر أو في حال مسح بيانات المتصفح.','Data lives in this browser. Keep a backup to change device or in case the browser is cleared.'],bakD:['Télécharger la sauvegarde','تنزيل النسخة','Download backup'],bakU:['Restaurer une sauvegarde','استعادة نسخة','Restore a backup'],bakOk:['{n} tableau(x) restauré(s)','تمت استعادة {n} لوحة','{n} dashboard(s) restored'],bakNo:["Ce fichier n'est pas une sauvegarde NBProf Dashboard.",'هذا الملف ليس نسخة احتياطية من NBProf.','This file is not an NBProf Dashboard backup.'],
+ tplT:['Choisir un modèle','اختر نموذجا','Choose a template'],tplS:["Chaque modèle propose des indicateurs, modifiables ensuite.",'يقترح كل نموذج مؤشرات يمكن تعديلها لاحقا.','Each template suggests indicators you can change afterwards.'],ex:["Ajouter des chiffres d'exemple",'إضافة أرقام للتجربة','Include example figures'],blank:['Tableau vide','لوحة فارغة','Blank dashboard'],blankS:['Vos propres indicateurs','مؤشراتك الخاصة','Your own indicators'],
+ ePdf:['Rapport PDF ou impression','تقرير PDF أو طباعة','PDF report or print'],ePdfS:['Choisissez « Enregistrer au format PDF » dans la fenêtre qui s\'ouvre','اختر «حفظ بصيغة PDF» في النافذة التي ستظهر','Pick “Save as PDF” in the window that opens'],eXls:['Excel avec formules','Excel مع الصيغ','Excel with formulas'],eXlsS:['Taux et score se recalculent dans le fichier','تُعاد حساب النسب والنتيجة داخل الملف','Rates and score recalculate in the file'],eCsv:['CSV','CSV','CSV'],eCsvS:['Pour tout autre logiciel','لأي برنامج آخر','For any other software'],eLnk:['Lien de partage','رابط مشاركة','Share link'],eLnkS:['Le lien contient les chiffres : toute personne qui le reçoit peut les lire','يحتوي الرابط على الأرقام: يمكن لكل من يتلقاه قراءتها','The link holds the figures: anyone who receives it can read them'],eAi:['Question pour une IA','سؤال لمساعد ذكي','Prompt for an AI'],eAiS:['Copie un texte prêt à coller dans Claude, ChatGPT ou Gemini','ينسخ نصا جاهزا للصقه في Claude أو ChatGPT أو Gemini','Copies text ready to paste into Claude, ChatGPT or Gemini'],
+ copied:['Copié','تم النسخ','Copied'],copy:['Copier','نسخ','Copy'],aiN:["Vos chiffres seront transmis au service où vous collez ce texte. Retirez ce qui est confidentiel.",'ستُرسل أرقامك إلى الخدمة التي تلصق فيها النص. احذف ما هو سري.','Your figures go to the service where you paste this text. Remove anything confidential.'],
+ deleted:['Supprimé','تم الحذف','Deleted'],undone:['Modification annulée','تم التراجع','Change undone'],noSave:["Ce navigateur bloque l'enregistrement. Téléchargez une sauvegarde avant de fermer.",'هذا المتصفح يمنع الحفظ. نزّل نسخة احتياطية قبل الإغلاق.','This browser blocks saving. Download a backup before closing.'],badL:['Ce lien de partage est incomplet ou abîmé.','رابط المشاركة ناقص أو تالف.','This share link is incomplete or damaged.'],
+ made:['Rapport créé le {d} avec NBProf Dashboard, nbprof.com','أُنشئ هذا التقرير يوم {d} بواسطة NBProf Dashboard، nbprof.com','Report created on {d} with NBProf Dashboard, nbprof.com'],seeN:['Voir les chiffres','عرض الأرقام','Show figures'],hist:['Historique','السجل','History'],
+ ai:["Tu es contrôleur de gestion. Analyse ce tableau de bord : 1) les 3 constats les plus importants, 2) les causes possibles à vérifier, en les présentant comme des hypothèses, 3) un plan d'action avec responsable, délai et indicateur de suivi. N'invente aucun chiffre et signale les données manquantes.",'أنت مراقب تسيير. حلّل لوحة القيادة هذه: 1) أهم ثلاث ملاحظات، 2) الأسباب المحتملة الواجب التحقق منها مع تقديمها كفرضيات، 3) خطة عمل تتضمن المسؤول والأجل ومؤشر المتابعة. لا تختلق أي رقم وأشر إلى البيانات الناقصة.','You are a management controller. Analyse this dashboard: 1) the 3 most important findings, 2) possible causes to check, presented as hypotheses, 3) an action plan with owner, deadline and tracking metric. Do not invent any figure and flag missing data.']
+};
+/* ═══ MODÈLES : [fr, ar, en, unité, sens, poids, objectif ex., réalisé ex.] ; ¤ = devise ═══ */
+const UN={j:['jours','يوم','days'],h:['heures','ساعة','hours'],mn:['min','دقيقة','min'],p:['/20','/20','/20']};
+const TP={
+ commerce:{t:['Commerce et ventes','التجارة والمبيعات','Retail and sales'],k:[["Chiffre d'affaires",'رقم المعاملات','Revenue','M ¤',1,5,320,308],['Satisfaction client','رضا الزبائن','Customer satisfaction','%',1,4,80,78],['Productivité','الإنتاجية','Productivity','%',1,3,100,84],['Clients','الزبائن','Customers','',1,3,4500,4820],['Délai de livraison','أجل التسليم','Delivery time','j',-1,2,5,5.6]]},
+ startup:{t:['Startup et indépendant','المقاولة الناشئة والعمل الحر','Startup and freelance'],k:[['Revenu mensuel','الدخل الشهري','Monthly revenue','¤',1,5,25000,21800],['Nouveaux clients','زبائن جدد','New customers','',1,4,12,14],['Taux de conversion','نسبة التحويل','Conversion rate','%',1,3,4,3.4],["Coût d'acquisition",'كلفة كسب زبون','Acquisition cost','¤',-1,3,350,390],['Clients perdus','زبائن مفقودون','Customer churn','%',-1,3,5,4.6]]},
+ banque:{t:['Banque et finance','البنوك والمالية','Banking and finance'],k:[['Produit net bancaire','الناتج البنكي الصافي','Net banking income','M ¤',1,5,150,146],["Coefficient d'exploitation",'معامل الاستغلال','Cost-to-income ratio','%',-1,4,45,48],['Créances en souffrance','الديون المتعثرة','Non-performing loans','%',-1,4,7,8.1],['Collecte des dépôts','تحصيل الودائع','Deposits collected','M ¤',1,3,600,622],['Satisfaction client','رضا الزبائن','Customer satisfaction','%',1,3,85,82]]},
+ education:{t:['Éducation','التعليم','Education'],k:[['Taux de réussite','نسبة النجاح','Pass rate','%',1,5,90,86],['Moyenne générale','المعدل العام','Average grade','p',1,4,13,12.4],['Absentéisme','نسبة الغياب','Absenteeism','%',-1,3,4,5.2],['Abandon scolaire','الهدر المدرسي','Dropout rate','%',-1,4,1,0.9],['Programme réalisé','إنجاز المقرر','Curriculum covered','%',1,3,100,94]]},
+ sante:{t:['Santé','الصحة','Healthcare'],k:[['Satisfaction des patients','رضا المرضى','Patient satisfaction','%',1,5,90,87],["Attente aux urgences","الانتظار في المستعجلات",'Emergency waiting time','mn',-1,4,45,58],["Taux d'occupation des lits",'نسبة ملء الأسرة','Bed occupancy','%',1,3,80,78],['Durée moyenne de séjour','متوسط مدة الإقامة','Average length of stay','j',-1,3,5,4.8],['Infections nosocomiales','عدوى المستشفيات','Hospital-acquired infections','%',-1,5,3,3.3]]},
+ industrie:{t:['Industrie','الصناعة','Manufacturing'],k:[['Rendement (TRS)','المردودية الإجمالية','Overall equipment effectiveness','%',1,5,80,74],['Production','الإنتاج','Output','t',1,4,1200,1235],['Taux de rebut','نسبة المنتجات المعيبة','Scrap rate','%',-1,4,2,2.3],["Heures d'arrêt",'ساعات التوقف','Downtime','h',-1,3,30,37],['Accidents du travail','حوادث الشغل','Work accidents','',-1,5,0,0]]},
+ public:{t:['Administration publique','الإدارة العمومية','Public administration'],k:[["Exécution du budget",'تنفيذ الميزانية','Budget execution','%',1,5,95,88],['Délai de traitement','أجل معالجة الملفات','Processing time','j',-1,4,10,13],['Dossiers traités','الملفات المعالجة','Cases processed','',1,3,2400,2510],['Satisfaction des usagers','رضا المرتفقين','User satisfaction','%',1,4,80,71],['Services en ligne','الخدمات الرقمية','Services online','%',1,3,60,57]]},
+ asso:{t:['Association','الجمعيات','Non-profit'],k:[['Bénéficiaires','المستفيدون','People served','',1,5,800,865],['Dons collectés','التبرعات المحصلة','Donations raised','¤',1,4,120000,98000],['Bénévoles actifs','المتطوعون النشطون','Active volunteers','',1,3,60,54],['Frais de fonctionnement','مصاريف التسيير','Overheads','%',-1,3,15,16.5],['Projets terminés','المشاريع المنجزة','Projects completed','',1,3,8,8]]},
+ projet:{t:['Projet','إدارة المشاريع','Project'],k:[['Avancement','نسبة التقدم','Progress','%',1,5,70,64],['Budget consommé','الميزانية المستهلكة','Budget used','%',-1,4,70,73],['Livrables remis','المخرجات المسلمة','Deliverables handed over','',1,4,12,11],['Retard','التأخر','Delay','j',-1,3,5,9],['Satisfaction des parties prenantes','رضا الأطراف المعنية','Stakeholder satisfaction','%',1,3,85,88]]},
+ audit:{t:['Audit interne','التدقيق الداخلي','Internal audit'],k:[["Missions réalisées",'المهام المنجزة','Audits completed','',1,5,12,10],['Recommandations appliquées','التوصيات المطبقة','Recommendations implemented','%',1,5,85,72],['Délai de remise du rapport','أجل تسليم التقرير','Report turnaround','j',-1,3,20,24],['Processus couverts','العمليات المغطاة','Processes covered','%',1,4,75,77],['Satisfaction des audités','رضا الجهات المدققة','Auditee satisfaction','%',1,2,80,81]]},
+ perso:{t:['Budget et objectifs personnels','الميزانية والأهداف الشخصية','Personal budget and goals'],k:[['Épargne du mois','ادخار الشهر','Monthly savings','¤',1,5,1500,1300],['Dépenses','المصاريف','Spending','¤',-1,5,6000,6450],['Livres lus','الكتب المقروءة','Books read','',1,2,2,2],["Heures d'étude","ساعات الدراسة",'Study hours','h',1,4,40,43],["Séances de sport","حصص الرياضة",'Workouts','',1,3,12,9]]}
+};
+/* ═══ OUTILS ═══ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='nbprof-dashboard-v3', LG=['fr','ar','en'], LOC=['fr-FR','ar-MA-u-nu-latn','en-US'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'x'+Math.random().toString(36).slice(2,10);
+const li=()=>LG.indexOf(S.lang);
+const t=(k,v)=>{let s=(TX[k]||[k,k,k])[li()];if(v)for(const a in v)s=s.replace('{'+a+'}',()=>v[a]);return s};
+const nf=(n,d=2)=>n==null?'–':new Intl.NumberFormat(LOC[li()],{maximumFractionDigits:d}).format(n);
+const pc=(n,d=1)=>n==null?'–':nf(n,d)+(S.lang==='fr'?'\u202f%':'%');
+const sg=(n,d=2)=>(n>0?'+':'')+nf(n,d);
+const N=s=>`<bdi class="num">${s}</bdi>`;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const ICON={synth:'M4 20V10M10 20V4M16 20v-8M21 20H3',data:'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14',plan:'M4 6l1.5 1.5L8 5M4 13l1.5 1.5L8 12M11 6h9M11 13h9M11 19h9M5 19h1',risk:'M12 4l9 16H3zM12 10v4M12 17v.1',set:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',undo:'M9 7L4 12l5 5M4 12h10a6 6 0 016 6',present:'M3 5h18v11H3zM12 16v4M8 20h8',theme:'M20 14A8 8 0 1110 4a7 7 0 0010 10z',exp:'M12 15V4M8 8l4-4 4 4M5 14v6h14v-6',x:'M6 6l12 12M18 6L6 18',plus:'M12 5v14M5 12h14',pdf:'M6 3h9l4 4v14H6zM9 12h7M9 16h7',lnk:'M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1',ai:'M12 3l2 6 6 3-6 2-2 7-2-7-6-2 6-3z'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
 
-// ── Chart instances ──────────────────────────────────────────────────────
-let chartInst=null, radarInst=null, gaugeInst=null;
-
-// ── Data ─────────────────────────────────────────────────────────────────
-let data = [
-  { n:"CA (MDH)",     o:320,  r:308  },
-  { n:"Satisfaction", o:80,   r:78   },
-  { n:"Productivité", o:100,  r:84   },
-  { n:"Clients",      o:4500, r:4820 }
-];
-
-// ═════════════════════════════════════════════════════════════════════════
-// IMPORT EXCEL / CSV
-// ═════════════════════════════════════════════════════════════════════════
-function handleDrop(ev, type) {
-  ev.preventDefault();
-  document.getElementById('drop-'+type).classList.remove('dragover');
-  const file = ev.dataTransfer.files[0];
-  if (file) handleFile(file, type);
+/* Lit « 1 234,5 », « 1,234.50 », « 85 % », « ١٢٣ » */
+function num(v){
+  if(typeof v==='number')return isFinite(v)?v:null;
+  if(v==null)return null;
+  let s=String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/٫/g,'.').replace(/٬/g,'').replace(/\u2212/g,'-').replace(/[\s\u00a0\u202f'’]/g,'');
+  const m=s.match(/^[^\d\-+.,]{0,4}([-+]?[\d.,]*\d)[^\d]{0,12}$/);if(!m)return null;
+  s=m[1];const c=s.lastIndexOf(','),p=s.lastIndexOf('.');
+  if(c>-1&&p>-1)s=c>p?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');
+  else if(c>-1)s=(s.match(/,/g).length>1||(S.lang==='en'&&/^[-+]?[1-9]\d{0,2},\d{3}$/.test(s)))?s.replace(/,/g,''):s.replace(',','.');
+  else if((s.match(/\./g)||[]).length>1)s=s.replace(/\./g,'');
+  const n=parseFloat(s);return isFinite(n)?n:null;
 }
 
-function handleFile(file, type) {
-  if (!file) return;
-  if (type === 'xl') readExcel(file);
-  else               readPDF(file);
+/* ═══ ÉTAT ET ENREGISTREMENT ═══ */
+let S={v:3,lang:'fr',theme:'',cur:'',list:[]}, shared=null, tab='synth', trendK='', past=[], snap='', canSave=true, pend=null;
+const D=()=>shared||S.list.find(d=>d.id===S.cur)||S.list[0];
+const kn=k=>k.key?tpK(k.key)[li()]:k.n;
+const un=(k,d=D())=>{const u=k.u||'';return UN[u]&&k.key?UN[u][li()]:u.replace('¤',d.cur||'')};
+const dn=d=>d.name||(TP[d.tpl]?TP[d.tpl].t[li()]:t('blank'));
+function tpK(key){const [a,i]=key.split('.');return TP[a].k[+i]}
+
+function pLabel(p){const m=/^(\d{4})-(\d\d)$/.exec(p);return m&&+m[2]>=1&&+m[2]<=12?new Date(+m[1],+m[2]-1,1).toLocaleDateString(LOC[li()],{month:'short',year:'numeric'}):p}
+function month(o){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function nextP(p){
+  let m=/^(\d{4})-(\d\d)$/.exec(p);if(m){const d=new Date(+m[1],+m[2],1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+  m=/^([TQ])(\d)(\s+)(\d{4})$/i.exec(p);if(m)return +m[2]>=4?m[1]+1+m[3]+(+m[4]+1):m[1]+(+m[2]+1)+m[3]+m[4];
+  return /\d+/.test(p)?p.replace(/\d+(?!.*\d)/,x=>+x+1):p+' 2';
+}
+function make(tpl,ex){
+  const T=TP[tpl], P=ex?[-5,-4,-3,-2,-1,0].map(month):[month(0)], wob=[0,.035,-.02,.03,.01,0];
+  const d={id:uid(),name:'',org:'',tpl:tpl||'',cur:'MAD',ex:!!ex,P,at:P.length-1,ok:100,wn:90,cap:true,
+    K:(T?T.k:[]).map((k,i)=>({id:uid(),key:tpl+'.'+i,n:'',u:k[3],dir:k[4],w:k[5],v:P.map((_,j)=>{
+      if(!ex)return{o:null,r:null};
+      const back=5-j, f=1-k[4]*(.022*back+wob[(j+i)%6]*(back?1:0)), dec=k[7]<20&&k[7]%1?1:0;
+      return{o:k[6],r:back?+(k[7]*f).toFixed(dec):k[7]}})})),
+    A:[],R:[],W:{s:'',w:'',o:'',t:''}};
+  return d;
+}
+/* Nettoie tout ce qui vient de l'extérieur (lien, sauvegarde) */
+function norm(x){
+  if(!x||!Array.isArray(x.P)||!Array.isArray(x.K)||!x.P.length)return null;
+  const s=(v,n=200)=>String(v??'').slice(0,n), n=v=>v===null||v===''||v===undefined||!isFinite(+v)?null:+v, c=(v,a,b,z)=>{v=Math.round(+v);return v>=a&&v<=b?v:z};
+  const P=x.P.slice(0,120).map(p=>s(p,40)||'–'), ids={};
+  const K=x.K.slice(0,300).map(k=>{const id=uid();ids[s(k.id)]=id;const m=/^(\w+)\.(\d+)$/.exec(k.key||'');
+    return{id,key:m&&Object.hasOwn(TP,m[1])&&TP[m[1]].k[+m[2]]?m[0]:'',n:s(k.n),u:s(k.u,20),dir:+k.dir===-1?-1:1,w:c(k.w,1,5,3),v:P.map((_,i)=>({o:n(k.v?.[i]?.o),r:n(k.v?.[i]?.r)}))}});
+  const ref=v=>ids[s(v)]||'';
+  return{id:uid(),name:s(x.name),org:s(x.org),tpl:Object.hasOwn(TP,x.tpl||'-')?x.tpl:'',cur:s(x.cur,12),ex:!!x.ex,P,at:c(x.at,0,P.length-1,P.length-1),ok:n(x.ok)??100,wn:n(x.wn)??90,cap:x.cap!==false,K,
+    A:(Array.isArray(x.A)?x.A:[]).slice(0,300).map(a=>({id:uid(),n:s(a.n,400),k:ref(a.k),who:s(a.who),due:/^\d{4}-\d\d-\d\d$/.test(a.due)?a.due:'',st:c(a.st,0,2,0)})),
+    R:(Array.isArray(x.R)?x.R:[]).slice(0,100).map(r=>({id:uid(),n:s(r.n,400),p:c(r.p,1,5,3),i:c(r.i,1,5,3)})),
+    W:{s:s(x.W?.s,4000),w:s(x.W?.w,4000),o:s(x.W?.o,4000),t:s(x.W?.t,4000)}};
+}
+function write(){try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){if(canSave)toast(t('noSave'));canSave=false}}
+function save(){
+  if(shared)return;
+  let now=JSON.stringify({cur:S.cur,list:S.list});
+  if(now!==snap&&D().auto){delete D().auto;now=JSON.stringify({cur:S.cur,list:S.list})} // exemple modifié : on ne le remplace plus
+  if(now!==snap){if(snap)past.push(snap);if(past.length>40)past.shift();snap=now}
+  write();const u=$('[data-a=undo]');if(u)u.disabled=!past.length;
+}
+function undo(){if(shared||!past.length)return;const p=JSON.parse(past.pop());S.cur=p.cur;S.list=p.list;snap=JSON.stringify(p);write();render();toast(t('undone'))}
+
+/* ═══ CALCULS ═══ */
+/* 100 % = objectif atteint. Même formule dans les deux sens, valable aussi avec 0 et les négatifs. */
+function rate(k,i){
+  const {o,r}=k.v[i]||{};if(o==null||r==null)return null;
+  const g=(r-o)*k.dir;if(o===0)return g>=0?100:0;
+  return Math.max(0,Math.min(200,100+100*g/Math.abs(o)));
+}
+const stat=(p,d=D())=>p==null?'none':(p=Math.round(p*10)/10)>=d.ok?'good':p>=d.wn?'warn':'bad';
+const cnt=(p,d)=>d.cap?Math.min(100,p):p;
+function score(i,d=D()){let a=0,b=0;for(const k of d.K){const p=rate(k,i);if(p!=null){a+=k.w*cnt(p,d);b+=k.w}}return b?a/b:null}
+function losses(d=D()){const F=d.K.map(k=>({k,p:rate(k,d.at)})).filter(x=>x.p!=null),W=F.reduce((a,x)=>a+x.k.w,0);
+  return F.map(x=>({...x,l:x.k.w*Math.max(0,100-x.p)/W})).filter(x=>x.l>.005).sort((a,b)=>b.l-a.l)}
+function project(ys){ // droite des moindres carrés sur 6 périodes au plus
+  const q=ys.slice(-6).map((y,x)=>[x,y]);const g=q.filter(a=>a[1]!=null);if(g.length<3||g.at(-1)[0]!==q.length-1)return null;
+  const n=g.length,mx=g.reduce((a,b)=>a+b[0],0)/n,my=g.reduce((a,b)=>a+b[1],0)/n;
+  const s=g.reduce((a,b)=>a+(b[0]-mx)*(b[1]-my),0)/g.reduce((a,b)=>a+(b[0]-mx)**2,0);
+  const v=my+s*(q.length-mx);return Math.min(...g.map(a=>a[1]))>=0?Math.max(0,v):v;
+}
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const isLate=a=>a.due&&a.st<2&&a.due<today();
+function reading(d=D()){
+  const s=score(d.at),out=[];if(s==null)return out;
+  const st=stat(s,d);out.push([st,t(st==='good'?'rScore0':st==='warn'?'rScore1':'rScore2',{s:pc(s)})]);
+  const L=losses(d),W=d.K.reduce((a,k)=>a+(rate(k,d.at)!=null?k.w:0),0);
+  if(L[0]&&L[0].l>=.05)out.push([stat(L[0].p,d),t('rPrio',{k:kn(L[0].k),p:nf(L[0].l,1),s:pc(s+L[0].l)})]);
+  const best=d.K.map(k=>({k,p:rate(k,d.at)})).filter(x=>x.p!=null&&x.p>=d.ok).sort((a,b)=>b.p-a.p)[0];
+  if(best)out.push(['good',t('rBest',{k:kn(best.k),s:pc(best.p)})]);
+  for(const k of d.K){const v=k.v.slice(0,d.at+1).map(x=>x.r),[a,b,c]=v.slice(-3);
+    if(v.length>=3&&a!=null&&b!=null&&c!=null&&(b-a)*k.dir<0&&(c-b)*k.dir<0)out.push(['warn',t('rFall',{k:kn(k)})]);
+    const p=rate(k,d.at),o=k.v[d.at].o,pr=project(v);
+    if(p!=null&&p<100&&pr!=null&&(pr-o)*k.dir>=0)out.push(['good',t('rProjOk',{k:kn(k)})])}
+  const late=d.A.filter(isLate).length;if(late)out.push(['bad',t('rLate',{n:late})]);
+  const miss=d.K.filter(k=>rate(k,d.at)==null).length;if(miss)out.push(['none',t('rMiss',{n:miss})]);
+  return out.slice(0,8);
 }
 
-function setStatus(id, msg, cls) {
-  const el = document.getElementById('status-'+id);
-  el.className = 'import-status ' + cls;
-  el.textContent = msg;
-}
+/* ═══ MORCEAUX D'INTERFACE ═══ */
+const SY={good:'✓',warn:'!',bad:'✕',none:'·'};
+const badge=(s,txt)=>`<span class="st ${s}"><b aria-hidden="true">${SY[s]}</b>${txt??t(s)}</span>`;
+const bar=p=>p==null?'':`<div class="bar"><i class="${stat(p)}" style="width:${Math.min(p,125)/1.25}%"></i><u></u></div>`;
+const opt=(L,v)=>L.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`).join('');
+const btn=(a,l,c='',i='',x='')=>`<button type="button" class="btn ${c}" data-a="${a}" ${x}>${i?ic(i):''}${l}</button>`;
+const del=(a,n)=>`<button type="button" class="x" data-a="${a}" title="${t('del')}" aria-label="${t('del')} ${esc(n)}">${ic('x')}</button>`;
 
-// ── READ EXCEL / CSV ─────────────────────────────────────────────────────
-function readExcel(file) {
-  setStatus('xl','⏳ Lecture en cours…','status-info');
-  const reader = new FileReader();
-  reader.onload = e => {
-    try {
-      const wb  = XLSX.read(e.target.result, { type:'binary' });
-      const ws  = wb.Sheets[wb.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(ws, { header:1 });
-      const imported = [];
-      // Skip header row if text
-      rows.forEach((row, i) => {
-        if (i === 0 && isNaN(parseFloat(row[1]))) return; // header
-        const n = String(row[0]||'').trim();
-        const o = parseFloat(row[1]);
-        const r = parseFloat(row[2]);
-        if (n && !isNaN(o) && !isNaN(r)) imported.push({ n, o, r });
-      });
-      if (!imported.length) {
-        setStatus('xl','❌ Aucune donnée valide trouvée. Vérifiez le format (A=Indicateur, B=Objectif, C=Réalisé).','status-err');
-        return;
-      }
-      data = imported;
-      setStatus('xl', `✅ ${imported.length} indicateur(s) importé(s) depuis "${file.name}"`, 'status-ok');
-      compute();
-    } catch(err) {
-      setStatus('xl','❌ Erreur de lecture : '+err.message,'status-err');
-    }
-  };
-  reader.readAsBinaryString(file);
+function spark(k,d){
+  const v=k.v.slice(0,d.at+1).map(x=>x.r).slice(-12),g=v.filter(x=>x!=null);if(g.length<2)return'';
+  const a=Math.min(...g),b=Math.max(...g),X=i=>4+i*82/(v.length-1),Y=y=>b===a?14:23-(y-a)/(b-a)*18;
+  const q=v.map((y,i)=>y==null?null:[X(i),Y(y)]).filter(Boolean),e=q.at(-1);
+  return`<svg width="90" height="28" viewBox="0 0 90 28" role="img" aria-label="${t('trend')}: ${g.map(x=>nf(x)).join(', ')}"><path d="M${q.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L')}" fill="none" stroke="var(--axis)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="4" fill="var(--accent)" stroke="var(--surf)" stroke-width="2"/></svg>`;
 }
+function ticks(a,b){const s0=(b-a)/4||1,m=10**Math.floor(Math.log10(s0)),s=[1,2,2.5,5,10].find(x=>x*m>=s0)*m,o=[];for(let v=Math.floor(a/s)*s;v<=b+s*.999;v+=s)o.push(+v.toPrecision(12));return o}
+function series(d){
+  const k=d.K.find(x=>x.id===trendK),n=d.at+1;
+  if(k)return{y:k.v.slice(0,n).map(x=>x.r),o:k.v.slice(0,n).map(x=>x.o),u:un(k),nm:kn(k)};
+  return{y:d.P.slice(0,n).map((_,i)=>score(i,d)),o:null,u:'%',nm:t('score')};
+}
+function trend(d,W=560){
+  const q=series(d),n=q.y.length,H=250;if(q.y.filter(v=>v!=null).length<2)return null;
+  const pj=project(q.y),m=n+(pj!=null?1:0),all=[...q.y,...(q.o||[]),pj].filter(v=>v!=null);
+  let a=Math.min(...all),b=Math.max(...all);if(a===b){a-=1;b+=1}
+  const T=ticks(a,b);a=T[0];b=T.at(-1);
+  const cf=v=>Math.abs(b)>=1e4?new Intl.NumberFormat(LOC[li()],{notation:'compact',maximumFractionDigits:1}).format(v):nf(v);
+  const L=16+Math.max(...T.map(v=>cf(v).length))*7,R=30,B=30,X=i=>L+(W-L-R)*(m>1?i/(m-1):.5),Y=v=>22+(H-22-B)*(1-(v-a)/(b-a));
+  const path=A=>{let s='',pen=0;A.forEach((v,i)=>{if(v==null){pen=0;return}s+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=1});return s};
+  const every=Math.ceil(m/Math.max(2,Math.floor((W-L-R)/78))),lab=i=>i<n?pLabel(d.P[i]):'';
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(q.nm)}: ${esc(q.y.map((v,i)=>pLabel(d.P[i])+' '+nf(v,1)).join(', '))}">`;
+  for(const v of T)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end">${cf(v)}</text>`;
+  for(let i=n-1;i>=0;i-=every)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(lab(i))}</text>`;
+  if(q.o)s+=`<path d="${path(q.o)}" fill="none" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  s+=`<path d="${path(q.y)}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if(pj!=null)s+=`<path d="M${X(n-1)} ${Y(q.y[n-1])}L${X(n)} ${Y(pj)}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="${X(n)}" cy="${Y(pj)}" r="4" fill="var(--surf)" stroke="var(--accent)" stroke-width="2"/>`;
+  q.y.forEach((v,i)=>{if(v!=null)s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="var(--accent)" stroke="var(--surf)" stroke-width="2"/>`});
+  if(q.y[n-1]!=null)s+=`<text class="v" x="${X(n-1)}" y="${Y(q.y[n-1])-11}" text-anchor="middle">${nf(q.y[n-1],1)}</text>`;
+  s+=`<line class="cx" y1="14" y2="${H-B}" stroke="var(--axis)" visibility="hidden"/></svg>`;
+  const pts=Array.from({length:m},(_,i)=>({x:X(i)/W,y:Y(i<n?(q.y[i]??a):pj)/H,h:i<n?`${esc(lab(i))}<br><b>${nf(q.y[i],1)} ${esc(q.u)}</b>${q.o?`<br>${t('target')} ${nf(q.o[i])}`:''}`:`${t('proj')}<br><b>${nf(pj,1)} ${esc(q.u)}</b>`}));
+  return{svg:s,pts,leg:`<div class="leg"><span><i></i>${t(q.o?'actual':'score')}</span>${q.o?`<span><i class="t"></i>${t('target')}</span>`:''}${pj!=null?`<span><i class="p"></i>${t('proj')}</span>`:''}</div>`};
+}
+function radar(d){
+  const F=d.K.map(k=>({k,p:rate(k,d.at)})).filter(x=>x.p!=null).slice(0,10),n=F.length;if(n<3)return'';
+  const W=460,H=300,cx=W/2,cy=H/2+4,R=100,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+R*v/120*Math.cos(a),cy+R*v/120*Math.sin(a)]};
+  const poly=v=>F.map((_,i)=>pt(i,v).map(z=>z.toFixed(1)).join(',')).join(' ');
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(F.map(x=>kn(x.k)+' '+pc(x.p)).join(', '))}">`;
+  for(const v of[40,80,120])s+=`<polygon points="${poly(v)}" fill="none" stroke="var(--line)"/>`;
+  F.forEach((x,i)=>{const e=pt(i,120),l=pt(i,134),c=Math.cos(-Math.PI/2+i*2*Math.PI/n);let nm=kn(x.k);if(nm.length>21)nm=nm.slice(0,20)+'…';
+    s+=`<line x1="${cx}" y1="${cy}" x2="${e[0]}" y2="${e[1]}" stroke="var(--line)"/><text direction="${S.lang==='ar'?'rtl':'ltr'}" x="${l[0]}" y="${l[1]+4}" text-anchor="${Math.abs(c)<.2?'middle':(c>0)!==(S.lang==='ar')?'start':'end'}">${esc(nm)}</text>`});
+  s+=`<polygon points="${poly(100)}" fill="none" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  const Q=F.map((x,i)=>pt(i,Math.min(120,x.p)));
+  s+=`<polygon points="${Q.map(p=>p.map(z=>z.toFixed(1)).join(',')).join(' ')}" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`;
+  Q.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--accent)" stroke="var(--surf)" stroke-width="2"><title>${esc(kn(F[i].k))}: ${pc(F[i].p)}</title></circle>`);
+  return s+'</svg>';
+}
+function heroH(d){
+  const s=score(d.at,d),pv=d.at?score(d.at-1,d):null,c={good:0,warn:0,bad:0,none:0};d.K.forEach(k=>c[stat(rate(k,d.at),d)]++);
+  const mx=Math.max(120,Math.ceil((s||0)/10)*10,d.ok+10),z=v=>Math.max(0,Math.min(100,v/mx*100));
+  const dl=s!=null&&pv!=null?Math.round((s-pv)*10)/10:null;
+  return`<div class="hero"><div><p class="k">${t('score')}</p><div class="score num">${nf(s,1)}<small> %</small></div>
+  ${dl==null?'':`<p class="delta">${dl?t('vsPrev',{d:N(sg(dl,1)),p:esc(pLabel(d.P[d.at-1]))}):t('same',{p:esc(pLabel(d.P[d.at-1]))})}</p>`}</div>
+  <div><div class="scale"><div class="tr"><i class="bad" style="width:${z(d.wn)}%"></i><i class="warn" style="width:${z(d.ok)-z(d.wn)}%"></i><i class="good" style="flex:1"></i></div>${s==null?'':`<span class="pt" style="inset-inline-start:${z(s)}%"></span>`}<span class="tk" style="inset-inline-start:${z(d.wn)}%">${nf(d.wn)}</span><span class="tk" style="inset-inline-start:${z(d.ok)}%">${nf(d.ok)}</span></div>
+  <div class="counts">${['good','warn','bad','none'].filter(k=>c[k]).map(k=>badge(k,`${t(k)}${S.lang==='fr'?' ':''}: ${c[k]}`)).join('')}</div></div></div>`;
+}
+function kTable(d,print){
+  return`<table class="${print?'':'cards'}"><thead><tr><th>${t('kpi')}</th><th class="r">${t('actual')}</th><th class="r">${t('target')}</th><th class="r">${t('gap')}</th><th style="width:${print?110:170}px">${t('rate')}</th><th></th><th>${t('status')}</th>${print?'':`<th>${t('trend')}</th>`}</tr></thead><tbody>${d.K.map(k=>{
+    const {o,r}=k.v[d.at],p=rate(k,d.at),u=esc(un(k,d));
+    return`<tr><td class="w kn">${esc(kn(k))}<small>${k.dir<0?t('down')+', ':''}${t('weight').toLowerCase()} ${k.w}</small></td><td class="r" data-l="${t('actual')}"><b>${N(nf(r))}</b> <span class="un">${u}</span></td><td class="r" data-l="${t('target')}">${N(nf(o))} <span class="un">${u}</span></td><td class="r" data-l="${t('gap')}">${o==null||r==null?'–':N(sg(+(r-o).toPrecision(10)))}</td><td class="${print?'':'w'}">${bar(p)}</td><td class="r" data-l="${t('rate')}"><b>${N(pc(p))}</b></td><td data-l="${t('status')}">${badge(stat(p,d))}</td>${print?'':`<td>${spark(k,d)}</td>`}</tr>`}).join('')}</tbody></table>`;
+}
+const readH=d=>`<ul class="read">${reading(d).map(([s,x])=>`<li><span class="st ${s}"><b aria-hidden="true">${SY[s]}</b></span><span>${esc(x)}</span></li>`).join('')}</ul>`;
+function prioH(d,print){const L=losses(d).slice(0,6);if(!L.length)return`<p class="sub">${t('prio0')}</p>`;
+  return L.map(x=>`<div class="pr kb"><span class="kn">${esc(kn(x.k))}</span><span><b>${N(nf(x.l,1))}</b> ${t('pts')}</span>${print?'<span></span>':`<button type="button" class="btn sm" data-a="actK:${x.k.id}" aria-label="${t('addAct')} ${esc(kn(x.k))}">${ic('plus')}<span class="hm">${t('addAct')}</span></button>`}<span class="b"><i style="width:${x.l/L[0].l*100}%"></i></span></div>`).join('')}
 
-// ── READ PDF ─────────────────────────────────────────────────────────────
-async function readPDF(file) {
-  setStatus('pdf','⏳ Extraction du texte PDF…','status-info');
-  try {
-    const arrayBuffer = await file.arrayBuffer();
-    const pdf  = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-    let fullText = '';
-    for (let p = 1; p <= pdf.numPages; p++) {
-      const page    = await pdf.getPage(p);
-      const content = await page.getTextContent();
-      fullText += content.items.map(i => i.str).join(' ') + '\n';
-    }
-    const imported = parsePDFText(fullText);
-    if (!imported.length) {
-      setStatus('pdf','⚠️ Aucun tableau détecté. Le PDF sera affiché ci-dessous pour vérification. Saisissez manuellement si besoin.','status-err');
-      return;
-    }
-    data = imported;
-    setStatus('pdf', `✅ ${imported.length} indicateur(s) extrait(s) depuis "${file.name}"`, 'status-ok');
-    compute();
-  } catch(err) {
-    setStatus('pdf','❌ Erreur PDF : '+err.message,'status-err');
+/* ═══ VUES ═══ */
+const V={
+ synth(d){
+  if(!d.K.length||score(d.at)==null)return`<section class="card empty"><p>${t('noData')}</p>${btn('tab:data',t('goData'),'pri')}</section>`;
+  if(trendK&&!d.K.some(k=>k.id===trendK))trendK='';
+  const tr=trend(d,Math.max(290,(Math.min(1240,innerWidth-(innerWidth>820?216:0))-(innerWidth>820?52:28))/(innerWidth>1000?2:1)-(innerWidth>1000?50:32))),rd=radar(d),q=series(d);
+  return`<section class="card">${heroH(d)}</section>
+  <section class="card"><header><h2>${t('kpis')}</h2><p class="sub">${t('rateH')}</p></header>${kTable(d)}</section>
+  <div class="g2"><section class="card"><header><h2>${t('trendT')}</h2><select data-f="trend" style="width:auto;max-width:210px" aria-label="${t('kpi')}">${opt([['',t('score')],...d.K.map(k=>[k.id,kn(k)])],trendK)}</select></header>${tr?`<div class="chart" id="tr">${tr.svg}<div class="tip"></div></div>${tr.leg}<details class="mt"><summary>${t('seeN')}</summary><div class="scroll"><table><thead><tr><th>${t('period')}</th><th class="r">${t(q.o?'actual':'score')}</th>${q.o?`<th class="r">${t('target')}</th>`:''}</tr></thead><tbody>${q.y.map((v,i)=>`<tr><td>${esc(pLabel(d.P[i]))}</td><td class="r">${N(nf(v,1))}</td>${q.o?`<td class="r">${N(nf(q.o[i]))}</td>`:''}</tr>`).join('')}</tbody></table></div></details>`:`<p class="sub">${t('need2')}</p>`}</section>
+  <section class="card"><header><h2>${t('prioT')}</h2></header><p class="sub">${t('prioS')}</p>${prioH(d)}</section></div>
+  <div class="g2"><section class="card"><header><h2>${t('readT')}</h2></header>${readH(d)}</section>
+  ${rd?`<section class="card"><header><h2>${t('radar')}</h2></header><p class="sub">${t('radarS')}</p><div class="chart">${rd}</div></section>`:''}</div>`;
+ },
+ data(d){
+  return`<section class="card"><header><div><h2>${t('kpis')}, ${esc(pLabel(d.P[d.at]))}</h2><p class="sub">${t('dataS')}</p></div><div class="row">${btn('addP',t('addP'),'sm','plus')}${d.P.length>1?btn('delP',t('delP'),'sm dng'):''}</div></header>
+  ${d.K.length?`<table class="edit cards"><thead><tr><th style="width:23%">${t('kpi')}</th><th>${t('unit')}</th><th>${t('target')}</th><th>${t('actual')}</th><th style="width:185px">${t('dir')}</th><th>${t('weight')}</th><th>${t('rate')}</th><th></th></tr></thead><tbody>${d.K.map(k=>{const v=k.v[d.at],I=(f,x,c='',m='')=>`<input data-f="K:${k.id}:${f}" value="${esc(x)}" class="${c}" ${m} aria-label="${t({n:'kpi',u:'unit',o:'target',r:'actual'}[f])} ${esc(kn(k))}">`;
+   const sh=x=>x==null?'':String(x).replace('.',S.lang==='en'?'.':',');
+   return`<tr><td class="w">${I('n',kn(k))}</td><td data-l="${t('unit')}">${I('u',un(k,d))}</td><td data-l="${t('target')}">${I('o',sh(v.o),'n','inputmode="decimal" dir="ltr"')}</td><td data-l="${t('actual')}">${I('r',sh(v.r),'n','inputmode="decimal" dir="ltr"')}</td><td data-l="${t('dir')}"><select data-f="K:${k.id}:dir" aria-label="${t('dir')}">${opt([[1,t('up')],[-1,t('down')]],k.dir)}</select></td><td data-l="${t('weight')}"><select data-f="K:${k.id}:w" aria-label="${t('weight')}">${opt([1,2,3,4,5].map(x=>[x,x]),k.w)}</select></td><td data-l="${t('rate')}" data-rate="${k.id}">${rateC(k,d)}</td><td>${del('delK:'+k.id,kn(k))}</td></tr>`}).join('')}</tbody></table>`:''}
+  <div class="mt">${btn('addK',t('addK'),d.K.length?'':'pri','plus')}</div></section>
+  <section class="card"><header><div><h2>${t('imp')}</h2><p class="sub">${t('impS')}</p></div>${btn('model',t('model'),'sm')}</header>
+  <div class="g2"><div class="drop" id="drop"><strong>${t('drop')}</strong><span class="sub">${t('dropS')}</span><input type="file" data-f="file" accept=".xlsx,.xls,.csv,.tsv,.txt,.pdf" aria-label="${t('drop')}"></div>
+  <div><label class="f">${t('paste')}<textarea id="paste" rows="3" dir="auto"></textarea></label><div class="mt">${btn('paste',t('pasteB'),'sm')}</div></div></div></section>`;
+ },
+ plan(d){
+  return`<section class="card"><header><h2>${t('planFull')}</h2>${btn('addA',t('newAct'),'sm pri','plus')}</header>${d.A.length?`<table class="edit cards duo"><thead><tr><th style="width:34%">${t('action')}</th><th>${t('kpi')}</th><th>${t('owner')}</th><th>${t('due')}</th><th>${t('status')}</th><th></th></tr></thead><tbody>${d.A.map(a=>`<tr><td class="w"><input data-f="A:${a.id}:n" value="${esc(a.n)}" aria-label="${t('action')}"></td><td data-l="${t('kpi')}"><select data-f="A:${a.id}:k" aria-label="${t('kpi')}">${opt([['',t('anyK')],...d.K.map(k=>[k.id,kn(k)])],a.k)}</select></td><td data-l="${t('owner')}"><input data-f="A:${a.id}:who" value="${esc(a.who)}" aria-label="${t('owner')}"></td><td data-l="${t('due')}"><input type="date" data-f="A:${a.id}:due" value="${a.due}" aria-label="${t('due')}"><span data-late="${a.id}">${isLate(a)?badge('bad',t('late')):''}</span></td><td data-l="${t('status')}"><select data-f="A:${a.id}:st" aria-label="${t('status')}">${opt([[0,t('todo')],[1,t('doing')],[2,t('done')]],a.st)}</select></td><td>${del('delA:'+a.id,a.n)}</td></tr>`).join('')}</tbody></table>`:`<p class="empty">${t('noAct')}</p>`}</section>
+  ${losses(d).length?`<section class="card"><header><h2>${t('prioT')}</h2></header><p class="sub">${t('prioS')}</p>${prioH(d)}</section>`:''}`;
+ },
+ risk(d){
+  return`<section class="card"><header><div><h2>${t('mx')}</h2><p class="sub">${t('mxS')}</p></div><div class="row">${btn('sugR',t('sugR'),'sm')}${btn('addR',t('newR'),'sm pri','plus')}</div></header><div class="g2" style="align-items:start"><div id="mx">${matrix(d)}</div><div>${d.R.length?`<table class="edit cards duo"><thead><tr><th></th><th style="width:55%">${t('rk')}</th><th>${t('prob')}</th><th>${t('impact')}</th><th></th></tr></thead><tbody>${d.R.map((r,i)=>`<tr><td class="nb"><b>${i+1}</b></td><td class="w"><input data-f="R:${r.id}:n" value="${esc(r.n)}" aria-label="${t('rk')}"></td>${['p','i'].map(f=>`<td data-l="${t(f==='p'?'prob':'impact')}"><select data-f="R:${r.id}:${f}" aria-label="${t(f==='p'?'prob':'impact')}">${opt([1,2,3,4,5].map(x=>[x,x]),r[f])}</select></td>`).join('')}<td>${del('delR:'+r.id,r.n)}</td></tr>`).join('')}</tbody></table>`:`<p class="empty">${t('noR')}</p>`}</div></div></section>
+  <section class="card"><header><div><h2>${t('swot')}</h2><p class="sub">${t('perL')}</p></div>${btn('swF',t('swF'),'sm')}</header><div class="sw">${['s','w','o','t'].map(k=>`<label class="f">${t(k)}<textarea data-f="W:_:${k}" dir="auto">${esc(d.W[k])}</textarea></label>`).join('')}</div></section>`;
+ },
+ set(d){
+  const F=(k,l,x='')=>`<label class="f">${l}<input data-f="D:_:${k}" value="${esc(k==='name'?dn(d):d[k])}" ${x}></label>`;
+  return`<section class="card"><header><h2>${t('this')}</h2></header><div class="fg">${F('name',t('name'))}${F('org',t('org'))}${F('cur',t('cur'),'list="cur"')}<datalist id="cur">${['MAD','DZD','TND','XOF','XAF','EUR','USD','GBP','SAR','AED','EGP','CAD','CHF'].map(c=>`<option>${c}</option>`).join('')}</datalist></div>
+  <h2 class="mt">${t('thr')}</h2><div class="fg mt">${F('ok',t('thO'),'inputmode="decimal" dir="ltr"')}${F('wn',t('thW'),'inputmode="decimal" dir="ltr"')}</div>
+  <label class="chk mt"><input type="checkbox" data-f="D:_:cap"${d.cap?' checked':''}><span>${t('cap')}<br><span class="sub">${t('capH')}</span></span></label></section>
+  <section class="card"><header><h2>${t('mine')}</h2>${btn('new',t('newD'),'sm pri','plus')}</header><table><tbody>${S.list.map(x=>`<tr><td class="kn">${esc(dn(x))}<small>${esc(x.org)}</small></td><td class="r"><div class="row" style="justify-content:flex-end">${x.id===D().id?badge('good',t('opened')):btn('open:'+x.id,t('open'),'sm')}${btn('dup:'+x.id,t('dup'),'sm')}${del('delD:'+x.id,dn(x))}</div></td></tr>`).join('')}</tbody></table></section>
+  <section class="card"><header><div><h2>${t('bak')}</h2><p class="sub">${t('bakS')}</p></div></header><div class="row">${btn('bakD',t('bakD'))}<span style="position:relative">${btn('bakU',t('bakU'))}<input id="bakF" type="file" accept=".json" data-f="bak" hidden></span></div></section>`;
+ }
+};
+const rateC=(k,d)=>{const p=rate(k,d.at);return p==null?badge('none'):badge(stat(p,d),N(pc(p)))};
+function matrix(d){let h='<div class="mx">';for(let p=5;p>=1;p--){h+=`<div class="ax">${p}</div>`;for(let i=1;i<=5;i++){const v=p*i;h+=`<div class="${v<=5?'l':v<=12?'m':'h'}">${d.R.map((r,n)=>r.p===p&&r.i===i?`<b title="${esc(r.n)}">${n+1}</b>`:'').join('')}</div>`}}
+  h+='<div class="ax"></div>'+[1,2,3,4,5].map(i=>`<div class="ax">${i}</div>`).join('')+'</div>';
+  return h+`<div class="counts mt">${badge('good',t('low'))}${badge('warn',t('mid'))}${badge('bad',t('high'))}</div>`}
+
+function render(){
+  const d=D(),R=document.documentElement;R.lang=S.lang;R.dir=S.lang==='ar'?'rtl':'ltr';
+  R.dataset.theme=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  const pr=document.body.classList.contains('present');
+  $('#app').innerHTML=`<aside class="side"><a class="brand" href="https://www.nbprof.com">NBProf<small>${t('tagline')}</small></a><nav class="nav">${['synth','data','plan','risk','set'].map(k=>`<button type="button" data-a="tab:${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}<span>${t(k)}</span></button>`).join('')}</nav><p class="foot">${t('local')}<br><a href="https://www.nbprof.com">nbprof.com</a></p></aside>
+  <main class="main"><div class="top"><div class="ttl"><h1>${esc(dn(d))}</h1><p>${esc([d.org,TP[d.tpl]&&d.name?TP[d.tpl].t[li()]:''].filter(Boolean).join(', '))}</p></div><div class="tools">
+  <select class="keep" data-f="at" aria-label="${t('period')}">${opt(d.P.map((p,i)=>[i,pLabel(p)]).reverse(),d.at)}</select>
+  <select data-f="lang" aria-label="${t('lang')}">${opt([['fr','Français'],['ar','العربية'],['en','English']],S.lang)}</select>
+  ${[['undo','undo'],['theme','theme'],['present','present']].map(([a,i])=>`<button type="button" class="btn ic ${a==='present'?'keep':''}" data-a="${a}" title="${t(a==='present'&&pr?'exitP':a)}" aria-label="${t(a==='present'&&pr?'exitP':a)}" ${a==='undo'&&(shared||!past.length)?'disabled':''}>${ic(a==='present'&&pr?'x':i)}</button>`).join('')}
+  ${btn('exp',t('exp'),'pri','exp')}</div></div>
+  ${shared?`<div class="note"><span>${t('sharedN')}</span><div>${btn('keep',t('keep'),'sm')}${btn('leave',t('close'),'sm')}</div></div>`:d.ex?`<div class="note"><span>${t('sampleN')}</span><div>${btn('new',t('startMine'),'sm')}</div></div>`:''}
+  <div id="view">${V[tab](d)}</div></main>`;
+  hover();
+}
+function hover(){
+  const c=$('#tr');if(!c)return;const tr=trend(D(),+$('svg',c).viewBox.baseVal.width),tip=$('.tip',c),cx=$('.cx',c);
+  const show=i=>{const p=tr.pts[i],b=c.getBoundingClientRect(),w=$('svg',c).viewBox.baseVal.width;tip.innerHTML=p.h;tip.style.display='block';const h=tip.offsetWidth/2;tip.style.left=Math.max(h,Math.min(b.width-h,p.x*b.width))+'px';tip.style.top=Math.max(tip.offsetHeight,p.y*b.height-14)+'px';cx.setAttribute('x1',p.x*w);cx.setAttribute('x2',p.x*w);cx.setAttribute('visibility','visible')};
+  const at=e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width;let j=0;tr.pts.forEach((p,i)=>{if(Math.abs(p.x-x)<Math.abs(tr.pts[j].x-x))j=i});return j};
+  let cur=tr.pts.length-1;c.tabIndex=0;
+  c.onpointermove=c.onpointerdown=e=>show(cur=at(e));
+  c.onpointerleave=c.onblur=()=>{tip.style.display='none';cx.setAttribute('visibility','hidden')};
+  c.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cur=Math.max(0,Math.min(tr.pts.length-1,cur+(e.key==='ArrowLeft'?-1:1)));show(cur)}};
+}
+let tT;function toast(m,u){const e=$('#toast');e.innerHTML=`<span>${esc(m)}</span>${u&&!shared?`<button type="button" data-a="undo">${t('undoS')}</button>`:''}`;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),u?7000:4500)}
+function dialog(title,body,foot=''){const d=$('#dlg');d.innerHTML=`<div class="dlg"><header><h2>${title}</h2><button type="button" class="x" data-a="dx" aria-label="${t('close')}">${ic('x')}</button></header>${body}${foot?`<footer>${foot}</footer>`:''}</div>`;if(!d.open)d.showModal();d.scrollTop=0}
+const dx=()=>{if($('#dlg').open)$('#dlg').close()};
+
+/* ═══ ACTIONS ═══ */
+const drop=(L,id)=>{const i=L.findIndex(x=>x.id===id);if(i>-1)L.splice(i,1)};
+const go=()=>{save();render()};
+const focusLast=s=>{const e=$$(s).at(-1);if(e){e.focus();e.select?.()}};
+const ACT={
+ tab(k){tab=k;render();scrollTo(0,0)},
+ undo, dx,
+ theme(){S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';write();render()},
+ async present(){const on=!document.body.classList.contains('present');document.body.classList.toggle('present',on);if(on)tab='synth';render();try{if(on)await document.documentElement.requestFullscreen();else if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}},
+ keep(){const d=shared;shared=null;d.ex=false;S.list.push(d);S.cur=d.id;go()},
+ leave(){shared=null;render()},
+ addK(){const d=D();d.K.push({id:uid(),key:'',n:t('newK'),u:'',dir:1,w:3,v:d.P.map(()=>({o:null,r:null}))});go();focusLast('[data-f$=":n"]')},
+ delK(id){drop(D().K,id);go();toast(t('deleted'),1)},
+ addP(){dialog(t('addP'),`<label class="f">${t('pName')}<input id="pn" value="${esc(nextP(D().P.at(-1)))}" maxlength="40"></label><p class="sub mt">${t('pHelp')}</p>`,btn('addP2',t('addP'),'pri'));$('#pn').select()},
+ addP2(){const d=D(),p=$('#pn').value.trim();if(!p)return;d.P.push(p);d.K.forEach(k=>k.v.push({o:k.v.at(-1).o,r:null}));d.at=d.P.length-1;dx();tab='data';go()},
+ delP(){const d=D();if(d.P.length<2)return;d.P.splice(d.at,1);d.K.forEach(k=>k.v.splice(d.at,1));d.at=Math.min(d.at,d.P.length-1);go();toast(t('deleted'),1)},
+ addA(){D().A.push({id:uid(),n:'',k:'',who:'',due:'',st:0});go();focusLast('[data-f^="A:"][data-f$=":n"]')},
+ actK(id){const d=D(),k=d.K.find(x=>x.id===id);d.A.push({id:uid(),n:t('fixK',{k:kn(k)}),k:id,who:'',due:'',st:0});tab='plan';go();focusLast('[data-f^="A:"][data-f$=":n"]')},
+ delA(id){drop(D().A,id);go();toast(t('deleted'),1)},
+ addR(){D().R.push({id:uid(),n:'',p:3,i:3});go();focusLast('[data-f^="R:"][data-f$=":n"]')},
+ delR(id){drop(D().R,id);go();toast(t('deleted'),1)},
+ sugR(){const d=D();let n=0;for(const {k,p} of losses(d)){const nm=t('rkK',{k:kn(k)});if(d.R.some(r=>r.n===nm))continue;d.R.push({id:uid(),n:nm,p:p>=95?2:p>=90?3:p>=80?4:5,i:k.w});n++}n?go():toast(t('sugR0'))},
+ swF(){const d=D(),add=(f,L)=>{const cur=d.W[f].split('\n').filter(Boolean);for(const x of L)if(!cur.includes(x))cur.push(x);d.W[f]=cur.join('\n')};
+  const F=d.K.map(k=>({k,s:stat(rate(k,d.at),d),p:rate(k,d.at)})),l=x=>`${kn(x.k)} : ${pc(x.p)}`;add('s',F.filter(x=>x.s==='good').map(l));add('w',F.filter(x=>x.s==='bad'||x.s==='warn').map(l));go()},
+ new(){dialog(t('tplT'),`<p class="sub">${t('tplS')}</p><label class="chk mt"><input type="checkbox" id="ex"><span>${t('ex')}</span></label><div class="tpls mt"><button type="button" data-a="mk:">${t('blank')}<small>${t('blankS')}</small></button>${Object.keys(TP).map(k=>`<button type="button" data-a="mk:${k}">${TP[k].t[li()]}<small>${TP[k].k.slice(0,2).map(x=>x[li()]).join(S.lang==='ar'?'، ':', ')}</small></button>`).join('')}</div>`)},
+ mk(k){const ex=$('#ex').checked,c=D()?.cur,d=make(k,ex&&k);if(c)d.cur=c;shared=null;S.list=S.list.filter(x=>!(x.ex&&x.auto));S.list.push(d);S.cur=d.id;tab=d.ex?'synth':'data';dx();go()},
+ open(id){shared=null;S.cur=id;tab='synth';go();scrollTo(0,0)},
+ dup(id){const s=S.list.find(x=>x.id===id),d=norm(clone(s));d.name=t('copyOf',{n:dn(s)});S.list.push(d);go()},
+ delD(id){drop(S.list,id);if(!S.list.length){const d=make('commerce',true);d.auto=1;S.list.push(d)}if(!S.list.some(x=>x.id===S.cur))S.cur=S.list[0].id;go();toast(t('deleted'),1)},
+ bakD(){dl(new Blob([JSON.stringify({app:'nbprof-dashboard',v:3,list:S.list})],{type:'application/json'}),`NBProf_Dashboard_${today()}.json`)},
+ bakU(){$('#bakF').click()},
+ paste(){const x=$('#paste').value;if(x.trim())mapDlg(parseCSV(x));else $('#paste').focus()},
+ mapOk(){doImport()},
+ exp(){const I=(a,i,k)=>`<button type="button" data-a="${a}">${ic(i)}<span>${t(k)}</span><small>${t(k+'S')}</small></button>`;dialog(t('exp'),`<div class="mi">${I('pdf','pdf','ePdf')}${I('xls','data','eXls')}${I('csv','plan','eCsv')}${I('lnk','lnk','eLnk')}${I('ai','ai','eAi')}</div>`)},
+ pdf(){dx();report();const o=document.title;document.title=fname();setTimeout(()=>{print();document.title=o},60)},
+ xls:exportXlsx, model:()=>exportXlsx(true),
+ csv(){const d=D(),q=v=>{v=String(v??'');if(/^[=+@\-\t]/.test(v)&&num(v)==null)v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},x=v=>v==null?'':String(+v.toPrecision(10)).replace('.',S.lang==='en'?'.':',');
+  const R=[[t('period'),t('kpi'),t('unit'),t('dir'),t('weight'),t('target'),t('actual'),t('gap'),t('rate')+' (%)',t('status')]];
+  d.P.forEach((p,i)=>d.K.forEach(k=>{const v=k.v[i],a=rate(k,i);R.push([p,kn(k),un(k),t(k.dir>0?'up':'down'),k.w,x(v.o),x(v.r),v.o==null||v.r==null?'':x(v.r-v.o),a==null?'':x(+a.toFixed(1)),t(stat(a,d))])}));
+  dl(new Blob(['\ufeff'+R.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}),fname()+'.csv');dx()},
+ async lnk(){const u=await link();dialog(t('eLnk'),`<p class="sub">${t('eLnkS')}.</p><textarea class="mt" id="cp" rows="4" readonly dir="ltr">${esc(u)}</textarea>`,(navigator.share?btn('shr',t('eLnk')):'')+btn('cp',t('copy'),'pri'))},
+ shr(){navigator.share({title:dn(D()),url:$('#cp').value}).catch(()=>{})},
+ ai(){dialog(t('eAi'),`<p class="sub">${t('aiN')}</p><textarea class="mt" id="cp" rows="13" dir="auto">${esc(aiText())}</textarea>`,btn('cp',t('copy'),'pri'))},
+ async cp(){const e=$('#cp');try{await navigator.clipboard.writeText(e.value)}catch(x){e.select();document.execCommand('copy')}dx();toast(t('copied'))}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b){if(e.target===$('#dlg'))dx();return}if(b.disabled)return;const [a,...r]=b.dataset.a.split(':');Promise.resolve(ACT[a](r.length?r.join(':'):undefined)).catch(fail)});
+document.addEventListener('change',e=>{
+  const f=e.target.dataset?.f;if(!f)return;const d=D(),v=e.target.value,[g,id,k]=f.split(':');
+  if(f==='lang'){S.lang=v;write();return render()}
+  if(f==='at'){d.at=+v;save();return render()}
+  if(f==='trend'){trendK=v;render();return $('[data-f=trend]').focus()}
+  if(f==='file'){readFile(e.target.files[0]);e.target.value='';return}
+  if(f==='bak'){restore(e.target.files[0]);e.target.value='';return}
+  if(f.startsWith('M:'))return mapPrev();
+  if(g==='K'){const x=d.K.find(y=>y.id===id);
+    if(k==='o'||k==='r'){const n=v.trim()?num(v):null;if(v.trim()&&n==null){e.target.value=x.v[d.at][k]??'';}else x.v[d.at][k]=n}
+    else if(k==='n'){if(!v.trim()){e.target.value=kn(x);return}if(UN[x.u])x.u=un(x);x.key='';x.n=v.trim()}
+    else if(k==='u'){if(x.key){x.n=kn(x);x.key=''}x.u=v.trim()}
+    else x[k]=+v;
+    const c=$(`[data-rate="${id}"]`);if(c)c.innerHTML=rateC(x,d)}
+  else if(g==='A'){const a=d.A.find(y=>y.id===id);a[k]=k==='st'?+v:v;const l=$(`[data-late="${id}"]`);if(l)l.innerHTML=isLate(a)?badge('bad',t('late')):''}
+  else if(g==='R'){const r=d.R.find(y=>y.id===id);r[k]=k==='n'?v:+v;$('#mx').innerHTML=matrix(d)}
+  else if(g==='W')d.W[k]=v;
+  else if(g==='D'){
+    if(k==='cap')d.cap=e.target.checked;
+    else if(k==='ok'||k==='wn'){const n=num(v);if(n!=null&&n>0&&n<=200){d[k]=n;if(d.wn>d.ok){d[k==='ok'?'wn':'ok']=n;$(`[data-f="D:_:${k==='ok'?'wn':'ok'}"]`).value=n}}else e.target.value=d[k]}
+    else{d[k]=v.trim();if(k==='name')$('.top h1').textContent=dn(d)}}
+  save();
+});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.shiftKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Enter'&&e.target.id==='pn')ACT.addP2()});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('present')){document.body.classList.remove('present');render()}});
+for(const n of['dragover','dragleave','drop'])document.addEventListener(n,e=>{const z=$('#drop');if(!z||![...(e.dataTransfer?.types||[])].includes('Files'))return;e.preventDefault();z.classList.toggle('on',n==='dragover');if(n==='drop')readFile(e.dataTransfer.files[0])});
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&!shared){load();render()}});
+let rT,rW=innerWidth;addEventListener('resize',()=>{if(innerWidth===rW)return;rW=innerWidth;clearTimeout(rT);rT=setTimeout(()=>{if(tab==='synth')render()},200)});
+addEventListener('beforeprint',()=>report());
+
+/* ═══ IMPORT ═══ */
+const LIB={xl:['https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz','ExcelJS'],pdf:['https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e','pdfjsLib']};
+function lib(n){const [u,h,g]=LIB[n];return window[g]?Promise.resolve(window[g]):new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.integrity=h;s.crossOrigin='anonymous';s.onload=()=>ok(window[g]);s.onerror=()=>{s.remove();ko(new Error('lib'))};document.head.append(s)})}
+const fail=e=>{console.error(e);toast(e?.message==='lib'?t('libNo'):t('impNo'))};
+async function readFile(f){
+  if(!f)return;const x=f.name.toLowerCase().split('.').pop();
+  if(x==='xls')return toast(t('impXls'));
+  toast(t('busy'));
+  try{
+    const b=await f.arrayBuffer();let rows;
+    if(x==='xlsx')rows=await readXlsx(b);else if(x==='pdf')rows=await readPdf(b);
+    else{let s;try{s=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){s=new TextDecoder('windows-1252').decode(b)}rows=parseCSV(s)}
+    $('#toast').classList.remove('on');mapDlg(rows);
+  }catch(e){fail(e)}
+}
+function parseCSV(s){
+  s=s.replace(/^\ufeff/,'');const l=s.split(/\r?\n/).slice(0,10).join('\n'),c=['\t',';','|',','].map(x=>[x,l.split(x).length]);let q=c[0][1]>1?'\t':c[1][1]>1?';':c[2][1]>1?'|':',';
+  const R=[[]];let v='',in_=false;
+  for(let i=0;i<s.length;i++){const ch=s[i];
+    if(in_){if(ch==='"'){if(s[i+1]==='"'){v+='"';i++}else in_=false}else v+=ch}
+    else if(ch==='"'&&!v)in_=true;else if(ch===q){R.at(-1).push(v);v=''}else if(ch==='\n'){R.at(-1).push(v);v='';R.push([])}else if(ch!=='\r')v+=ch}
+  R.at(-1).push(v);return R.map(r=>r.map(x=>x.trim())).filter(r=>r.some(Boolean));
+}
+async function readXlsx(b){
+  const X=await lib('xl'),wb=new X.Workbook();await wb.xlsx.load(b);let best=[];
+  for(const ws of wb.worksheets){const R=[];ws.eachRow(r=>{const o=[];r.eachCell({includeEmpty:true},(c,i)=>{let v=c.value;if(v&&typeof v==='object')v='result'in v?v.result:v.richText?v.richText.map(z=>z.text).join(''):v.text??(v instanceof Date?v.toISOString().slice(0,10):'');if(typeof v==='number'&&/%/.test(c.numFmt||''))v=+(v*100).toPrecision(12);o[i-1]=v??''});R.push(Array.from(o,z=>z??''))});if(R.length&&!best.length)best=R}
+  return best;
+}
+async function readPdf(b){
+  const P=await lib('pdf');
+  if(!P.GlobalWorkerOptions.workerSrc){const u=LIB.pdf[0].replace('pdf.min','pdf.worker.min');P.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([`importScripts("${u}")`],{type:'text/javascript'}))}
+  const pdf=await P.getDocument({data:b,isEvalSupported:false}).promise,R=[];
+  for(let p=1;p<=Math.min(pdf.numPages,20);p++){
+    const it=(await(await pdf.getPage(p)).getTextContent()).items.filter(i=>i.str.trim()).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width,h:Math.abs(i.transform[3])||10,rtl:i.dir==='rtl'}));
+    const L=[];for(const i of it.sort((a,b)=>b.y-a.y)){const l=L.find(z=>Math.abs(z.y-i.y)<i.h*.5);l?l.c.push(i):L.push({y:i.y,c:[i]})}
+    for(const l of L){l.c.sort((a,b)=>a.x-b.x);const o=[];let e=null;for(const i of l.c){if(e!=null&&i.x-e<i.h*.9)o[o.length-1]+=(i.x-e>i.h*.12?' ':'')+i.s;else o.push(i.s);e=i.x+i.w}if(l.c.some(i=>i.rtl))o.reverse();R.push(o.map(z=>z.trim()))}
   }
+  return R;
 }
-
-// ── PARSE PDF TEXT ───────────────────────────────────────────────────────
-// Tries to find patterns: "Label  [number]  [number]"
-function parsePDFText(text) {
-  const results = [];
-  // Strategy 1: lines with 2 numbers
-  const lines = text.split(/[\n\r]+/);
-  lines.forEach(line => {
-    const nums = line.match(/[\d\s.,]+/g);
-    if (!nums || nums.length < 2) return;
-    const clean = line.replace(/[\d.,]/g,'').trim().replace(/\s+/g,' ');
-    const n  = clean.split(/\s{2,}/)[0].trim();
-    const ns = [...line.matchAll(/[\d]+(?:[.,][\d]+)?/g)].map(m=>parseFloat(m[0].replace(',','.')));
-    if (n.length>1 && ns.length>=2) results.push({ n, o:ns[0], r:ns[1] });
-  });
-  return results;
+const HD={p:/^(p[ée]riode?|mois|month|date|الفترة|الشهر)$/i,n:/^(nom|libell|indicat|indice|kpi|name|metric|rubrique|désignation|designation|المؤشر|مؤشر|الاسم|البيان)/i,o:/(objectif|cible|target|goal|prévu|prevu|budget|plan|الهدف|هدف|المتوقع)/i,r:/(réalis|realis|actuel|actual|résultat|resultat|result|valeur|value|المنجز|المُنجَز|منجز|النتيجة|المحقق)/i,u:/^(unit|الوحدة|وحدة)/i,dir:/^(sens|direction|الاتجاه)/i,w:/^(poids|weight|pond|coef|الوزن)/i};
+function mapDlg(rows){
+  rows=(rows||[]).filter(r=>r.some(c=>c!==''&&c!=null)).slice(0,600);
+  let hi=-1,map={};
+  for(let i=0;i<Math.min(15,rows.length)&&hi<0;i++){const m={};rows[i].forEach((c,j)=>{for(const k in HD)if(m[k]==null&&HD[k].test(String(c).trim())){m[k]=j;break}});if(m.o!=null&&m.r!=null){hi=i;map=m}}
+  const body=rows.slice(hi+1),w=Math.max(0,...rows.map(r=>r.length));
+  if(map.n==null||hi<0){const sc=Array.from({length:w},(_,j)=>{const c=body.map(r=>r[j]).filter(x=>x!==''&&x!=null);return c.length?c.filter(x=>num(x)!=null).length/c.length:0});
+    const nc=sc.findIndex((s,j)=>s<.5&&body.some(r=>r[j])),ns=sc.map((s,j)=>[s,j]).filter(x=>x[0]>=.5&&x[1]!==nc).map(x=>x[1]);map={n:map.n??nc,o:map.o??ns[0],r:map.r??ns[1],...(map.u!=null?{u:map.u}:{}),...(map.p!=null?{p:map.p}:{})}}
+  if(w<3||map.n<0||map.o==null||map.r==null)return toast(t('impNo'));
+  pend={body,head:hi>=0?rows[hi]:null,w};
+  const cols=Array.from({length:w},(_,j)=>[j,(pend.head?.[j]||String(body[0]?.[j]??'')||'#'+(j+1)).toString().slice(0,34)]);
+  const F=(k,l,o)=>`<label class="f">${l}<select data-f="M:${k}">${opt([...(o?[['',t('ignore')]]:[]),...cols],map[k]??'')}</select></label>`;
+  dialog(t('mapT'),`<div class="fg">${F('n',t('kpi'))}${F('o',t('target'))}${F('r',t('actual'))}${F('u',t('unit'),1)}${F('dir',t('dir'),1)}${F('w',t('weight'),1)}${F('p',t('period'),1)}</div><div id="mp" class="mt"></div><label class="chk mt"><input type="checkbox" id="rep"${D().ex||!D().K.length?' checked':''}><span>${t('repl')}<br><span class="sub">${t('replH')}</span></span></label>`,btn('dx',t('cancel'))+btn('mapOk',t('imp'),'pri'));
+  mapPrev();
 }
-
-// ── DOWNLOAD TEMPLATE ────────────────────────────────────────────────────
-function downloadTemplate() {
-  const wb = XLSX.utils.book_new();
-  const rows = [
-    ['Indicateur','Objectif','Réalisé'],
-    ['Chiffre d\'affaires (MDH)','320','308'],
-    ['Satisfaction client (%)','80','78'],
-    ['Productivité (%)','100','84'],
-    ['Nouveaux clients','4500','4820'],
-  ];
-  const ws = XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols'] = [{wch:30},{wch:14},{wch:14}];
-  // Style header
-  ['A1','B1','C1'].forEach(c => {
-    if (!ws[c]) return;
-    ws[c].s = { fill:{ fgColor:{ rgb:"1B2A4A" } }, font:{ color:{ rgb:"C8922A" }, bold:true } };
-  });
-  XLSX.utils.book_append_sheet(wb, ws, 'Données');
-  XLSX.writeFile(wb, 'NBProf_Modele_Import.xlsx');
+function mapRows(){const g=k=>{const v=$(`[data-f="M:${k}"]`).value;return v===''?-1:+v},m={n:g('n'),o:g('o'),r:g('r'),u:g('u'),dir:g('dir'),w:g('w'),p:g('p')};
+  return pend.body.map(r=>({p:m.p<0?'':String(r[m.p]??'').trim().slice(0,40),n:String(r[m.n]??'').trim().slice(0,200),o:num(r[m.o]),r:num(r[m.r]),u:m.u<0?null:String(r[m.u]??'').slice(0,20),dir:m.dir<0?null:/bas|lower|down|-1|↓|أقل|الأقل/i.test(String(r[m.dir]??''))?-1:1,w:m.w<0?null:Math.min(5,Math.max(1,Math.round(num(r[m.w])||3)))})).filter(x=>/\p{L}/u.test(x.n)&&(x.o!=null||x.r!=null))}
+function mapPrev(){const R=mapRows();$('#mp').innerHTML=`<p class="sub">${t('mapS',{n:new Set(R.map(x=>x.n)).size})}</p><div class="scroll"><table><thead><tr><th>${t('kpi')}</th><th class="r">${t('target')}</th><th class="r">${t('actual')}</th></tr></thead><tbody>${R.slice(0,6).map(x=>`<tr><td>${esc(x.n)}</td><td class="r">${N(nf(x.o))}</td><td class="r">${N(nf(x.r))}</td></tr>`).join('')}</tbody></table></div>`;$('[data-a=mapOk]').disabled=!R.length}
+function doImport(){
+  const d=D(),R=mapRows();if(!R.length)return;
+  if($('#rep').checked){d.K=[];if(d.ex){d.P=[d.P[d.at]];d.at=0;d.A=[];d.R=[];d.W={s:'',w:'',o:'',t:''};delete d.auto}}
+  d.ex=false;
+  const ps=[...new Set(R.map(x=>x.p).filter(Boolean))].slice(0,120);
+  if(ps.length){if(!d.K.length){d.P=ps;d.at=ps.length-1}else ps.forEach(p=>{if(!d.P.includes(p)){d.P.push(p);d.K.forEach(k=>k.v.push({o:null,r:null}))}});
+    if(d.P.every(p=>/^\d{4}(-\d\d)?$/.test(p))){const o=d.P.map((p,i)=>[p,i]).sort((a,b)=>a[0]<b[0]?-1:1).map(a=>a[1]);d.P=o.map(i=>d.P[i]);d.K.forEach(k=>k.v=o.map(i=>k.v[i]))}d.at=d.P.length-1}
+  for(const x of R){let k=d.K.find(y=>kn(y).toLowerCase()===x.n.toLowerCase());if(!k){k={id:uid(),key:'',n:x.n,u:'',dir:1,w:3,v:d.P.map(()=>({o:null,r:null}))};d.K.push(k)}
+    k.v[x.p?d.P.indexOf(x.p):d.at]={o:x.o,r:x.r};if(x.u!=null&&x.u!==un(k)){if(k.key){k.n=kn(k);k.key=''}k.u=x.u}if(x.dir)k.dir=x.dir;if(x.w)k.w=x.w}
+  dx();go();toast(t('impOk',{n:new Set(R.map(x=>x.n)).size}),1);
 }
+async function restore(f){try{const j=JSON.parse(await f.text()),L=(j.app==='nbprof-dashboard'&&Array.isArray(j.list)?j.list:[]).map(norm).filter(Boolean);if(!L.length)throw 0;S.list=S.list.filter(x=>!x.auto).concat(L);S.cur=L[0].id;shared=null;go();toast(t('bakOk',{n:L.length}),1)}catch(e){toast(t('bakNo'))}}
 
-// ═════════════════════════════════════════════════════════════════════════
-// CORE — COMPUTE
-// ═════════════════════════════════════════════════════════════════════════
-function getTitlesBySector(s) {
-  if (s.includes('Banque'))    return { kpi:'Indicateurs financiers', chart:'Objectifs financiers', gauge:'Score (Risque & Rentabilité)', table:'Écarts financiers' };
-  if (s.includes('Santé'))     return { kpi:'Indicateurs médicaux',   chart:'Soins et services',    gauge:'Score (Qualité de service)',  table:'Écarts médicaux' };
-  if (s.includes('Éducation')) return { kpi:'Indicateurs pédagogiques',chart:'Objectifs éducatifs', gauge:'Score académique',            table:'Écarts pédagogiques' };
-  if (s.includes('Industrie')) return { kpi:'Indicateurs industriels', chart:'Production & Qualité', gauge:'Score industriel',           table:'Écarts industriels' };
-  return { kpi:'Indicateurs clés', chart:'Objectifs vs Réalisé', gauge:'Score global', table:'Analyse des écarts' };
-}
-
-function addRow() {
-  const n = document.getElementById('i-nom').value.trim();
-  const o = parseFloat(document.getElementById('i-obj').value);
-  const r = parseFloat(document.getElementById('i-real').value);
-  if (!n||isNaN(o)||isNaN(r)) { alert('Remplissez les 3 champs : nom, objectif, réalisé.'); return; }
-  data.push({n,o,r});
-  document.getElementById('i-nom').value='';
-  document.getElementById('i-obj').value='';
-  document.getElementById('i-real').value='';
-  compute();
-}
-
-function resetData() {
-  data=[{n:'CA (MDH)',o:320,r:308},{n:'Satisfaction',o:80,r:78},{n:'Productivité',o:100,r:84},{n:'Clients',o:4500,r:4820}];
-  compute();
-}
-
-function renderDataInputs() {
-  document.getElementById('data-list').innerHTML = data.map((d,i)=>`
-    <div class="data-row">
-      <b>${d.n}</b>
-      <label>Objectif</label>
-      <input type="number" value="${d.o}" onchange="data[${i}].o=parseFloat(this.value)||0;compute()">
-      <label>Réalisé</label>
-      <input type="number" value="${d.r}" onchange="data[${i}].r=parseFloat(this.value)||0;compute()">
-      <button class="btn-del" onclick="data.splice(${i},1);compute()">✕</button>
-    </div>`).join('');
-}
-
-function compute() {
-  const secteur = document.getElementById('secteur').value;
-  const T = getTitlesBySector(secteur);
-  document.getElementById('title-kpi').textContent   = '📊 ' + T.kpi;
-  document.getElementById('title-chart').textContent = '📈 ' + T.chart;
-  document.getElementById('title-gauge').textContent = '🎯 ' + T.gauge;
-  document.getElementById('title-table').textContent = '🔍 ' + T.table;
-
-  renderDataInputs();
-
-  let kpiHTML='', tableHTML='', diagHTML='', total=0;
-
-  data.forEach(d => {
-    d.o = parseFloat(d.o)||0;
-    d.r = parseFloat(d.r)||0;
-    const p     = d.o ? (d.r/d.o)*100 : 0;
-    total += p;
-    const color   = p>=100?'#16A34A':p>=80?'#EA580C':'#DC2626';
-    const pillCls = p>=100?'p-g':p>=80?'p-o':'p-r';
-    const statTxt = p>=100?'✅ Dépassé':p>=90?'⚠️ Proche':'❌ Écart';
-    const ecart   = d.r - d.o;
-
-    kpiHTML += `<div class="kpi-card">
-      <div class="kpi-lbl">${d.n}</div>
-      <div class="kpi-val">${Number(d.r).toLocaleString('fr-FR')}</div>
-      <div class="kpi-pct" style="color:${color}">${p.toFixed(1)} %</div>
-      <div class="bar"><div class="fill" style="width:${Math.min(p,100)}%;background:${color}"></div></div>
-    </div>`;
-
-    tableHTML += `<tr>
-      <td><b>${d.n}</b></td>
-      <td>${Number(d.o).toLocaleString('fr-FR')}</td>
-      <td><b>${Number(d.r).toLocaleString('fr-FR')}</b></td>
-      <td style="color:${ecart>=0?'#16A34A':'#DC2626'};font-weight:600">${ecart>=0?'+':''}${Number(ecart).toLocaleString('fr-FR')}</td>
-      <td><b>${p.toFixed(1)} %</b></td>
-      <td><span class="pill ${pillCls}">${statTxt}</span></td>
-    </tr>`;
-
-    if      (p>=100) diagHTML+=`<div class="diag good">✅ <b>${d.n}</b> : Objectif dépassé (${p.toFixed(0)}%) — maintenir la stratégie.</div>`;
-    else if (p>=90)  diagHTML+=`<div class="diag warn">⚠️ <b>${d.n}</b> : Proche de l'objectif (${p.toFixed(0)}%) — ajustement mineur.</div>`;
-    else             diagHTML+=`<div class="diag bad">❌ <b>${d.n}</b> : Écart significatif (${p.toFixed(0)}%) — plan d'action requis.</div>`;
-    if (p<70) diagHTML+=`<div class="diag bad">🚨 ALERTE CRITIQUE — <b>${d.n}</b> sous 70%.</div>`;
-  });
-
-  const score = data.length ? total/data.length : 0;
-  document.getElementById('kpi-zone').innerHTML   = kpiHTML;
-  document.getElementById('table-body').innerHTML = tableHTML;
-
-  const sc = document.getElementById('score');
-  sc.textContent = score.toFixed(1)+'%';
-  sc.style.color = score>=100?'#16A34A':score>=90?'#EA580C':'#DC2626';
-  document.getElementById('score-lbl').textContent =
-    score>=100?'🏆 Objectifs atteints ou dépassés':
-    score>=90 ?'⚠️ Proche des objectifs — ajustements mineurs':
-               '🚨 Écarts importants — plan d\'action requis';
-
-  if (score>=100) diagHTML+=`<div class="diag good">🏆 <b>Score global ${score.toFixed(1)}%</b> : Excellente performance — maintenir la dynamique.</div>`;
-  else if(score>=90) diagHTML+=`<div class="diag warn">📊 <b>Score global ${score.toFixed(1)}%</b> : Satisfaisante — améliorations ciblées nécessaires.</div>`;
-  else diagHTML+=`<div class="diag bad">🚨 <b>Score global ${score.toFixed(1)}%</b> : Actions correctives urgentes requises.</div>`;
-  diagHTML+=`<div class="diag warn" style="margin-top:8px">🌐 Secteur : <b>${secteur}</b></div>`;
-  document.getElementById('diag-zone').innerHTML = diagHTML;
-
-  buildGauge(score);
-  buildBar();
-  buildRadar();
-  buildRisk();
-  buildSWOT(score, secteur);
-}
-
-// ── GAUGE ────────────────────────────────────────────────────────────────
-function buildGauge(score) {
-  if (gaugeInst) { gaugeInst.destroy(); gaugeInst=null; }
-  const gv=Math.min(score,130), gr=Math.max(0,130-gv);
-  const gc=score>=100?'#16A34A':score>=90?'#EA580C':'#DC2626';
-  gaugeInst = new Chart(document.getElementById('gauge').getContext('2d'),{
-    type:'doughnut',
-    data:{ datasets:[{ data:[gv,gr], backgroundColor:[gc,'#E2E8F0'], borderWidth:0, circumference:180, rotation:270 }] },
-    options:{ responsive:true, cutout:'75%', plugins:{legend:{display:false},tooltip:{enabled:false}}, animation:{duration:700} }
-  });
-}
-
-// ── BAR CHART ────────────────────────────────────────────────────────────
-function buildBar() {
-  if (chartInst) { chartInst.destroy(); chartInst=null; }
-  chartInst = new Chart(document.getElementById('chart').getContext('2d'),{
-    type:'bar',
-    data:{
-      labels:data.map(d=>d.n),
-      datasets:[
-        { label:'Objectif', data:data.map(d=>d.o), backgroundColor:'#94A3B8', borderRadius:4 },
-        { label:'Réalisé',  data:data.map(d=>d.r),
-          backgroundColor:data.map(d=>{ const p=d.o?(d.r/d.o)*100:0; return p>=100?'#16A34A':p>=80?'#EA580C':'#DC2626'; }),
-          borderRadius:4 }
-      ]
-    },
-    options:{responsive:true, plugins:{legend:{position:'bottom'}}, scales:{y:{grid:{color:'#F1F5F9'}},x:{grid:{display:false}}}, animation:{duration:700}}
-  });
-}
-
-// ── RADAR ────────────────────────────────────────────────────────────────
-function buildRadar() {
-  if (radarInst) { radarInst.destroy(); radarInst=null; }
-  radarInst = new Chart(document.getElementById('radar').getContext('2d'),{
-    type:'radar',
-    data:{
-      labels:data.map(d=>d.n),
-      datasets:[{ label:'Taux %', data:data.map(d=>d.o?parseFloat(((d.r/d.o)*100).toFixed(1)):0),
-        backgroundColor:'rgba(13,115,119,.18)', borderColor:'#0D7377', borderWidth:2, pointBackgroundColor:'#C8922A', pointRadius:5 }]
-    },
-    options:{responsive:true, scales:{r:{min:50,max:120}}, plugins:{legend:{position:'bottom'}}, animation:{duration:700}}
-  });
-}
-
-// ── RISK MATRIX ──────────────────────────────────────────────────────────
-function buildRisk() {
-  let h=`<table style="font-size:12px"><tr><th style="background:#1B2A4A;color:#fff">P↓/I→</th>`;
-  for(let j=1;j<=5;j++) h+=`<th style="background:#1B2A4A;color:#fff">${j}</th>`;
-  h+='</tr>';
-  for(let i=5;i>=1;i--){
-    h+=`<tr><td style="background:#1B2A4A;color:#fff;font-weight:600">${i}</td>`;
-    for(let j=1;j<=5;j++){
-      const v=i*j, bg=v<=5?'#DCFCE7':v<=12?'#FEF3C7':'#FEE2E2';
-      h+=`<td style="background:${bg};${v>=15?'font-weight:700':''}">${v}</td>`;
-    }
-    h+='</tr>';
+/* ═══ EXPORT ═══ */
+const fname=()=>('NBProf_'+dn(D())+'_'+D().P[D().at]).replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,80);
+function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+async function exportXlsx(model){
+  dx();toast(t('busy'));const X=await lib('xl'),d=D(),wb=new X.Workbook(),rtl=S.lang==='ar',nm=k=>t(k).slice(0,31),tx=v=>String(v??'');
+  const sheet=n=>wb.addWorksheet(n,{views:[{rightToLeft:rtl,showGridLines:false}],pageSetup:{orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0}});
+  const head=r=>r.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1B2A4A'}};c.alignment={vertical:'middle',wrapText:true}});
+  const ws=sheet(nm('kpis')),U=t('up'),L=t('down');
+  if(!model){ws.addRow([dn(d)]).font={bold:true,size:16,color:{argb:'FF1B2A4A'}};ws.addRow([[d.org,pLabel(d.P[d.at])].filter(Boolean).join(', ')]);ws.addRow([])}
+  const h=ws.addRow([t('kpi'),t('unit'),t('dir'),t('weight'),t('target'),t('actual'),...(model?[]:[t('gap'),t('rate'),t('score'),t('status')])]);head(h);
+  const a=h.number+1,K=model?[...Array(12)].map((_,i)=>d.K[i]):d.K,z=a+K.length-1;
+  K.forEach((k,i)=>{const n=a+i,v=k?k.v[d.at]:{},r=k?rate(k,d.at):null;
+    const row=ws.addRow(k?[kn(k),un(k),k.dir>0?U:L,k.w,v.o,model?null:v.r]:['','',U,3]);
+    if(!model){const has=`OR(E${n}="",F${n}="")`,sgn=`IF(C${n}="${L}",-1,1)`;
+      row.getCell(7).value={formula:`IF(${has},"",F${n}-E${n})`,result:r==null?'':v.r-v.o};
+      row.getCell(8).value={formula:`IF(${has},"",IF(E${n}=0,IF((F${n}-E${n})*${sgn}>=0,1,0),MAX(0,MIN(2,1+(F${n}-E${n})*${sgn}/ABS(E${n})))))`,result:r==null?'':r/100};
+      row.getCell(9).value={formula:d.cap?`IF(H${n}="","",MIN(1,H${n}))`:`IF(H${n}="","",H${n})`,result:r==null?'':cnt(r,d)/100};
+      row.getCell(10).value={formula:`IF(H${n}="","${t('none')}",IF(ROUND(H${n},3)>=${d.ok/100},"${t('good')}",IF(ROUND(H${n},3)>=${d.wn/100},"${t('warn')}","${t('bad')}")))`,result:t(stat(r,d))};
+      row.getCell(7).numFmt='+#,##0.##;-#,##0.##;0';row.getCell(8).numFmt=row.getCell(9).numFmt='0.0%'}
+    row.getCell(5).numFmt=row.getCell(6).numFmt='#,##0.##';
+    row.getCell(3).dataValidation={type:'list',formulae:[`"${U},${L}"`]};row.getCell(4).dataValidation={type:'whole',operator:'between',formulae:[1,5]}});
+  [34,12,20,9,13,13,12,16,14,14].slice(0,model?6:10).forEach((w,i)=>ws.getColumn(i+1).width=w);
+  if(!model){
+    const s=score(d.at);if(K.length){ws.addRow([]);const r=ws.addRow([t('score')]);r.font={bold:true,size:13};r.getCell(8).value={formula:`IF(COUNT(I${a}:I${z})=0,"",SUMPRODUCT(D${a}:D${z},I${a}:I${z})/SUMPRODUCT(D${a}:D${z},--ISNUMBER(I${a}:I${z})))`,result:s==null?'':s/100};r.getCell(8).numFmt='0.0%';
+      const C=(txt,bg,fg,p)=>({type:'expression',priority:p,formulae:[`$J${a}="${t(txt)}"`],style:{fill:{type:'pattern',pattern:'solid',bgColor:{argb:bg}},font:{color:{argb:fg}}}});
+      ws.addConditionalFormatting({ref:`J${a}:J${z}`,rules:[C('good','FFE0F3E7','FF0B6B30',1),C('warn','FFFDF0D2','FF835300',2),C('bad','FFFBE3E3','FFA92424',3)]})}
+    const w2=sheet(nm('hist'));head(w2.addRow([t('kpi'),t('unit'),'',...d.P.map(pLabel)]));d.K.forEach(k=>{w2.addRow([kn(k),un(k),t('target'),...k.v.map(v=>v.o)]);w2.addRow([kn(k),un(k),t('actual'),...k.v.map(v=>v.r)])});w2.addRow([t('score'),'%','',...d.P.map((_,i)=>{const s=score(i);return s==null?null:+s.toFixed(1)})]).font={bold:true};w2.getColumn(1).width=34;d.P.forEach((_,i)=>w2.getColumn(i+4).width=13);
+    if(d.A.length){const w=sheet(nm('plan'));head(w.addRow([t('action'),t('kpi'),t('owner'),t('due'),t('status')]));d.A.forEach(x=>w.addRow([tx(x.n),kn(d.K.find(k=>k.id===x.k)||{n:t('anyK')}),tx(x.who),x.due,t(['todo','doing','done'][x.st])]));[50,28,20,14,14].forEach((q,i)=>w.getColumn(i+1).width=q)}
+    if(d.R.length){const w=sheet(nm('risk'));head(w.addRow([t('rk'),t('prob'),t('impact'),t('crit')]));d.R.forEach((x,i)=>w.addRow([tx(x.n),x.p,x.i,{formula:`B${i+2}*C${i+2}`,result:x.p*x.i}]));w.getColumn(1).width=50;[2,3,4].forEach(i=>w.getColumn(i).width=14)}
   }
-  h+=`</table><div style="margin-top:8px;display:flex;gap:10px;font-size:11px">
-    <span style="background:#DCFCE7;padding:2px 7px;border-radius:4px;color:#166534">≤5 Faible</span>
-    <span style="background:#FEF3C7;padding:2px 7px;border-radius:4px;color:#92400E">6–12 Modéré</span>
-    <span style="background:#FEE2E2;padding:2px 7px;border-radius:4px;color:#991B1B">&gt;12 Élevé</span>
-  </div>`;
-  document.getElementById('risk-zone').innerHTML=h;
+  dl(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),(model?'NBProf_Modele':fname())+'.xlsx');$('#toast').classList.remove('on');
 }
-
-// ── SWOT ─────────────────────────────────────────────────────────────────
-function buildSWOT(score, secteur) {
-  const ig=score>=100, im=score>=90;
-  const best = data.find(d=>d.o&&(d.r/d.o)>=1);
-  const worst= data.find(d=>d.o&&(d.r/d.o)<0.9);
-  document.getElementById('swot-zone').innerHTML=`
-  <div class="swot">
-    <div class="sf"><h4>💪 Forces</h4>
-      ${ig?'✔ Performance globale solide<br>':''}
-      ✔ ${best?best.n+' : objectif dépassé':'Pilotage en place'}<br>
-      ✔ Données disponibles et analysées</div>
-    <div class="sw"><h4>⚠️ Faiblesses</h4>
-      ${!im?'⚠ Performance globale insuffisante<br>':''}
-      ⚠ ${worst?worst.n+' sous objectif':'Vigilance continue requise'}<br>
-      ⚠ Processus à optimiser</div>
-    <div class="so"><h4>🌱 Opportunités</h4>
-      ▶ Secteur : ${secteur}<br>
-      ▶ Croissance du marché<br>
-      ▶ Digitalisation du pilotage</div>
-    <div class="st"><h4>⚡ Menaces</h4>
-      ▼ Concurrence accrue<br>
-      ▼ Contraintes réglementaires<br>
-      ▼ Volatilité macroéconomique</div>
-  </div>`;
+function report(){
+  const d=D(),q=trendK;trendK='';const tr=trend(d,640);trendK=q;const L=x=>x.split('\n').filter(z=>z.trim());
+  $('#report').innerHTML=`<div class="rh"><h1>${esc(dn(d))}</h1><p>${esc([d.org,pLabel(d.P[d.at])].filter(Boolean).join(', '))}</p>${d.ex?`<p>${t('sampleN')}</p>`:''}</div>${heroH(d)}<h2>${t('kpis')}</h2>${kTable(d,1)}
+  ${reading(d).length?`<h2>${t('readT')}</h2>${readH(d)}`:''}${losses(d).length?`<div class="kb"><h2>${t('prioT')}</h2><p class="sub">${t('prioS')}</p>${prioH(d,1)}</div>`:''}
+  ${tr?`<div class="kb"><h2>${t('score')} : ${t('trendT').toLowerCase()}</h2><div class="chart">${tr.svg}</div>${tr.leg}</div>`:''}
+  ${d.A.length?`<h2>${t('planFull')}</h2><table><thead><tr>${['action','kpi','owner','due','status'].map(k=>`<th>${t(k)}</th>`).join('')}</tr></thead><tbody>${d.A.map(a=>{const k=d.K.find(x=>x.id===a.k);return`<tr><td>${esc(a.n)}</td><td>${esc(k?kn(k):t('anyK'))}</td><td>${esc(a.who)}</td><td>${a.due?new Date(a.due+'T12:00').toLocaleDateString(LOC[li()]):''}</td><td>${isLate(a)?badge('bad',t('late')):t(['todo','doing','done'][a.st])}</td></tr>`}).join('')}</tbody></table>`:''}
+  ${d.R.length?`<div class="kb"><h2>${t('mx')}</h2><p class="sub">${t('mxS')}</p>${matrix(d)}<ol style="padding-inline-start:20px;margin-top:8px">${d.R.map(r=>`<li>${esc(r.n)} (${r.p} × ${r.i} = ${r.p*r.i})</li>`).join('')}</ol></div>`:''}
+  ${Object.values(d.W).some(x=>x.trim())?`<h2>${t('swot')}</h2><div class="sw">${['s','w','o','t'].filter(k=>d.W[k].trim()).map(k=>`<div><h3>${t(k)}</h3><ul style="padding-inline-start:18px">${L(d.W[k]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+  <p class="rf">${t('made',{d:new Date().toLocaleDateString(LOC[li()])})}</p>`;
 }
+function aiText(){const d=D();return t('ai')+'\n\n'+[dn(d),d.org,pLabel(d.P[d.at])].filter(Boolean).join(' | ')+'\n'+t('score')+' : '+pc(score(d.at))+'\n\n| '+[t('kpi'),t('unit'),t('dir'),t('weight'),t('target'),t('actual'),t('rate'),t('hist')].join(' | ')+' |\n|'+'---|'.repeat(8)+'\n'+d.K.map(k=>{const v=k.v[d.at];return'| '+[kn(k),un(k),t(k.dir>0?'up':'down'),k.w,nf(v.o),nf(v.r),pc(rate(k,d.at)),k.v.slice(0,d.at+1).map(x=>nf(x.r)).join(' ; ')].join(' | ')+' |'}).join('\n')}
 
-// ═════════════════════════════════════════════════════════════════════════
-// EXPORT PDF COMPLET
-// ═════════════════════════════════════════════════════════════════════════
-async function exportPDF() {
-  const secteur = document.getElementById('secteur').value;
-  showProgress('Génération du PDF complet…');
+/* Lien de partage : les données sont dans le lien, aucun serveur ne les reçoit */
+const b64=b=>{let s='';for(const c of b)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const un64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const pipe=async(b,T)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(T)).arrayBuffer());
+async function link(){const j=new TextEncoder().encode(JSON.stringify({...D(),lang:S.lang})),base=location.href.split('#')[0];try{return base+'#d='+b64(await pipe(j,new CompressionStream('deflate-raw')))}catch(e){return base+'#j='+b64(j)}}
+async function openLink(h){try{let b=un64(h.slice(2));if(h[0]==='d')b=await pipe(b,new DecompressionStream('deflate-raw'));const j=JSON.parse(new TextDecoder().decode(b)),d=norm(j);if(!d)throw 0;shared=d;if(!load.had&&LG.includes(j.lang))S.lang=j.lang;tab='synth';render()}catch(e){toast(t('badL'))}}
+addEventListener('hashchange',()=>{const h=location.hash;if(/^#[dj]=/.test(h)){history.replaceState(null,'',location.pathname+location.search);openLink(h.slice(1))}});
 
-  const { jsPDF } = window.jspdf;
-  const pdf = new jsPDF({ orientation:'p', unit:'mm', format:'a4' });
-  const W=210, M=15;
-  let y=0;
-
-  setProgress(5,'En-tête…');
-
-  // ── PAGE 1 : COUVERTURE ──────────────────────────────────────────────
-  pdf.setFillColor(27,42,74); pdf.rect(0,0,W,45,'F');
-  pdf.setFillColor(200,146,42); pdf.rect(0,42,W,3,'F');
-  pdf.setFont('helvetica','bold'); pdf.setFontSize(22); pdf.setTextColor(200,146,42);
-  pdf.text('NBProf Performance Dashboard',W/2,18,{align:'center'});
-  pdf.setFontSize(12); pdf.setTextColor(148,163,184);
-  pdf.text('Management • Audit • Contrôle de Gestion',W/2,27,{align:'center'});
-  pdf.setFontSize(11); pdf.setTextColor(255,255,255);
-  pdf.text(`Secteur : ${secteur}`,W/2,36,{align:'center'});
-  pdf.setFontSize(9); pdf.setTextColor(148,163,184);
-  pdf.text(`Généré le ${new Date().toLocaleDateString('fr-FR')} à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}  |  www.nbprof.com`,W/2,41,{align:'center'});
-
-  y=55;
-
-  // ── SCORE GLOBAL ──────────────────────────────────────────────────────
-  setProgress(15,'Score global…');
-  const score = data.length ? data.reduce((s,d)=>s+(d.o?(d.r/d.o)*100:0),0)/data.length : 0;
-  const sCol  = score>=100?[22,163,74]:score>=90?[234,88,12]:[220,38,38];
-
-  pdf.setFillColor(...sCol.map(c=>c)); pdf.roundedRect(M,y,W-2*M,18,3,3,'F');
-  pdf.setFont('helvetica','bold'); pdf.setFontSize(14); pdf.setTextColor(255,255,255);
-  pdf.text(`Score global : ${score.toFixed(1)}%`,W/2,y+7,{align:'center'});
-  const scoreLbl=score>=100?'Objectifs atteints ✓':score>=90?'Proche des objectifs':'Écarts à corriger';
-  pdf.setFontSize(10); pdf.text(scoreLbl,W/2,y+13,{align:'center'});
-  y+=24;
-
-  // ── KPI TABLE ─────────────────────────────────────────────────────────
-  setProgress(25,'Tableau KPI…');
-  pdf.setFont('helvetica','bold'); pdf.setFontSize(12); pdf.setTextColor(27,42,74);
-  pdf.text('Indicateurs clés de performance',M,y); y+=5;
-
-  const kpiRows = data.map(d => {
-    const p = d.o?(d.r/d.o)*100:0;
-    const ecart = d.r-d.o;
-    return [d.n, Number(d.o).toLocaleString('fr-FR'), Number(d.r).toLocaleString('fr-FR'),
-      (ecart>=0?'+':'')+Number(ecart).toLocaleString('fr-FR'),
-      p.toFixed(1)+'%',
-      p>=100?'Dépassé':p>=90?'Proche':'Écart'];
-  });
-
-  pdf.autoTable({
-    startY:y,
-    head:[['Indicateur','Objectif','Réalisé','Écart','Taux','Statut']],
-    body:kpiRows,
-    styles:{ fontSize:10, cellPadding:3, halign:'center' },
-    headStyles:{ fillColor:[27,42,74], textColor:[255,255,255], fontStyle:'bold' },
-    columnStyles:{ 0:{ halign:'left' } },
-    bodyStyles:{ textColor:[30,41,59] },
-    didParseCell(data2) {
-      if (data2.section==='body' && data2.column.index===5) {
-        const v=data2.cell.raw;
-        if(v==='Dépassé') data2.cell.styles.textColor=[22,163,74];
-        else if(v==='Proche') data2.cell.styles.textColor=[234,88,12];
-        else data2.cell.styles.textColor=[220,38,38];
-      }
-    },
-    margin:{ left:M, right:M }
-  });
-  y = pdf.lastAutoTable.finalY + 8;
-
-  // ── GRAPHIQUE BARRES ─────────────────────────────────────────────────
-  setProgress(40,'Graphiques…');
-  const chartEl  = document.getElementById('chart');
-  const radarEl  = document.getElementById('radar');
-  try {
-    const chartImg = chartEl.toDataURL('image/png',1.0);
-    const radarImg = radarEl.toDataURL('image/png',1.0);
-
-    if (y+60 > 270) { pdf.addPage(); y=15; }
-    pdf.setFont('helvetica','bold'); pdf.setFontSize(11); pdf.setTextColor(27,42,74);
-    pdf.text('Comparaison Objectif / Réalisé',M,y); y+=4;
-    pdf.addImage(chartImg,'PNG',M,y,85,50);
-
-    pdf.text('Radar de performance',M+95,y-4);
-    pdf.addImage(radarImg,'PNG',M+95,y,85,50);
-    y+=56;
-  } catch(e) { console.warn('Chart capture error:',e); }
-
-  // ── SWOT ──────────────────────────────────────────────────────────────
-  setProgress(60,'SWOT…');
-  if (y+60>270) { pdf.addPage(); y=15; }
-  pdf.setFont('helvetica','bold'); pdf.setFontSize(11); pdf.setTextColor(27,42,74);
-  pdf.text('Analyse SWOT',M,y); y+=5;
-
-  const best  = data.find(d=>d.o&&(d.r/d.o)>=1);
-  const worst = data.find(d=>d.o&&(d.r/d.o)<0.9);
-  const ig=score>=100, im=score>=90;
-
-  const swotData=[
-    { label:'Forces',      color:[239,246,255], text:'✔ '+(ig?'Performance globale solide':'Dynamisme observable')+'\n✔ '+(best?best.n+' dépassé':'Pilotage en place') },
-    { label:'Faiblesses',  color:[254,243,199], text:'⚠ '+(worst?worst.n+' sous objectif':'Vigilance requise')+'\n⚠ '+(im?'Légère amélioration':'Plan correctif nécessaire') },
-    { label:'Opportunités',color:[220,252,231], text:'▶ Croissance du marché\n▶ Secteur : '+secteur+'\n▶ Digitalisation pilotage' },
-    { label:'Menaces',     color:[254,226,226], text:'▼ Concurrence accrue\n▼ Contraintes réglementaires\n▼ Volatilité macro' },
-  ];
-  const sw=(W-2*M-5)/2;
-  swotData.forEach((s,i)=>{
-    const sx=M+(i%2)*(sw+5), sy2=y+(Math.floor(i/2)*24);
-    pdf.setFillColor(...s.color); pdf.roundedRect(sx,sy2,sw,22,2,2,'F');
-    pdf.setFont('helvetica','bold'); pdf.setFontSize(9); pdf.setTextColor(27,42,74);
-    pdf.text(s.label,sx+3,sy2+5);
-    pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(51,65,85);
-    const lines=s.text.split('\n');
-    lines.forEach((l,li)=>pdf.text(l,sx+3,sy2+10+(li*4)));
-  });
-  y+=54;
-
-  // ── RECOMMANDATIONS ───────────────────────────────────────────────────
-  setProgress(80,'Recommandations…');
-  if (y+10>270) { pdf.addPage(); y=15; }
-  pdf.setFont('helvetica','bold'); pdf.setFontSize(11); pdf.setTextColor(27,42,74);
-  pdf.text('Recommandations automatiques',M,y); y+=5;
-
-  data.forEach(d=>{
-    if(y>270){pdf.addPage();y=15;}
-    const p=d.o?(d.r/d.o)*100:0;
-    let msg, fc;
-    if(p>=100){msg=`✅ ${d.n} (${p.toFixed(0)}%) : Objectif dépassé — maintenir la stratégie.`;fc=[22,163,74];}
-    else if(p>=90){msg=`⚠ ${d.n} (${p.toFixed(0)}%) : Proche — ajustement mineur.`;fc=[234,88,12];}
-    else{msg=`❌ ${d.n} (${p.toFixed(0)}%) : Écart — plan d'action correctif requis.`;fc=[220,38,38];}
-    pdf.setFont('helvetica','normal'); pdf.setFontSize(9); pdf.setTextColor(...fc);
-    pdf.text(msg,M,y); y+=5;
-  });
-  const verdict=score>=100?`🏆 Score global ${score.toFixed(1)}% — Performance excellente.`:
-    score>=90?`📊 Score ${score.toFixed(1)}% — Satisfaisante, améliorations ciblées.`:
-    `🚨 Score ${score.toFixed(1)}% — Actions correctives urgentes requises.`;
-  pdf.setFont('helvetica','bold'); pdf.setFontSize(10);
-  pdf.setTextColor(...(score>=100?[22,163,74]:score>=90?[234,88,12]:[220,38,38]));
-  pdf.text(verdict,M,y+3); y+=10;
-
-  // ── FOOTER ────────────────────────────────────────────────────────────
-  setProgress(95,'Finalisation…');
-  const pages=pdf.getNumberOfPages();
-  for(let p=1;p<=pages;p++){
-    pdf.setPage(p);
-    pdf.setFillColor(27,42,74); pdf.rect(0,285,W,12,'F');
-    pdf.setFont('helvetica','normal'); pdf.setFontSize(8); pdf.setTextColor(148,163,184);
-    pdf.text('NBProf® — www.nbprof.com',M,291);
-    pdf.text(`Page ${p}/${pages}`,W-M,291,{align:'right'});
-  }
-
-  pdf.save(`NBProf_Dashboard_${secteur.replace(/\W/g,'_')}_${new Date().toISOString().slice(0,10)}.pdf`);
-  hideProgress();
+/* ═══ DÉMARRAGE ═══ */
+function load(){
+  let j=null;try{j=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(j&&Array.isArray(j.list)&&j.list.length){S=j;load.had=true}
+  else{const q=new URLSearchParams(location.search).get('lang'),n=(navigator.language||'fr').slice(0,2);S.lang=LG.includes(q)?q:LG.includes(n)?n:'fr';const d=make('commerce',true);d.auto=1;S.list=[d];S.cur=d.id}
+  if(!LG.includes(S.lang))S.lang='fr';
+  snap=JSON.stringify({cur:S.cur,list:S.list});
 }
-
-// ═════════════════════════════════════════════════════════════════════════
-// PRINT
-// ═════════════════════════════════════════════════════════════════════════
-function printDashboard() {
-  window.print();
-}
-
-// ═════════════════════════════════════════════════════════════════════════
-// EXPORT EXCEL
-// ═════════════════════════════════════════════════════════════════════════
-function exportExcel() {
-  const secteur = document.getElementById('secteur').value;
-  const score   = data.length?data.reduce((s,d)=>s+(d.o?(d.r/d.o)*100:0),0)/data.length:0;
-
-  const rows = [
-    ['NBProf Performance Dashboard'],
-    [`Secteur : ${secteur}  |  Généré le : ${new Date().toLocaleDateString('fr-FR')}`],
-    [],
-    ['Indicateur','Objectif','Réalisé','Écart','Taux (%)','Statut'],
-    ...data.map(d=>{
-      const p=d.o?(d.r/d.o)*100:0, e=d.r-d.o;
-      return [d.n,d.o,d.r,(e>=0?'+':'')+e,parseFloat(p.toFixed(1)),p>=100?'Dépassé':p>=90?'Proche':'Écart'];
-    }),
-    [],
-    ['Score global (%)', parseFloat(score.toFixed(1))],
-    ['Verdict', score>=100?'Objectifs atteints':score>=90?'Proche des objectifs':'Plan d\'action requis']
-  ];
-
-  const wb=XLSX.utils.book_new();
-  const ws=XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols']=[{wch:28},{wch:12},{wch:12},{wch:10},{wch:10},{wch:16}];
-  XLSX.utils.book_append_sheet(wb,ws,'Dashboard');
-  XLSX.writeFile(wb,`NBProf_Dashboard_${secteur.replace(/\W/g,'_')}_${new Date().toISOString().slice(0,10)}.xlsx`);
-}
-
-// ═════════════════════════════════════════════════════════════════════════
-// EXPORT CSV
-// ═════════════════════════════════════════════════════════════════════════
-function exportCSV() {
-  let csv='Indicateur;Objectif;Réalisé;Écart;Taux (%);Statut\n';
-  data.forEach(d=>{
-    const p=d.o?(d.r/d.o)*100:0, e=d.r-d.o;
-    csv+=`${d.n};${d.o};${d.r};${(e>=0?'+':'')+e};${p.toFixed(1)};${p>=100?'Dépassé':p>=90?'Proche':'Écart'}\n`;
-  });
-  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=`NBProf_Dashboard_${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
-}
-
-// ═════════════════════════════════════════════════════════════════════════
-// PROGRESS OVERLAY
-// ═════════════════════════════════════════════════════════════════════════
-function showProgress(title) {
-  document.getElementById('prog-overlay').style.display='flex';
-  document.getElementById('prog-title').textContent=title;
-  document.getElementById('prog-bar').style.width='0%';
-}
-function setProgress(pct, msg) {
-  document.getElementById('prog-bar').style.width=pct+'%';
-  document.getElementById('prog-msg').textContent=msg;
-}
-function hideProgress() {
-  setTimeout(()=>{ document.getElementById('prog-overlay').style.display='none'; },500);
-}
-
-// ── INIT ─────────────────────────────────────────────────────────────────
-window.addEventListener('DOMContentLoaded', compute);
+load();render();if(window.__shared)openLink(window.__shared);
 </script>
 <!-- Cloudflare Web Analytics — nbprof.com -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ecf82d9260a34bfc8a6fc1cbc861f541"}'></script>
