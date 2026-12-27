@@ -217,3 +217,14 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer);
   else demarrer();
 })();
+
+/* ================= Assistant NBProf (recherche dans les cours) =================
+ * Affiche le bouton « Chercher dans les cours » sur les pages de nbprof.com.
+ * Pour le retirer partout : supprimer ce bloc. */
+(function () {
+  var moi = document.currentScript;
+  if (!moi || new URL(moi.src).origin !== location.origin) return;   // pas sur recherche.nbprof.com
+  var s = document.createElement('script');
+  s.src = '/nbprof-assistant.js'; s.async = true;
+  document.head.appendChild(s);
+})();
