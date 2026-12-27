@@ -1,0 +1,1216 @@
+{
+  "version": "2026-12-27",
+  "description": "Synonymes et mots clés arabes pour l'Assistant NBProf. Quand une question contient un synonyme, chercher avec la « cible » (terme court du cours) ; si rien n'est trouvé, chercher avec la question d'origine.",
+  "mots_question_a_ignorer_fr": [
+    "c'est quoi",
+    "qu'est-ce que",
+    "qu'est-ce qu'",
+    "comment",
+    "pourquoi",
+    "quels sont",
+    "quelles sont",
+    "quel est",
+    "quelle est",
+    "définition",
+    "définir",
+    "expliquer",
+    "explique",
+    "la différence entre",
+    "différence entre"
+  ],
+  "mots_question_a_ignorer_ar": [
+    "ما هو",
+    "ما هي",
+    "ما",
+    "كيف",
+    "لماذا",
+    "عرف",
+    "اشرح",
+    "الفرق بين"
+  ],
+  "notions": [
+    {
+      "module": "M231",
+      "notion": "Démarche de l'audit marketing",
+      "cible": "démarche en sept étapes",
+      "section": "1.3 La démarche en sept étapes",
+      "synonymes_fr": [
+        "étapes de l'audit marketing",
+        "étapes d'un audit marketing",
+        "déroulement de l'audit marketing",
+        "comment faire un audit marketing",
+        "démarche d'audit",
+        "plan d'un audit marketing"
+      ],
+      "mots_cles_ar": [
+        "التدقيق التسويقي",
+        "مراحل التدقيق التسويقي"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Grille PESTEL",
+      "cible": "grille PESTEL",
+      "section": "2.2 La grille PESTEL",
+      "synonymes_fr": [
+        "macro-environnement",
+        "environnement général",
+        "facteurs externes",
+        "analyse de l'environnement externe",
+        "environnement politique économique",
+        "PESTLE",
+        "STEEPLE"
+      ],
+      "mots_cles_ar": [
+        "تحليل بيستل",
+        "البيئة الكلية",
+        "العوامل الخارجية"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M231",
+      "notion": "Veille stratégique et signaux faibles",
+      "cible": "veille stratégique signaux faibles",
+      "section": "2. Veille stratégique, signaux faibles et scénarios",
+      "synonymes_fr": [
+        "surveiller l'environnement",
+        "anticiper les changements",
+        "signes de rupture",
+        "construire des scénarios"
+      ],
+      "mots_cles_ar": [
+        "اليقظة الاستراتيجية",
+        "الإشارات الضعيفة"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Grille SPICA",
+      "cible": "grille SPICA",
+      "section": "3. La grille SPICA",
+      "synonymes_fr": [
+        "micro-environnement",
+        "acteurs proches de l'entreprise",
+        "fournisseurs intermédiaires concurrents acheteurs",
+        "environnement proche",
+        "parties prenantes du marché"
+      ],
+      "mots_cles_ar": [
+        "البيئة الجزئية",
+        "الفاعلون القريبون"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Cinq forces de Porter",
+      "cible": "cinq forces de Porter",
+      "section": "3. Le modèle des cinq forces de Porter",
+      "synonymes_fr": [
+        "5 forces",
+        "concurrence du secteur",
+        "attractivité d'un secteur",
+        "intensité concurrentielle",
+        "nouveaux entrants",
+        "produits de substitution",
+        "pouvoir des fournisseurs",
+        "pouvoir des clients"
+      ],
+      "mots_cles_ar": [
+        "قوى بورتر الخمس",
+        "المنافسة",
+        "جاذبية القطاع"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Besoin, désir, demande",
+      "cible": "besoin désir demande",
+      "section": "5.1 Besoin, désir, demande",
+      "synonymes_fr": [
+        "besoin du client",
+        "motivation d'achat",
+        "pourquoi le client achète",
+        "envie d'acheter"
+      ],
+      "mots_cles_ar": [
+        "الحاجة",
+        "الرغبة",
+        "الطلب"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Types de besoins",
+      "cible": "types de besoins",
+      "section": "5. Les types de besoins",
+      "synonymes_fr": [
+        "besoin fonctionnel",
+        "besoin émotionnel",
+        "besoin social",
+        "besoin implicite",
+        "besoin exprimé"
+      ],
+      "mots_cles_ar": [
+        "أنواع الحاجات"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Délimiter le marché (modèle d'Abell)",
+      "cible": "modèle d'Abell",
+      "section": "5. Délimiter le marché",
+      "synonymes_fr": [
+        "définir le marché",
+        "marché principal",
+        "marché générique",
+        "qui quoi comment",
+        "périmètre du marché"
+      ],
+      "mots_cles_ar": [
+        "تحديد السوق",
+        "السوق الرئيسي"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Rôles dans la décision d'achat",
+      "cible": "rôles dans la décision d'achat",
+      "section": "5. Les rôles dans la décision d'achat",
+      "synonymes_fr": [
+        "qui achète",
+        "qui décide de l'achat",
+        "acheteur utilisateur",
+        "influenceur d'achat"
+      ],
+      "mots_cles_ar": [
+        "أدوار قرار الشراء",
+        "المشتري",
+        "الموصي"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Segmentation, ciblage, positionnement",
+      "cible": "segmenter cibler positionner",
+      "section": "5. Segmenter, cibler, positionner (STP)",
+      "synonymes_fr": [
+        "découper le marché",
+        "choisir sa cible",
+        "groupes de clients",
+        "se différencier",
+        "cible marketing",
+        "segmentation",
+        "ciblage",
+        "positionnement"
+      ],
+      "mots_cles_ar": [
+        "التجزئة",
+        "الاستهداف",
+        "التموقع"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Méthode RFM",
+      "cible": "méthode RFM récence fréquence montant",
+      "section": "5.6 Deux outils d'analyse de la clientèle",
+      "synonymes_fr": [
+        "classer les clients",
+        "classer mes clients",
+        "classer ses clients selon leurs achats",
+        "meilleurs clients",
+        "clients fidèles",
+        "valeur client",
+        "scoring client",
+        "noter les clients",
+        "segmenter les clients selon les achats",
+        "clients à réactiver"
+      ],
+      "mots_cles_ar": [
+        "تصنيف الزبناء",
+        "تصنيف العملاء",
+        "قيمة الزبون",
+        "الزبناء الأوفياء"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M231",
+      "notion": "Modèle de Kano",
+      "cible": "modèle de Kano",
+      "section": "5.6 Deux outils d'analyse de la clientèle",
+      "synonymes_fr": [
+        "client enthousiaste",
+        "enthousiasme",
+        "attributs qui enchantent",
+        "ce qui plaît au client",
+        "facteurs de satisfaction",
+        "attentes de base",
+        "attributs obligatoires",
+        "effet waouh",
+        "surprendre le client"
+      ],
+      "mots_cles_ar": [
+        "نموذج كانو",
+        "توقعات الزبون"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M231",
+      "notion": "Stratégie (Ansoff, Porter, océan bleu)",
+      "cible": "Ansoff océan bleu",
+      "section": "7.1 Étape 3 : la stratégie",
+      "synonymes_fr": [
+        "stratégie de croissance",
+        "matrice produit marché",
+        "domination par les coûts",
+        "différenciation",
+        "stratégie de niche"
+      ],
+      "mots_cles_ar": [
+        "مصفوفة أنسوف",
+        "استراتيجية النمو",
+        "المحيط الأزرق"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Organisation (7S de McKinsey)",
+      "cible": "7S de McKinsey",
+      "section": "7.2 Étape 4 : l'organisation",
+      "synonymes_fr": [
+        "structure de l'entreprise",
+        "organisation et stratégie",
+        "modèle 7S"
+      ],
+      "mots_cles_ar": [
+        "نموذج 7S",
+        "الهيكل التنظيمي"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Mix marketing",
+      "cible": "fonctions marketing",
+      "section": "7.5 Étape 7 : les fonctions marketing",
+      "synonymes_fr": [
+        "marketing mix",
+        "4P",
+        "7P",
+        "politique de prix",
+        "politique de distribution",
+        "politique de communication"
+      ],
+      "mots_cles_ar": [
+        "المزيج التسويقي",
+        "السعر",
+        "التوزيع",
+        "التواصل"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Productivité marketing",
+      "cible": "productivité Pareto",
+      "section": "7.4 Étape 6 : la productivité",
+      "synonymes_fr": [
+        "rentabilité par produit",
+        "rentabilité par client",
+        "80/20",
+        "ROI",
+        "retour sur investissement"
+      ],
+      "mots_cles_ar": [
+        "مبدأ باريتو",
+        "المردودية"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M231",
+      "notion": "Synthèse et plan d'action",
+      "cible": "du diagnostic au plan d'action",
+      "section": "9. Du diagnostic au plan d'action",
+      "synonymes_fr": [
+        "forces faiblesses opportunités menaces",
+        "matrice SWOT",
+        "objectif SMART",
+        "matrice impact effort",
+        "recommandations marketing"
+      ],
+      "mots_cles_ar": [
+        "تحليل سوات",
+        "خطة العمل",
+        "الأهداف الذكية"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Risque",
+      "cible": "langage du risque",
+      "section": "1. Notions fondamentales et langage du risque",
+      "synonymes_fr": [
+        "définition du risque",
+        "c'est quoi un risque",
+        "danger",
+        "menace",
+        "un risque c'est quoi"
+      ],
+      "mots_cles_ar": [
+        "المخاطر",
+        "الخطر"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Risque brut et risque résiduel",
+      "cible": "risque brut risque résiduel",
+      "section": "5. Du risque brut au risque résiduel",
+      "synonymes_fr": [
+        "risque restant",
+        "risque après contrôle",
+        "risque inhérent",
+        "risque non maîtrisé"
+      ],
+      "mots_cles_ar": [
+        "الخطر المتبقي",
+        "الخطر الخام"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Appétence au risque",
+      "cible": "appétence",
+      "section": "1. Notions fondamentales et langage du risque",
+      "synonymes_fr": [
+        "tolérance au risque",
+        "seuil acceptable",
+        "risque acceptable",
+        "goût du risque"
+      ],
+      "mots_cles_ar": [
+        "الرغبة في المخاطرة",
+        "تحمل المخاطر"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Cotation et matrice des risques",
+      "cible": "matrice interactive des risques",
+      "section": "5. Cartographie, évaluation et décision",
+      "synonymes_fr": [
+        "matrice 5x5",
+        "matrice des risques",
+        "matrice de risques",
+        "matrice de risque",
+        "matrice 5 x 5",
+        "noter un risque",
+        "évaluer un risque",
+        "gravité",
+        "fréquence et gravité",
+        "coter un risque"
+      ],
+      "mots_cles_ar": [
+        "تقييم المخاطر",
+        "مصفوفة المخاطر",
+        "الاحتمال والأثر"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M233",
+      "notion": "Cartographie des risques",
+      "cible": "cartographie des risques",
+      "section": "5. À quoi sert la cartographie ?",
+      "synonymes_fr": [
+        "carte des risques",
+        "hiérarchiser les risques",
+        "classer les risques",
+        "registre des risques"
+      ],
+      "mots_cles_ar": [
+        "خريطة المخاطر"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Traitement du risque",
+      "cible": "éviter réduire transférer accepter",
+      "section": "5. Choisir un traitement",
+      "synonymes_fr": [
+        "que faire d'un risque",
+        "risque qu'on ne peut pas supprimer",
+        "réponse au risque",
+        "transférer le risque",
+        "assurance",
+        "accepter un risque",
+        "éviter un risque",
+        "réduire un risque"
+      ],
+      "mots_cles_ar": [
+        "معالجة المخاطر",
+        "تحويل الخطر",
+        "قبول الخطر"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M233",
+      "notion": "Gestion et maîtrise des risques",
+      "cible": "gestion et maîtrise des risques",
+      "section": "4. Gestion et maîtrise des risques",
+      "synonymes_fr": [
+        "qui décide",
+        "qui exécute",
+        "décider et exécuter",
+        "différence gestion maîtrise",
+        "qui décide du traitement",
+        "rôle de la gestion des risques"
+      ],
+      "mots_cles_ar": [
+        "إدارة المخاطر",
+        "التحكم في المخاطر"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M233",
+      "notion": "Moyens de maîtrise",
+      "cible": "moyens préventifs détectifs correctifs",
+      "section": "4. Moyens de maîtrise : prévenir, détecter, corriger",
+      "synonymes_fr": [
+        "prévenir un risque",
+        "détecter une anomalie",
+        "exemples de contrôles",
+        "séparation des tâches",
+        "habilitations",
+        "rapprochements",
+        "contrôles préventifs"
+      ],
+      "mots_cles_ar": [
+        "وسائل وقائية",
+        "وسائل كشفية",
+        "وسائل تصحيحية"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "COSO et contrôle interne",
+      "cible": "COSO contrôle interne",
+      "section": "4. COSO Contrôle interne 2013",
+      "synonymes_fr": [
+        "contrôle interne",
+        "composantes du contrôle interne",
+        "référentiel COSO",
+        "environnement de contrôle",
+        "activités de contrôle"
+      ],
+      "mots_cles_ar": [
+        "الرقابة الداخلية",
+        "كوسو"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Référentiels de risques",
+      "cible": "référentiels de maîtrise et de contrôle",
+      "section": "2. Référentiels de maîtrise et de contrôle",
+      "synonymes_fr": [
+        "normes de gestion des risques",
+        "ISO 31000",
+        "cadre de référence"
+      ],
+      "mots_cles_ar": [
+        "أيزو 31000",
+        "المعايير المرجعية"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Modèle des Trois lignes",
+      "cible": "modèle des Trois lignes",
+      "section": "6. Gouvernance et modèle des Trois lignes",
+      "synonymes_fr": [
+        "trois lignes de défense",
+        "rôle de l'audit interne",
+        "qui fait quoi",
+        "première ligne",
+        "deuxième ligne",
+        "troisième ligne"
+      ],
+      "mots_cles_ar": [
+        "خطوط الدفاع الثلاثة",
+        "التدقيق الداخلي"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M233",
+      "notion": "Gouvernance",
+      "cible": "gouvernance rôles et responsabilités",
+      "section": "6. La gouvernance : rôles et responsabilités",
+      "synonymes_fr": [
+        "conseil d'administration",
+        "comité d'audit",
+        "direction générale",
+        "responsabilités"
+      ],
+      "mots_cles_ar": [
+        "الحكامة",
+        "مجلس الإدارة",
+        "لجنة التدقيق"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Conformité",
+      "cible": "conformité",
+      "section": "8. Conformité",
+      "synonymes_fr": [
+        "respect des lois",
+        "non-conformité réglementaire",
+        "KYC",
+        "LCB-FT",
+        "blanchiment",
+        "sanctions"
+      ],
+      "mots_cles_ar": [
+        "الامتثال",
+        "مكافحة غسل الأموال"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M233",
+      "notion": "Continuité d'activité",
+      "cible": "continuité d'activité",
+      "section": "7. Risque de change et continuité d'activité",
+      "synonymes_fr": [
+        "plan de continuité",
+        "plan de secours",
+        "sauvegardes",
+        "gestion de crise"
+      ],
+      "mots_cles_ar": [
+        "استمرارية النشاط",
+        "خطة الطوارئ"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Décision humaine et IA",
+      "cible": "mythe et réalité",
+      "section": "2.5 Mythe et réalité",
+      "synonymes_fr": [
+        "l'IA décide à la place",
+        "décider à la place du manager",
+        "remplacer le manager",
+        "l'IA remplace l'humain",
+        "à la place du manager",
+        "à la place de l'humain",
+        "remplacer l'humain",
+        "responsabilité de la décision",
+        "qui décide l'IA ou l'humain",
+        "décision augmentée"
+      ],
+      "mots_cles_ar": [
+        "الذكاء الاصطناعي واتخاذ القرار",
+        "القرار البشري"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M235",
+      "notion": "Hallucination",
+      "cible": "hallucination",
+      "section": "2.6 Les hallucinations",
+      "synonymes_fr": [
+        "erreur de l'IA",
+        "l'IA invente",
+        "fausse information",
+        "réponse inventée"
+      ],
+      "mots_cles_ar": [
+        "هلوسة الذكاء الاصطناعي"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M235",
+      "notion": "Quatre niveaux d'analyse",
+      "cible": "quatre niveaux d'analyse",
+      "section": "3.1 Les quatre niveaux d'analyse",
+      "synonymes_fr": [
+        "types d'analyse de données",
+        "analyse prédictive",
+        "analyse prescriptive",
+        "analyse descriptive"
+      ],
+      "mots_cles_ar": [
+        "التحليل الوصفي",
+        "التحليل التنبؤي",
+        "التحليل التوجيهي"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M235",
+      "notion": "Types d'IA en entreprise",
+      "cible": "sept formes d'intelligence",
+      "section": "3.2 Les sept formes d'intelligence",
+      "synonymes_fr": [
+        "types d'IA",
+        "IA générative",
+        "agent IA",
+        "IA experte"
+      ],
+      "mots_cles_ar": [
+        "الذكاء الاصطناعي التوليدي",
+        "أنواع الذكاء الاصطناعي"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Algorithmes probabilistes",
+      "cible": "algorithmes probabilistes",
+      "section": "2.4 Quatre algorithmes probabilistes",
+      "synonymes_fr": [
+        "comment l'IA calcule",
+        "modèle prédictif",
+        "apprentissage automatique",
+        "machine learning"
+      ],
+      "mots_cles_ar": [
+        "الخوارزميات",
+        "التعلم الآلي"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Faux positif et faux négatif",
+      "cible": "faux positif faux négatif",
+      "section": "6.3 IA et contrôle interne : la détection des anomalies",
+      "synonymes_fr": [
+        "fausse alerte",
+        "anomalie non détectée",
+        "erreur de détection",
+        "alerte injustifiée"
+      ],
+      "mots_cles_ar": [
+        "إيجابية كاذبة",
+        "سلبية كاذبة"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Signal, anomalie et fraude",
+      "cible": "signal preuve anomalie fraude",
+      "section": "10.2 Notions à ne pas confondre",
+      "synonymes_fr": [
+        "différence signal preuve",
+        "détecter la fraude",
+        "anomalie ou fraude",
+        "corrélation causalité"
+      ],
+      "mots_cles_ar": [
+        "الاحتيال",
+        "الدليل"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Confiance calibrée",
+      "cible": "confiance calibrée",
+      "section": "8.1 Fiabilité, biais et confiance calibrée",
+      "synonymes_fr": [
+        "faire confiance à l'IA",
+        "faire confiance",
+        "confiance",
+        "recommandations d'une IA",
+        "recommandation de l'IA",
+        "biais de l'IA",
+        "vérifier une réponse de l'IA",
+        "fiabilité de l'IA"
+      ],
+      "mots_cles_ar": [
+        "الثقة في الذكاء الاصطناعي",
+        "التحيز"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M235",
+      "notion": "Grille d'évaluation d'une recommandation",
+      "cible": "grille en six critères",
+      "section": "8.3 Évaluer une recommandation",
+      "synonymes_fr": [
+        "évaluer une recommandation",
+        "critères pour juger l'IA",
+        "juger une réponse de l'IA"
+      ],
+      "mots_cles_ar": [
+        "تقييم التوصية"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Pilotage de la performance",
+      "cible": "pilotage de la performance",
+      "section": "5.4 IA et pilotage de la performance",
+      "synonymes_fr": [
+        "indicateur de performance",
+        "mesurer la performance",
+        "suivre les résultats",
+        "écart à l'objectif"
+      ],
+      "mots_cles_ar": [
+        "مؤشرات الأداء",
+        "لوحة القيادة"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Fidélisation (cas ShopEase)",
+      "cible": "rétention des clients",
+      "section": "5.2 Le problème : la rétention des clients",
+      "synonymes_fr": [
+        "perte de clients",
+        "clients qui partent",
+        "garder ses clients",
+        "taux d'attrition"
+      ],
+      "mots_cles_ar": [
+        "الاحتفاظ بالزبناء",
+        "فقدان الزبناء"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Allocation des ressources",
+      "cible": "allocation des ressources",
+      "section": "7.1 Allocation des ressources et arbitrage budgétaire",
+      "synonymes_fr": [
+        "répartir le budget",
+        "choisir ce qu'on finance",
+        "priorités budgétaires"
+      ],
+      "mots_cles_ar": [
+        "تخصيص الموارد",
+        "الميزانية"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Contrôle humain de l'IA",
+      "cible": "dispositif de contrôle humain",
+      "section": "8.4 Le dispositif de contrôle humain",
+      "synonymes_fr": [
+        "supervision humaine",
+        "garder l'humain dans la boucle",
+        "seuils d'escalade"
+      ],
+      "mots_cles_ar": [
+        "الرقابة البشرية"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M235",
+      "notion": "Réglementation de l'IA",
+      "cible": "référentiels et normes",
+      "section": "11.4 Référentiels et normes",
+      "synonymes_fr": [
+        "loi sur l'IA",
+        "règles de l'IA",
+        "normes de l'IA",
+        "éthique de l'IA"
+      ],
+      "mots_cles_ar": [
+        "تنظيم الذكاء الاصطناعي",
+        "أخلاقيات الذكاء الاصطناعي"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Qualité",
+      "cible": "notion fondamentale la qualité",
+      "section": "1.4 Notion fondamentale : la qualité",
+      "synonymes_fr": [
+        "définition de la qualité",
+        "c'est quoi la qualité"
+      ],
+      "mots_cles_ar": [
+        "الجودة"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Système de management de la qualité",
+      "cible": "notion fondamentale SMQ",
+      "section": "1.5 Notion fondamentale : le SMQ",
+      "synonymes_fr": [
+        "système qualité",
+        "système de management"
+      ],
+      "mots_cles_ar": [
+        "نظام إدارة الجودة"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Normes ISO 9000, 9001, 19011",
+      "cible": "trois référentiels de base",
+      "section": "1.3 Les trois référentiels de base",
+      "synonymes_fr": [
+        "norme qualité",
+        "certification ISO",
+        "quelle norme se certifie"
+      ],
+      "mots_cles_ar": [
+        "أيزو 9001",
+        "المواصفات القياسية"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Sept principes du management de la qualité",
+      "cible": "7 principes du management de la qualité",
+      "section": "2.3 Les 7 principes",
+      "synonymes_fr": [
+        "principes qualité",
+        "CLIPADR",
+        "orientation client leadership"
+      ],
+      "mots_cles_ar": [
+        "مبادئ إدارة الجودة"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M236",
+      "notion": "Pères fondateurs de la qualité",
+      "cible": "pères fondateurs",
+      "section": "2.2 Les pères fondateurs",
+      "synonymes_fr": [
+        "histoire de la qualité",
+        "Deming",
+        "Juran",
+        "Crosby"
+      ],
+      "mots_cles_ar": [
+        "رواد الجودة"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Approche processus",
+      "cible": "approche processus",
+      "section": "3. Approche processus",
+      "synonymes_fr": [
+        "processus",
+        "processus support",
+        "processus de réalisation",
+        "processus de management",
+        "client interne"
+      ],
+      "mots_cles_ar": [
+        "المقاربة بالعمليات",
+        "خريطة العمليات"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Satisfaction client et indicateurs",
+      "cible": "indicateurs de mesure satisfaction CSAT NPS",
+      "section": "3.7 Les indicateurs de mesure",
+      "synonymes_fr": [
+        "clients contents",
+        "clients sont contents",
+        "client content",
+        "clients satisfaits",
+        "client satisfait",
+        "satisfaction des clients",
+        "satisfaction client",
+        "mesurer la satisfaction",
+        "savoir si les clients sont contents",
+        "enquête de satisfaction",
+        "taux de satisfaction",
+        "fidélité des clients"
+      ],
+      "mots_cles_ar": [
+        "رضا الزبون",
+        "قياس الرضا"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M236",
+      "notion": "Réclamations",
+      "cible": "réclamation fidélisation",
+      "section": "3.6 De la réclamation à la fidélisation",
+      "synonymes_fr": [
+        "plainte client",
+        "traiter une plainte",
+        "client mécontent"
+      ],
+      "mots_cles_ar": [
+        "الشكايات",
+        "شكاية الزبون"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Cycle PDCA",
+      "cible": "cycle PDCA",
+      "section": "4.1 Le cycle PDCA",
+      "synonymes_fr": [
+        "amélioration continue",
+        "planifier réaliser vérifier agir",
+        "roue de Deming"
+      ],
+      "mots_cles_ar": [
+        "عجلة ديمينغ",
+        "التحسين المستمر"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M236",
+      "notion": "Types d'audit",
+      "cible": "trois types d'audit",
+      "section": "4.4 Les trois types d'audit",
+      "synonymes_fr": [
+        "audit interne et externe",
+        "audit de certification",
+        "audit fournisseur",
+        "audit tierce partie"
+      ],
+      "mots_cles_ar": [
+        "أنواع التدقيق"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M236",
+      "notion": "Principes de l'audit",
+      "cible": "7 principes de l'audit",
+      "section": "4.5 Les 7 principes de l'audit",
+      "synonymes_fr": [
+        "déontologie de l'auditeur",
+        "indépendance de l'auditeur",
+        "éthique de l'audit"
+      ],
+      "mots_cles_ar": [
+        "مبادئ التدقيق"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Déroulement d'un audit",
+      "cible": "déroulement d'un audit",
+      "section": "4.6 Déroulement d'un audit",
+      "synonymes_fr": [
+        "étapes d'un audit qualité",
+        "réunion d'ouverture",
+        "rapport d'audit",
+        "comment se passe un audit"
+      ],
+      "mots_cles_ar": [
+        "مراحل التدقيق"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Preuves et constats d'audit",
+      "cible": "preuves et constats d'audit",
+      "section": "4.7 Preuves et constats d'audit",
+      "synonymes_fr": [
+        "preuve d'audit",
+        "constat d'audit",
+        "non-conformité majeure",
+        "non-conformité mineure",
+        "triangulation"
+      ],
+      "mots_cles_ar": [
+        "أدلة التدقيق"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Non-conformité",
+      "cible": "non-conformité",
+      "section": "5.1 Qu'est-ce qu'une non-conformité ?",
+      "synonymes_fr": [
+        "écart à une exigence",
+        "défaut qualité",
+        "anomalie qualité",
+        "non conformité"
+      ],
+      "mots_cles_ar": [
+        "عدم المطابقة"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Correction et action corrective",
+      "cible": "correction action corrective",
+      "section": "5.3 Correction, action corrective, action préventive",
+      "synonymes_fr": [
+        "corriger un problème",
+        "éviter que ça recommence",
+        "traiter la cause",
+        "différence correction action corrective"
+      ],
+      "mots_cles_ar": [
+        "الإجراء التصحيحي",
+        "الإجراء الوقائي"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "5 Pourquoi",
+      "cible": "analyse des causes cause racine",
+      "section": "5.4 Analyse des causes : les 5 Pourquoi",
+      "synonymes_fr": [
+        "vraie cause",
+        "cause racine",
+        "trouver la cause d'un problème",
+        "origine du problème",
+        "pourquoi le problème arrive",
+        "analyse des causes"
+      ],
+      "mots_cles_ar": [
+        "الأسباب الجذرية",
+        "تحليل الأسباب"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M236",
+      "notion": "Diagramme d'Ishikawa",
+      "cible": "diagramme d'Ishikawa",
+      "section": "5.5 Le diagramme d'Ishikawa",
+      "synonymes_fr": [
+        "diagramme causes effets",
+        "arête de poisson",
+        "6M",
+        "classer les causes"
+      ],
+      "mots_cles_ar": [
+        "مخطط إيشيكاوا",
+        "مخطط السبب والنتيجة"
+      ],
+      "teste_le_27_12_2026": true
+    },
+    {
+      "module": "M236",
+      "notion": "Outils de la qualité",
+      "cible": "outils de la qualité",
+      "section": "5.7 Les outils de la qualité",
+      "synonymes_fr": [
+        "80/20",
+        "diagramme de Pareto",
+        "carte de contrôle",
+        "histogramme",
+        "feuille de relevé"
+      ],
+      "mots_cles_ar": [
+        "أدوات الجودة",
+        "مخطط باريتو"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "AMDEC",
+      "cible": "AMDEC IPR",
+      "section": "5.12 L'AMDEC et l'indice IPR",
+      "synonymes_fr": [
+        "analyse des défaillances",
+        "gravité occurrence détection",
+        "FMEA"
+      ],
+      "mots_cles_ar": [
+        "تحليل أنماط الفشل"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Indicateurs et tableau de bord qualité",
+      "cible": "tableau de bord qualité",
+      "section": "6. Indicateurs de performance et tableau de bord",
+      "synonymes_fr": [
+        "taux de conformité",
+        "coût de non-qualité",
+        "choisir un indicateur",
+        "seuil d'alerte"
+      ],
+      "mots_cles_ar": [
+        "مؤشرات الجودة",
+        "لوحة القيادة"
+      ],
+      "teste_le_27_12_2026": false
+    },
+    {
+      "module": "M236",
+      "notion": "Qualité dans le service public",
+      "cible": "qualité service public",
+      "section": "7.1 Les spécificités de la qualité dans le service public",
+      "synonymes_fr": [
+        "administration publique",
+        "usager",
+        "service de scolarité"
+      ],
+      "mots_cles_ar": [
+        "جودة المرفق العام",
+        "المرتفق"
+      ],
+      "teste_le_27_12_2026": false
+    }
+  ]
+}

@@ -2,8 +2,8 @@
  * En ligne : la version du site est toujours prioritaire. Sans réseau : la copie enregistrée.
  * Publicités, statistiques et autres sites ne passent jamais par ici.
  */
-var PAGES = 'nbprof-pages-v1';
-var BASE = ['assistant.html', 'nbprof-assistant.js', 'nbprof-assistant.webmanifest', 'nbprof-assistant-192.png', 'nbprof-analytics.js', 'amso2026.html', 'quiz.html', 'quiz-data.js'];
+var PAGES = 'nbprof-pages-v2';
+var BASE = ['assistant.html', 'nbprof-assistant.js', 'synonymes-assistant-nbprof.json', 'nbprof-assistant.webmanifest', 'nbprof-assistant-192.png', 'nbprof-analytics.js', 'amso2026.html', 'quiz.html', 'quiz-data.js'];
 var ATTENTE = 6000;
 
 self.addEventListener('install', function (e) {
@@ -13,13 +13,17 @@ self.addEventListener('install', function (e) {
     }));
   }).then(function () { return self.skipWaiting(); }));
 });
-self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) {
+    return Promise.all(ks.filter(function (k) { return /^nbprof-pages-/.test(k) && k !== PAGES; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
 
 self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
   var page = r.mode === 'navigate';
-  if (!page && !/\.(html|js|css|webmanifest)$/.test(u.pathname) && !/nbprof-assistant-\d+\.png$/.test(u.pathname)) return;
+  if (!page && !/\.(html|js|css|json|webmanifest)$/.test(u.pathname) && !/nbprof-assistant-\d+\.png$/.test(u.pathname)) return;
   var cle = u.origin + u.pathname;
   e.respondWith(caches.open(PAGES).then(function (cache) {
     var reseau = fetch(r).then(function (rep) {

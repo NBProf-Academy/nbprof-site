@@ -359,7 +359,52 @@
   }
 
   /* ============ 5. DONNÉES : réseau, cache, index ============ */
-  var pret = null, etat = { pages: 0, total: COURS.length, horsLigne: false };
+  var pret = null, SYN_EXT = null, etat = { pages: 0, total: COURS.length, horsLigne: false };
+  function normaliserSyn(t) {
+    return String(t || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/['’`\-–—]/g, ' ')
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/[?؟!.,;:()\[\]«»"]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function expandQuery(question) {
+    if (!SYN_EXT || !SYN_EXT.notions) return { query: question, notion: null, origine: question, ar: false };
+    var q = ' ' + normaliserSyn(question) + ' ';
+    var estArabe = /[\u0600-\u06ff]/.test(question);
+    var meilleure = null, longueur = 0;
+    for (var i = 0; i < SYN_EXT.notions.length; i++) {
+      var n = SYN_EXT.notions[i];
+      var liste = estArabe ? (n.mots_cles_ar || []) : (n.synonymes_fr || []);
+      for (var j = 0; j < liste.length; j++) {
+        var m = normaliserSyn(liste[j]);
+        if (m && q.indexOf(' ' + m + ' ') > -1 && m.length > longueur) { meilleure = n; longueur = m.length; }
+      }
+    }
+    if (!meilleure) return { query: question, notion: null, origine: question, ar: estArabe };
+    return { query: meilleure.cible, notion: meilleure.notion, origine: question, ar: estArabe };
+  }
+  function chargerSynonymes() {
+    var url = RACINE + 'synonymes-assistant-nbprof.json';
+    return fetch(url, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      if (d && Array.isArray(d.notions)) {
+        SYN_EXT = d;
+        return ouvrirCache(CACHE_INDEX).then(function (c) {
+          if (c) return c.put(RACINE + '__synonymes', new Response(JSON.stringify(d), { headers: { 'Content-Type': 'application/json' } }));
+        }).catch(function () {});
+      }
+    }).catch(function () {
+      return ouvrirCache(CACHE_INDEX).then(function (c) {
+        return c ? c.match(RACINE + '__synonymes') : null;
+      }).then(function (r) { return r ? r.json() : null; }).then(function (d) {
+        if (d && Array.isArray(d.notions)) SYN_EXT = d;
+      }).catch(function () {});
+    });
+  }
   function ouvrirCache(n) { return window.caches ? caches.open(n).catch(function () { return null; }) : Promise.resolve(null); }
 
   function lireIndex() {
@@ -407,6 +452,7 @@
   function charger(suivi) {
     if (pret) return pret;
     var sw = serviceWorker();
+    var syn = chargerSynonymes();
     function adopter(i) { preparer(i.p); etat.pages = i.lus; etat.garde = i.garde; }
     pret = lireIndex().then(function (i) {
       if (i) {
@@ -417,7 +463,7 @@
       }
       return construire(suivi).then(adopter);
     }).then(function () {
-      return sw.then(function (ok) { etat.horsLigne = ok && !!etat.garde && etat.pages === etat.total; });
+      return Promise.all([sw, syn]).then(function (res) { etat.horsLigne = res[0] && !!etat.garde && etat.pages === etat.total; });
     });
     pret.catch(function () { pret = null; });
     return pret;
@@ -546,11 +592,22 @@
       var r = el('div', 'r'); fil.appendChild(r);
       function dire(t) { r.appendChild(el('p', 'intro', t)); }
       function fin() { fil.scrollTop = bulle.offsetTop - fil.offsetTop - 12; if (plein || matchMedia('(min-width:561px)').matches) ta.focus(); else ta.blur(); }
-      if (/[\u0600-\u06ff]/.test(q) && !/[a-z]{3}/i.test(q)) {
+      var exp = expandQuery(q);
+      var arSeul = /[\u0600-\u06ff]/.test(q) && !/[a-z]{3}/i.test(q);
+      if (arSeul && !exp.notion) {
         var ar = el('p', 'intro', 'الدروس مكتوبة بالفرنسية. اكتب سؤالك أو الكلمة المفتاح بالفرنسية من فضلك.'); ar.dir = 'rtl'; ar.lang = 'ar'; r.appendChild(ar);
         return fin();
       }
-      var s = chercher(q);
+      var s = chercher(exp.notion ? exp.query : q);
+      if (exp.notion && !arSeul && (!s.res.length || (!s.sur && exp.query !== q))) {
+        var sOrig = chercher(q);
+        if (sOrig.sur || (!s.sur && sOrig.res.length > s.res.length) || !s.res.length) { s = sOrig; exp.notion = null; }
+      }
+      if (exp.notion && s.res.length) {
+        var note = el('p', 'intro', arSeul ? ('بحثتُ في الدروس عن: « ' + exp.query + ' »') : ('Recherche élargie avec : « ' + exp.query + ' »'));
+        if (arSeul) { note.dir = 'rtl'; note.lang = 'ar'; }
+        r.appendChild(note);
+      }
       if (!s.termes.length) {
         dire(/merci/i.test(q) ? 'Avec plaisir. Bonne révision !' : 'Écrivez une notion ou une question précise, par exemple « matrice d’Ansoff » ou « à quoi sert un KRI ? ».');
         return fin();
