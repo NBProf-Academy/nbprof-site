@@ -55,9 +55,9 @@
 
   /* ================= 3. Bannière de consentement ================= */
   var TXT = {
-    fr: { t: "<strong>Statistiques de visite.</strong> NBProf utilise Google Analytics pour mesurer l'audience et améliorer ses ressources pédagogiques (données anonymisées, à des fins de recherche). <a href='https://nbprof.com/confidentialite.html'>En savoir plus</a>", ok: "Accepter", no: "Refuser" },
-    ar: { t: "<strong>إحصائيات الزيارة.</strong> يستخدم NBProf خدمة Google Analytics لقياس عدد الزوار وتحسين موارده التعليمية (بيانات مجهولة الهوية لأغراض البحث). <a href='https://nbprof.com/confidentialite.html'>اعرف المزيد</a>", ok: "قبول", no: "رفض" },
-    en: { t: "<strong>Visit statistics.</strong> NBProf uses Google Analytics to measure audience and improve its learning resources (anonymised data, for research purposes). <a href='https://nbprof.com/confidentialite.html'>Learn more</a>", ok: "Accept", no: "Decline" }
+    fr: { t: "<strong>Cookies &amp; statistiques.</strong> NBProf utilise Google Analytics pour mesurer l'audience et améliorer ses ressources pédagogiques, ainsi que Google AdSense pour le financement publicitaire du site (avec votre accord). <a href='https://nbprof.com/confidentialite.html'>En savoir plus</a>", ok: "Accepter", no: "Refuser" },
+    ar: { t: "<strong>ملفات تعريف الارتباط والإحصائيات.</strong> يستخدم NBProf خدمة Google Analytics لقياس عدد الزوار وتحسين موارده التعليمية، وخدمة Google AdSense لعرض الإعلانات (بموافقتك). <a href='https://nbprof.com/confidentialite.html'>اعرف المزيد</a>", ok: "قبول", no: "رفض" },
+    en: { t: "<strong>Cookies &amp; analytics.</strong> NBProf uses Google Analytics to measure audience and improve its learning resources, and Google AdSense to display ads (with your consent). <a href='https://nbprof.com/confidentialite.html'>Learn more</a>", ok: "Accept", no: "Decline" }
   };
   var box = null;
 
