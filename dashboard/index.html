@@ -548,7 +548,7 @@ function render(){
   const d=D(),R=document.documentElement;R.lang=S.lang;R.dir=S.lang==='ar'?'rtl':'ltr';
   R.dataset.theme=S.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
   const pr=document.body.classList.contains('present');
-  $('#app').innerHTML=`<aside class="side"><a class="brand" href="https://www.nbprof.com">NBProf<small>${t('tagline')}</small></a><nav class="nav">${['synth','data','plan','risk','set'].map(k=>`<button type="button" data-a="tab:${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}<span>${t(k)}</span></button>`).join('')}</nav><p class="foot">${t('local')}<br><a href="https://www.nbprof.com">nbprof.com</a></p></aside>
+  $('#app').innerHTML=`<aside class="side"><a class="brand" href="https://nbprof.com/">NBProf<small>${t('tagline')}</small></a><nav class="nav">${['synth','data','plan','risk','set'].map(k=>`<button type="button" data-a="tab:${k}" ${k===tab?'aria-current="page"':''}>${ic(k)}<span>${t(k)}</span></button>`).join('')}</nav><p class="foot">${t('local')}<br><a href="https://nbprof.com/">nbprof.com</a></p></aside>
   <main class="main"><div class="top"><div class="ttl"><h1>${esc(dn(d))}</h1><p>${esc([d.org,TP[d.tpl]&&d.name?TP[d.tpl].t[li()]:''].filter(Boolean).join(', '))}</p></div><div class="tools">
   <select class="keep" data-f="at" aria-label="${t('period')}">${opt(d.P.map((p,i)=>[i,pLabel(p)]).reverse(),d.at)}</select>
   <select data-f="lang" aria-label="${t('lang')}">${opt([['fr','Français'],['ar','العربية'],['en','English']],S.lang)}</select>
