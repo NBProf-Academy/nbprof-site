@@ -28,20 +28,15 @@ button{cursor:pointer;min-height:44px}
 .lang-btn{background:transparent;border:0;color:#aebdd1;padding:6px 10px;min-height:34px;border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;line-height:1;transition:all .2s ease}
 .lang-btn:hover:not(.active){color:#f0f5fc;background:rgba(255,255,255,.08)}
 .lang-btn.active{background:#e8c46d;color:#05131e;font-weight:700}
-#google_translate_element,.goog-te-banner-frame.skiptranslate,.goog-te-balloon-frame,iframe.skiptranslate{display:none!important}
-body{top:0!important}
-.goog-text-highlight{background:none!important;box-shadow:none!important}
-html[dir=rtl] svg,html[dir=rtl] .stage,html[dir=rtl] .calc{direction:ltr}
-html[dir=rtl] #chs button{text-align:right}
+#svg{direction:ltr}html[dir=rtl] body,html[dir=rtl] #svg text{font-family:Arial,"Noto Sans Arabic",Tahoma,sans-serif}html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.45}html[dir=rtl] .top nav{letter-spacing:0}.top .logo{direction:ltr}html[dir=rtl] #qs{direction:ltr;text-align:right}
 </style>
-<header class="top"><a class="logo notranslate" href="index.html">#NBProf</a><nav><a href="index.html">ACCUEIL</a><a href="amso2026.html">AMSO 2026</a><a href="amso-m236-audit-management-qualite.html">COURS M236</a><a href="quiz.html?m=m236">QUIZ</a></nav><div class="lang-switcher notranslate" role="group" aria-label="Langue de traduction"><button type="button" class="lang-btn active" data-lang="fr" onclick="setPageLang('fr',this)">🇫🇷 FR</button><button type="button" class="lang-btn" data-lang="ar" onclick="setPageLang('ar',this)">🇲🇦 AR</button><button type="button" class="lang-btn" data-lang="en" onclick="setPageLang('en',this)">🇬🇧 EN</button></div></header>
-<div id="google_translate_element" class="notranslate" aria-hidden="true"></div>
+<header class="top"><a class="logo notranslate" href="index.html">#NBProf</a><nav><a href="index.html">ACCUEIL</a><a href="amso2026.html">AMSO 2026</a><a href="amso-m236-audit-management-qualite.html">COURS M236</a><a href="quiz.html?m=m236">QUIZ</a></nav><div class="lang-switcher notranslate" role="group" aria-label="Langue / Language / اللغة"><button type="button" class="lang-btn active" data-lang="fr">🇫🇷 FR</button><button type="button" class="lang-btn" data-lang="ar">🇲🇦 AR</button><button type="button" class="lang-btn" data-lang="en">🇬🇧 EN</button></div></header>
 <style>
 .app{display:grid;grid-template-columns:270px minmax(0,1fr);background:#102137;color:#f0f5fc}
 .side{background:#0c1a2c;padding:22px 14px}
 .side h1{color:#e8c46d;font-size:24px;padding:0 10px 4px}.side p{margin:0 10px 16px;font-size:14px;color:#aebdd1}
 #chs{display:grid;gap:2px}
-#chs button{display:block;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:15px;line-height:1.3;color:#ecf2f9}
+#chs button{display:block;text-align:start;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:15px;line-height:1.3;color:#ecf2f9}
 #chs button[aria-current=true]{background:#e8c46d;color:#05131e;font-weight:700}
 .main{padding:14px clamp(0px,2vw,26px) 18px}
 #scs{display:flex;gap:6px;overflow-x:auto;padding:2px 12px 10px;scrollbar-width:thin}
@@ -80,7 +75,7 @@ html[dir=rtl] #chs button{text-align:right}
 <style>
 .memo{background:var(--soft)}
 .memo .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px}.memo h2{grid-column:1/-1}
-.memo ul{margin:8px 0 0;padding-left:18px}.memo li{margin-bottom:7px}
+.memo ul{margin:8px 0 0;padding-inline-start:18px}.memo li{margin-bottom:7px}
 .trap{background:#e8c46d;color:#05131e;padding:18px 20px;border-radius:10px;align-self:start}
 @media(max-width:900px){.memo .in{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -88,7 +83,7 @@ html[dir=rtl] #chs button{text-align:right}
 
 <style>
 .calc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px;margin-top:22px}
-#cl{display:grid;gap:4px;align-content:start}#cl button{text-align:left;background:none;border:0;border-radius:8px;padding:6px 12px}
+#cl{display:grid;gap:4px;align-content:start}#cl button{text-align:start;background:none;border:0;border-radius:8px;padding:6px 12px}
 #cl button[aria-current=true]{background:var(--teal);color:var(--bg);font-weight:700}
 #cf{font-size:19px;font-weight:500;margin:0 0 16px}
 #ci{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;align-items:end}
@@ -105,7 +100,7 @@ html[dir=rtl] #chs button{text-align:right}
 .quiz{background:#102137;color:#f0f5fc}.quiz h2+p{color:#aebdd1}
 .qg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px}
 #qq{font:700 clamp(22px,3vw,30px)/1.25 Arial,sans-serif;margin:4px 0 18px;min-height:2.5em}
-#qo{display:grid;gap:10px}#qo button{text-align:left;padding:12px 16px;border-radius:10px;border:2px solid #29405a;background:#0c1a2c;color:#f0f5fc}
+#qo{display:grid;gap:10px}#qo button{text-align:start;padding:12px 16px;border-radius:10px;border:2px solid #29405a;background:#0c1a2c;color:#f0f5fc}
 #qo .ok{background:#e8c46d;color:#05131e;border-color:#e8c46d;font-weight:700}#qo .ko{background:#f0846a;color:#05131e;border-color:#f0846a}
 #qf{min-height:3.2em;margin:14px 0}.qb{display:flex;flex-wrap:wrap;gap:10px}
 .quiz .btn{background:#e8c46d;color:#05131e}.quiz .alt{background:#183047;color:#f0f5fc}
@@ -126,11 +121,17 @@ html[dir=rtl] #chs button{text-align:right}
 </style>
 <section class="band" id="cas-corriges"><style>.cs{border-top:3px solid var(--teal);padding-top:12px}.cs p{margin:8px 0}.dev .cs details{border:0;padding:0}.dev .cs summary{font:700 16px/1.5 "DM Sans",sans-serif;color:var(--teal);padding:8px 0}#ouv{margin-top:20px}</style><div class="in"><h2>Études de cas corrigées</h2><p style="max-width:70ch">Rédigez votre réponse en trois temps (constat, règle du cours, conclusion), puis comparez.</p><div class="dev" id="cas"></div></div></section>
 <section class="band memo" id="questions"><div style="max-width:1240px;margin:auto"><h2>Questions ouvertes</h2><p>Répondez à voix haute avant d'ouvrir.</p><div class="dev" id="ouv"></div></div></section>
+<footer class="foot"><p>© 2026 NBProf · AMSO 2026 · Pr A.A · Document pédagogique non officiel</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="amso2026.html">← Retour à AMSO 2026</a></p></footer>
 <script>
 {
+let LG='fr';const MISS=new Set(),RE_AR=/[\u0600-\u06ff]/;
+// isole les calculs pour qu'ils se lisent de gauche à droite dans un texte arabe
+const iso=s=>s.replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g,'$1\u202f').replace(/(?:[≤≥<>] |§)?[−+]?\(?\d[\d\s\u00a0\u202f.,%÷×=+−()≤≥<>\/–-]*[\d%)]|(?:[≤≥<>] |§)[−+]?\d/g,x=>{let e='';while(x.endsWith(')')&&x.split(')').length>x.split('(').length){e=')'+e;x=x.slice(0,-1)}const o=x.split('(').length,c=x.split(')').length;if(o>c){const i=x.lastIndexOf('(');return iso(x.slice(0,i))+'('+iso(x.slice(i+1))+e}return(o!==c||!/[%÷×=+−<>≤≥\/§–-]|\d\s\d{3}/.test(x)?x:'\u2066'+x+'\u2069')+e});
+const tr=s=>{s=s+'';if(LG==='fr')return s;const v=window.NBP_I18N?.[LG]?.[s];if(v===undefined&&/\p{L}{2}/u.test(s))MISS.add(s);return LG==='ar'&&v!==undefined&&RE_AR.test(v)?iso(v):v??s};
+const tt=(k,...v)=>{const key=typeof k==='string'?k:k.reduce((a,x,i)=>a+'{'+(i-1)+'}'+x);const o=LG==='fr'?key:(window.NBP_I18N?.[LG]?.[key]??(/\p{L}{2}/u.test(key.replace(/\{\d\}/g,''))&&MISS.add(key),key));const z=o.replace(/\{(\d)\}/g,(_,n)=>v[n]);return LG==='ar'?iso(z.replace(/[\u2066\u2069]/g,'')):z};
 const W='#f0f5fc',D='#07111f',M='#0b7285',A='#e8c46d',B='#2d5fa8',K='#f0846a',I='#05131e';
 const ink=f=>[W,A,K].includes(f)?I:W;
-const T=(x,y,t,z=20,c=W,a='middle',w=500)=>{const l=(t+'').split('|');return `<text x="${x}" text-anchor="${a}" font-size="${z}" font-weight="${w}" fill="${c}">${l.map((s,i)=>`<tspan x="${x}" y="${y+(i-(l.length-1)/2)*z*1.18+z*.35}">${s}</tspan>`).join('')}</text>`};
+const T=(x,y,t,z=20,c=W,a='middle',w=500)=>{t=tr(t);const ar=RE_AR.test(t);if(ar&&a!=='middle')a=a==='end'?'start':'end';const l=(t+'').split('|');return `<text ${ar?'direction="rtl"':''} x="${x}" text-anchor="${a}" font-size="${z}" font-weight="${w}" fill="${c}">${l.map((s,i)=>`<tspan x="${x}" y="${y+(i-(l.length-1)/2)*z*1.18+z*.35}">${s}</tspan>`).join('')}</text>`};
 const G=(s,h,fx='pop',e='')=>`<g class="i ${fx}" data-s="${s}" data-e="${e}">${h}</g>`;
 const R=(s,x,y,w,h,t,f=M,z=20,fx='pop',e='')=>G(s,`<rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f}"/>`+T(x+w/2,y+h/2,t,z,ink(f)),fx,e);
 const C=(s,x,y,r,t,f=M,z=20,fx='pop',e='')=>G(s,`<circle class="bx" cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`+T(x,y,t,z,ink(f)),fx,e);
@@ -269,18 +270,18 @@ const ME=[
 [["Six enjeux : usager, transparence, équité, efficience, confiance, amélioration continue.","Six leviers : cartographier, mesurer, écouter, former, auditer, communiquer."],["Croire que l'absence de concurrence dispense de qualité.","Confondre l'évaluation de l'ANEAQ et la certification ISO."],["Règle des 10 % (séance 7) : orange si l'écart est ≤ 10 % de la cible, rouge au-delà.","Audit interne : constats et actions. ANEAQ : rapport et recommandations. ISO : certificat de 3 ans."]],
 [["Méthode : problème, principe, calcul et statut, cause racine, action corrective, objectif SMART, suivi.","Chaque réponse en trois temps : constat, règle du cours, conclusion."],["Proposer une action sans dire quelle cause elle traite.","Oublier le pilote, l'échéance ou la vérification d'efficacité."],["Entraînez-vous ensuite avec les calculs, le QCM et les onze cas corrigés, plus bas."]]];
 
-const f=(x,d=2)=>isFinite(x)?x.toLocaleString('fr-FR',{maximumFractionDigits:d}).replace('-','−'):'non défini';
+const f=(x,d=2)=>isFinite(x)?x.toLocaleString(LG==='en'?'en-GB':'fr-FR',{maximumFractionDigits:d}).replace('-','−'):'non défini';
 const CA=[
-["Conformité","Taux de conformité = conformes ÷ total × 100. Le reste donne la non-conformité.",[["Dossiers conformes",920],["Total des dossiers",1000]],(c,t)=>[`${f(c)} ÷ ${f(t)} × 100`,`${f(c/t*100)} %`,`${f(100-c/t*100)} % des dossiers sont non conformes.`]],
-["Délai moyen","Délai moyen = somme des délais ÷ nombre de dossiers.",[["Somme des délais (min)",1200],["Nombre de dossiers",80]],(s,n)=>[`${f(s)} ÷ ${f(n)}`,`${f(s/n)} min`,"À comparer à la cible, et à la médiane si quelques dossiers sont très longs."]],
-["Moyenne et médiane","Médiane : la valeur du milieu, une fois les délais classés.",[["Dossier 1 (jours)",2],["Dossier 2",3],["Dossier 3",3],["Dossier 4",4],["Dossier 5",28]],(...v)=>{const m=v.reduce((a,b)=>a+b,0)/5,d=[...v].sort((a,b)=>a-b)[2];return[`Moyenne = ${v.map(x=>f(x)).join(' + ')} divisé par 5 = ${f(m)} jours`,`Médiane = ${f(d)} jours`,Math.abs(m-d)>d*.5?"Moyenne et médiane s'écartent beaucoup : une valeur extrême déforme la moyenne.":"Moyenne et médiane sont proches : la moyenne est représentative."]}],
-["CSAT","CSAT = satisfaits (notes 4 ou 5) ÷ répondants × 100. Le dénominateur, ce sont les répondants.",[["Satisfaits (4 ou 5)",148],["Répondants",200]],(s,n)=>[`${f(s)} ÷ ${f(n)} × 100`,`${f(s/n*100)} %`,`Sur 100 répondants, ${f(s/n*100)} se disent satisfaits. Attention : les répondants ne représentent pas forcément tous les usagers.`]],
-["NPS","NPS = % promoteurs (9-10) − % détracteurs (0-6). Les passifs comptent dans le total.",[["Promoteurs (9-10)",180],["Passifs (7-8)",140],["Détracteurs (0-6)",80]],(p,n,d)=>{const t=p+n+d,x=(p-d)/t*100;return[`${f(p/t*100,1)} − ${f(d/t*100,1)}, sur ${f(t)} répondants`,`${x>0?'+':''}${f(x,1)}`,(x>0?"Les promoteurs l'emportent.":x<0?"Les détracteurs l'emportent.":"Équilibre entre promoteurs et détracteurs.")+" C'est un nombre, pas un pourcentage."]}],
-["Réclamations","Taux de réclamations = réclamations ÷ usagers servis × 100.",[["Réclamations",12],["Usagers servis",400]],(r,u)=>[`${f(r)} ÷ ${f(u)} × 100`,`${f(r/u*100)} %`,"Un taux faible ne prouve pas la satisfaction : à croiser avec le CSAT."]],
-["Statut du tableau de bord","Vert si la cible est atteinte, rouge si le seuil d'alerte est dépassé, orange entre les deux.",[["Cible",5],["Seuil d'alerte",8],["Résultat",7]],(c,a,r)=>{if(a===c)return["La cible et le seuil d'alerte doivent être différents.","À compléter",""];const l=a>c,s=l?(r<=c?0:r>a?2:1):(r>=c?0:r<a?2:1),e=Math.abs(r-c)/Math.abs(c)*100,ok=l?r<=c:r>=c;return[`${l?"Plus bas est meilleur":"Plus haut est meilleur"} : cible ${l?'≤':'≥'} ${f(c)}, alerte ${l?'>':'<'} ${f(a)}, résultat ${f(r)}`,["Vert","Orange","Rouge"][s],["Maintenir les pratiques.","Surveiller de près.","Analyser la cause, agir, désigner un pilote et une échéance."][s]+(ok||!c?"":` Avec l'autre règle du cours, l'écart est de ${f(e,1)} % de la cible, donc ${e<=10?"orange":"rouge"}.`)]}],
-["Pareto","% = nombre ÷ total × 100. On cumule du plus grand au plus petit.",[["Cause A",12],["Cause B",5],["Cause C",2],["Cause D",1]],(...v)=>{const t=v.reduce((a,b)=>a+b,0),o=v.map((x,i)=>["ABCD"[i],x/t*100]).sort((a,b)=>b[1]-a[1]);let c=0,n=0,k=0;const l=o.map(([a,p])=>{if(c<75){n++;k=c+p}c+=p;return`${a} ${f(p,1)} % (cumul ${f(c,1)} %)`}).join(' ; ');return[l,`${n} cause${n>1?'s':''} = ${f(k,1)} %`,`Priorité : ${o.slice(0,n).map(x=>x[0]).join(', ')}. On retient ici les causes qui atteignent au moins 75 % cumulés, comme dans l'exemple du cours.`]}],
-["Carte de contrôle","LCS = m + 3σ ; LCI = m − 3σ.",[["Lundi (%)",4],["Mardi (%)",5],["Mercredi (%)",3],["Jeudi (%)",6],["σ retenu",1.5],["Vendredi (%)",12]],(a,b,c,d,s,x)=>{const m=(a+b+c+d)/4,h=m+3*s,l=m-3*s;return[`m = ${f(m)} % ; LCS = ${f(h)} % ; LCI = ${f(l)} %`,x>h||x<l?"Hors limites":"Dans les limites",x>h||x<l?`${f(x)} % : cause spéciale à analyser.`:`${f(x)} % : variation normale, due aux causes communes.`]}],
-["IPR (AMDEC)","IPR = G × O × D, chaque note de 1 à 10. D : 10 = invisible.",[["Gravité",8],["Occurrence",4],["Détection",5]],(g,o,d)=>{if([g,o,d].some(x=>x<1||x>10))return["Chaque note va de 1 à 10.","Note à corriger",""];const i=g*o*d;return[`${f(g)} × ${f(o)} × ${f(d)}`,`IPR = ${f(i)}`,i>150?"Action prioritaire (plus de 150).":g>=9?"Prioritaire malgré l'IPR, car la gravité est d'au moins 9.":i>=100?"À planifier (de 100 à 150).":"Surveillance (moins de 100)."]}]];
+["Conformité","Taux de conformité = conformes ÷ total × 100. Le reste donne la non-conformité.",[["Dossiers conformes",920],["Total des dossiers",1000]],(c,t)=>[`${f(c)} ÷ ${f(t)} × 100`,`${f(c/t*100)} %`, tt`${f(100-c/t*100)} % des dossiers sont non conformes.`]],
+["Délai moyen","Délai moyen = somme des délais ÷ nombre de dossiers.",[["Somme des délais (min)",1200],["Nombre de dossiers",80]],(s,n)=>[`${f(s)} ÷ ${f(n)}`, tt`${f(s/n)} min`, tt("À comparer à la cible, et à la médiane si quelques dossiers sont très longs.")]],
+["Moyenne et médiane","Médiane : la valeur du milieu, une fois les délais classés.",[["Dossier 1 (jours)",2],["Dossier 2",3],["Dossier 3",3],["Dossier 4",4],["Dossier 5",28]],(...v)=>{const m=v.reduce((a,b)=>a+b,0)/5,d=[...v].sort((a,b)=>a-b)[2];return[ tt`Moyenne = ${v.map(x=>f(x)).join(' + ')} divisé par 5 = ${f(m)} jours`, tt`Médiane = ${f(d)} jours`,Math.abs(m-d)>d*.5? tt("Moyenne et médiane s'écartent beaucoup : une valeur extrême déforme la moyenne."): tt("Moyenne et médiane sont proches : la moyenne est représentative.")]}],
+["CSAT","CSAT = satisfaits (notes 4 ou 5) ÷ répondants × 100. Le dénominateur, ce sont les répondants.",[["Satisfaits (4 ou 5)",148],["Répondants",200]],(s,n)=>[`${f(s)} ÷ ${f(n)} × 100`,`${f(s/n*100)} %`, tt`Sur 100 répondants, ${f(s/n*100)} se disent satisfaits. Attention : les répondants ne représentent pas forcément tous les usagers.`]],
+["NPS","NPS = % promoteurs (9-10) − % détracteurs (0-6). Les passifs comptent dans le total.",[["Promoteurs (9-10)",180],["Passifs (7-8)",140],["Détracteurs (0-6)",80]],(p,n,d)=>{const t=p+n+d,x=(p-d)/t*100;return[ tt`${f(p/t*100,1)} − ${f(d/t*100,1)}, sur ${f(t)} répondants`,`${x>0?'+':''}${f(x,1)}`,(x>0? tt("Les promoteurs l'emportent."):x<0? tt("Les détracteurs l'emportent."): tt("Équilibre entre promoteurs et détracteurs."))+ tt(" C'est un nombre, pas un pourcentage.")]}],
+["Réclamations","Taux de réclamations = réclamations ÷ usagers servis × 100.",[["Réclamations",12],["Usagers servis",400]],(r,u)=>[`${f(r)} ÷ ${f(u)} × 100`,`${f(r/u*100)} %`, tt("Un taux faible ne prouve pas la satisfaction : à croiser avec le CSAT.")]],
+["Statut du tableau de bord","Vert si la cible est atteinte, rouge si le seuil d'alerte est dépassé, orange entre les deux.",[["Cible",5],["Seuil d'alerte",8],["Résultat",7]],(c,a,r)=>{if(a===c)return[ tt("La cible et le seuil d'alerte doivent être différents."), tt("À compléter"),""];const l=a>c,s=l?(r<=c?0:r>a?2:1):(r>=c?0:r<a?2:1),e=Math.abs(r-c)/Math.abs(c)*100,ok=l?r<=c:r>=c;return[ tt`${l? tt("Plus bas est meilleur"): tt("Plus haut est meilleur")} : cible ${l?'≤':'≥'} ${f(c)}, alerte ${l?'>':'<'} ${f(a)}, résultat ${f(r)}`,[ tt("Vert"), tt("Orange"), tt("Rouge")][s],[ tt("Maintenir les pratiques."), tt("Surveiller de près."), tt("Analyser la cause, agir, désigner un pilote et une échéance.")][s]+(ok||!c?"": tt` Avec l'autre règle du cours, l'écart est de ${f(e,1)} % de la cible, donc ${e<=10? tt("orange"): tt("rouge")}.`)]}],
+["Pareto","% = nombre ÷ total × 100. On cumule du plus grand au plus petit.",[["Cause A",12],["Cause B",5],["Cause C",2],["Cause D",1]],(...v)=>{const t=v.reduce((a,b)=>a+b,0),o=v.map((x,i)=>["ABCD"[i],x/t*100]).sort((a,b)=>b[1]-a[1]);let c=0,n=0,k=0;const l=o.map(([a,p])=>{if(c<75){n++;k=c+p}c+=p;return tt`${a} ${f(p,1)} % (cumul ${f(c,1)} %)`}).join(' ; ');return[l, tt`${n} cause${n>1?'s':''} = ${f(k,1)} %`, tt`Priorité : ${o.slice(0,n).map(x=>x[0]).join(', ')}. On retient ici les causes qui atteignent au moins 75 % cumulés, comme dans l'exemple du cours.`]}],
+["Carte de contrôle","LCS = m + 3σ ; LCI = m − 3σ.",[["Lundi (%)",4],["Mardi (%)",5],["Mercredi (%)",3],["Jeudi (%)",6],["σ retenu",1.5],["Vendredi (%)",12]],(a,b,c,d,s,x)=>{const m=(a+b+c+d)/4,h=m+3*s,l=m-3*s;return[ tt`m = ${f(m)} % ; LCS = ${f(h)} % ; LCI = ${f(l)} %`,x>h||x<l? tt("Hors limites"): tt("Dans les limites"),x>h||x<l? tt`${f(x)} % : cause spéciale à analyser.`: tt`${f(x)} % : variation normale, due aux causes communes.`]}],
+["IPR (AMDEC)","IPR = G × O × D, chaque note de 1 à 10. D : 10 = invisible.",[["Gravité",8],["Occurrence",4],["Détection",5]],(g,o,d)=>{if([g,o,d].some(x=>x<1||x>10))return[ tt("Chaque note va de 1 à 10."), tt("Note à corriger"),""];const i=g*o*d;return[`${f(g)} × ${f(o)} × ${f(d)}`, tt`IPR = ${f(i)}`,i>150? tt("Action prioritaire (plus de 150)."):g>=9? tt("Prioritaire malgré l'IPR, car la gravité est d'au moins 9."):i>=100? tt("À planifier (de 100 à 150)."): tt("Surveillance (moins de 100).")]}]];
 
 const Q=`Un produit de qualité est d'abord un produit :|cher et luxueux|*qui satisfait des exigences|fabriqué par une grande marque|1.1
 Ne pas remettre un document à une autre personne, sans que le client le précise, est une exigence :|explicite|*implicite|facultative|1.1
@@ -337,29 +338,31 @@ const CAS=[
 ["La clinique privée","Attente moyenne de 90 min ; 40 % des réclamations portent sur l'attente ; satisfaction de 65 % ; rendez-vous mal organisés, réclamations non suivies.",["Processus : prise de rendez-vous, accueil, consultation, traitement des réclamations.","Principes : orientation client, approche processus, décisions fondées sur des preuves.","Indicateurs : temps d'attente, CSAT, taux de réclamations, délai de réponse.","Actions : rendez-vous par créneaux, information en cas de retard, registre des réclamations avec un responsable."]],
 ["Le service des bourses","1 200 dossiers par an. Délai 18 j (cible ≤ 10) ; dossiers complets 62 % (≥ 90 %) ; CSAT 61 % (≥ 80 %) ; réclamations 9 % (≤ 4 %).",["Les quatre indicateurs sont rouges : problème structurel (processus, information, pièces).","Enjeux touchés : usager, transparence, efficience, confiance.","Leviers : cartographier (dépôt, instruction, décision, notification), vérifier les pièces à l'entrée, suivre chaque mois, former les agents, afficher les délais."]]];
 const OUV=[["Montrez comment la notion de qualité a évolué.","Artisanat, inspection, contrôle statistique, prévention au Japon, qualité totale, normes ISO. Conclure par « détecter, prévenir, piloter »."],["Pourquoi dit-on que l'audit n'est pas un contrôle de police ?","Il porte sur le système et les pratiques, non sur les personnes ; il repose sur des preuves et vise à améliorer."],["ISO 9000 et ISO 9001 : quelle différence ?","L'ISO 9000 donne le langage et les principes et ne se certifie pas. L'ISO 9001 fixe les exigences du SMQ : c'est le référentiel de la certification."],["Un établissement certifié garantit-il la satisfaction de ses étudiants ?","Non : le certificat atteste la conformité du système. Il faut continuer à suivre CSAT, NPS, délais et réclamations."],["Pourquoi croiser CSAT et réclamations ?","Beaucoup de mécontents ne réclament pas, et les répondants ne représentent pas tous les usagers."],["Pourquoi une université sans concurrent doit-elle viser la qualité ?","Pour remplir sa mission de service public : équité, confiance, intérêt général."]];
-document.getElementById('cas').innerHTML=CAS.map(c=>`<div class="cs"><h3>${c[0]}</h3><p>${c[1]}</p><details><summary>Voir la correction</summary>${ul(c[2])}</details></div>`).join('');
-document.getElementById('ouv').innerHTML=OUV.map(c=>`<details><summary>${c[0]}</summary><p>${c[1]}</p></details>`).join('');
+const cases=()=>{const li=a=>'<ul>'+a.map(x=>`<li>${tr(x)}</li>`).join('')+'</ul>';document.getElementById('cas').innerHTML=CAS.map(c=>`<div class="cs"><h3>${tr(c[0])}</h3><p>${tr(c[1])}</p><details><summary>${tt('Voir la correction')}</summary>${li(c[2])}</details></div>`).join('');document.getElementById('ouv').innerHTML=OUV.map(c=>`<details><summary>${tr(c[0])}</summary><p>${tr(c[1])}</p></details>`).join('')};
 
+let fresh=false;
+// réduit un texte trop large pour son cadre
+const fit=()=>svg.querySelectorAll('.i').forEach(e=>{const b=e.querySelector(':scope>.bx');if(!b||b.tagName==='path')return;const w=b.getBBox().width-(b.tagName==='circle'?14:12);e.querySelectorAll(':scope>text').forEach(x=>{const q=x.getBBox();if(q.width>w&&q.x>b.getBBox().x-60){const k=w/q.width,cx=b.getBBox().x+b.getBBox().width/2,cy=q.y+q.height/2;x.setAttribute('transform',`translate(${cx} ${cy}) scale(${k}) translate(${-(q.x+q.width/2)} ${-cy})`)}})});
 const $=i=>document.getElementById(i),svg=$('svg');let cur=0,step=0,on=false,tm,ci=0,vals=CA.map(c=>c[2].map(x=>x[1])),qi=0,an={};
 const pick=(s,n)=>{let v;for(const p of s.split(';')){const k=p.indexOf(':');if(+p.slice(0,k)<=n||v===undefined)v=p.slice(k+1)}return v};
 function show(n){const s=S[cur];step=Math.max(0,Math.min(n,s.k.length-1));
  svg.querySelectorAll('.i').forEach(e=>{const a=+e.dataset.s,z=e.dataset.e===''?99:+e.dataset.e;e.classList.toggle('on',a<=step&&step<z);e.classList.toggle('now',a===step&&step>0)});
  svg.querySelectorAll('.mv').forEach(e=>{const[x,y,a=0]=pick(e.dataset.m,step).split(',');e.style.transform=`translate(${x}px,${y}px) rotate(${+a}deg)`});
  svg.querySelectorAll('.gw').forEach(e=>e.style.width=pick(e.dataset.w,step)+'px');
- $('cap').innerHTML=s.k[step];$('dots').innerHTML=s.k.map((_,i)=>`<button class="${i<=step?'d':''}" data-i="${i}" aria-label="Étape ${i+1}"><i></i></button>`).join('');
+ $('cap').innerHTML=tr(s.k[step]);$('dots').innerHTML=s.k.map((_,i)=>`<button class="${i<=step?'d':''}" data-i="${i}" aria-label="${tt`Étape ${i+1}`}"><i></i></button>`).join('');
  $('prev').disabled=!cur&&!step;}
 function scene(i,n=0){const pc=S[cur].c,first=!svg.childElementCount;cur=i;const s=S[i];svg.classList.add('snap');
  svg.innerHTML=`<defs><marker id="mw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${W}"/></marker><marker id="ma" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${A}"/></marker></defs>`+s.h();
- svg.setAttribute('aria-label',s.t);
+ svg.setAttribute('aria-label',tr(s.t));fit();
  svg.querySelectorAll('.mv').forEach(e=>{const[x,y,a=0]=pick(e.dataset.m,0).split(',');e.style.transform=`translate(${x}px,${y}px) rotate(${+a}deg)`});svg.querySelectorAll('.gw').forEach(e=>e.style.width=pick(e.dataset.w,0)+'px');
  svg.getBoundingClientRect();svg.classList.remove('snap');show(n);
- $('chs').innerHTML=CH.map((t,k)=>`<button data-c="${k}" aria-current="${k===s.c}">${t}</button>`).join('');
- $('scs').innerHTML=S.map((x,k)=>x.c===s.c?`<button data-k="${k}" aria-current="${k===i}">${x.t}</button>`:'').join('');
- for(const id of['chs','scs']){const b=$(id).querySelector('[aria-current=true]');if(b)$(id).scrollLeft=b.offsetLeft-$(id).offsetLeft-20}
- if(first||pc!==s.c){const m=ME[s.c],u=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';$('memo').innerHTML=`<h2>${CH[s.c]}</h2><div><h3>À retenir</h3>${u(m[0])}</div><div class="trap"><h3>Pièges à l'examen</h3>${u(m[1])}</div><div><h3>${s.c?'Pour compléter':'Comment réviser'}</h3>${u(m[2])}</div>`}}
+ $('chs').innerHTML=CH.map((t,k)=>`<button data-c="${k}" aria-current="${k===s.c}">${tr(t)}</button>`).join('');
+ $('scs').innerHTML=S.map((x,k)=>x.c===s.c?`<button data-k="${k}" aria-current="${k===i}">${tr(x.t)}</button>`:'').join('');
+ for(const id of['chs','scs']){const b=$(id).querySelector('[aria-current=true]');if(b){const q=$(id).getBoundingClientRect(),z=b.getBoundingClientRect();$(id).scrollLeft+=LG==='ar'?z.right-q.right+20:z.left-q.left-20}}
+ if(first||pc!==s.c||fresh){const m=ME[s.c],u=a=>'<ul>'+a.map(x=>`<li>${tr(x)}</li>`).join('')+'</ul>';$('memo').innerHTML=`<h2>${tr(CH[s.c])}</h2><div><h3>${tt('À retenir')}</h3>${u(m[0])}</div><div class="trap"><h3>${tt("Pièges à l'examen")}</h3>${u(m[1])}</div><div><h3>${s.c?tt('Pour compléter'):tt('Comment réviser')}</h3>${u(m[2])}</div>`}}
 function fwd(){if(step<S[cur].k.length-1)show(step+1);else if(cur<S.length-1)scene(cur+1);else play(false)}
 function tick(){clearTimeout(tm);if(on)tm=setTimeout(()=>{fwd();tick()},(1800+$('cap').textContent.length*52)/$('spd').value)}
-function play(v){on=v;$('play').textContent=on?'Pause':'Lecture';if(on&&cur===0&&step===S[0].k.length-1)scene(0);tick()}
+function play(v){on=v;$('play').textContent=on?tt('Pause'):tt('Lecture');if(on&&cur===0&&step===S[0].k.length-1)scene(0);tick()}
 $('play').onclick=()=>play(!on);$('next').onclick=()=>{fwd();tick()};$('rep').onclick=()=>{scene(cur);play(true)};$('spd').onchange=tick;
 $('prev').onclick=()=>{if(step)show(step-1);else if(cur)scene(cur-1,S[cur-1].k.length-1);tick()};
 $('fs').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('st').requestFullscreen?.();p?.catch?.(()=>{})};if(!document.fullscreenEnabled)$('fs').hidden=true;
@@ -368,18 +371,18 @@ $('chs').onclick=e=>{const b=e.target.closest('button');if(b){scene(S.findIndex(
 $('scs').onclick=e=>{const b=e.target.closest('button');if(b){scene(+b.dataset.k);play(true)}};
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||scrollY>500)return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '&&!/BUTTON|SUMMARY/.test(e.target.tagName)){e.preventDefault();$('play').click()}});
 
-function res(){const r=CA[ci][3](...vals[ci]);$('cr').innerHTML=`<p>${r[0]}</p><p><strong>${r[1]}</strong></p><p>${r[2]}</p>`}
-function calc(i){ci=i;$('cl').innerHTML=CA.map((c,k)=>`<button data-k="${k}" aria-current="${k===i}">${c[0]}</button>`).join('');$('cf').textContent=CA[i][1];
- $('ci').innerHTML=CA[i][2].map((x,k)=>`<label>${x[0]}<input id="c${i}-${k}" type="number" step="any" value="${vals[i][k]}"></label>`).join('');res()}
+function res(){const r=CA[ci][3](...vals[ci]);$('cr').innerHTML=[r[0],`<strong>${r[1]}</strong>`,r[2]].map(x=>`<p${LG==='ar'?` dir="${RE_AR.test(x)?'rtl':'ltr'}" style="text-align:right"`:''}>${x}</p>`).join('')}
+function calc(i){ci=i;$('cl').innerHTML=CA.map((c,k)=>`<button data-k="${k}" aria-current="${k===i}">${tr(c[0])}</button>`).join('');$('cf').textContent=tr(CA[i][1]);
+ $('ci').innerHTML=CA[i][2].map((x,k)=>`<label>${tr(x[0])}<input id="c${i}-${k}" type="number" step="any" value="${vals[i][k]}"></label>`).join('');res()}
 $('cl').onclick=e=>{const b=e.target.closest('button');if(b)calc(+b.dataset.k)};
 $('ci').oninput=e=>{vals[ci][+e.target.id.split('-')[1]]=+e.target.value;res()};
 
 function quiz(){const x=Q[qi],a=an[qi],d=a!==undefined,n=Object.keys(an).length,g=Object.entries(an).filter(([k,v])=>Q[k].r===v).length;
- $('qn').textContent=`Question ${qi+1} sur 40`;$('qq').textContent=x.q;
- $('qo').innerHTML=[0,1,2].map(k=>`<button data-k="${k}" ${d?'disabled':''} class="${d?(k===x.r?'ok':k===a?'ko':''):''}">${x.o[k]}</button>`).join('');
- $('qf').textContent=d?(a===x.r?"Exact.":`La bonne réponse : ${x.o[x.r]}.`)+(n===40?` QCM terminé : ${g} sur 40.`:''):'';
- $('qv').hidden=!d;$('qs').textContent=`${g} / ${n}`;$('ql').textContent=n?`bonnes réponses, ${40-n} questions restantes`:'Choisissez une réponse pour commencer';
- $('qm').innerHTML=Q.map((y,k)=>`<button data-k="${k}" aria-label="Question ${k+1}" aria-current="${k===qi}" class="${an[k]===undefined?'':an[k]===y.r?'ok':'ko'}">${k+1}</button>`).join('');
+ $('qn').textContent=tt`Question ${qi+1} sur 40`;$('qq').textContent=tr(x.q);
+ $('qo').innerHTML=[0,1,2].map(k=>`<button data-k="${k}" ${d?'disabled':''} class="${d?(k===x.r?'ok':k===a?'ko':''):''}">${tr(x.o[k])}</button>`).join('');
+ $('qf').textContent=d?(a===x.r?tt("Exact."):tt`La bonne réponse : ${tr(x.o[x.r])}.`)+(n===40?' '+tt`QCM terminé : ${g} sur 40.`:''):'';
+ $('qv').hidden=!d;$('qs').textContent=`${g} / ${n}`;$('ql').textContent=n?tt`bonnes réponses, ${40-n} questions restantes`:tt('Choisissez une réponse pour commencer');
+ $('qm').innerHTML=Q.map((y,k)=>`<button data-k="${k}" aria-label="${tt`Question ${k+1}`}" aria-current="${k===qi}" class="${an[k]===undefined?'':an[k]===y.r?'ok':'ko'}">${k+1}</button>`).join('');
  $('qr').hidden=g===n}
 $('qo').onclick=e=>{const b=e.target.closest('button');if(b&&an[qi]===undefined){an[qi]=+b.dataset.k;quiz()}};
 $('qx').onclick=()=>{for(let k=1;k<=40;k++){const j=(qi+k)%40;if(an[j]===undefined||k===40){qi=k===40?(qi+1)%40:j;break}}quiz()};
@@ -388,71 +391,20 @@ $('qr').onclick=()=>{const w=Object.keys(an).filter(k=>an[k]!==Q[k].r);w.forEach
 $('q0').onclick=()=>{an={};qi=0;quiz()};
 $('qv').onclick=()=>{scene(S.findIndex(s=>s.i===Q[qi].s));scrollTo({top:0,behavior:'smooth'});play(true)};
 
+const STAT=[...document.querySelectorAll('.top nav a,.side h1,.side p,.ctl button:not(#play),#spd option,section:not(#cas-corriges):not(#questions) .in>h2,section .in>h2,#questions h2,#questions h2+p,section .in>p,.quiz .btn,.foot p,#comprehension summary,#comprehension li')].map(e=>[e,e.innerHTML.trim()]);
+const DOC=document.title;
+function lang(l){LG=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';document.title=tr(DOC);try{localStorage.setItem('nbprof_lang',l)}catch(e){}
+ document.querySelectorAll('.lang-btn').forEach(b=>{const a=b.dataset.lang===l;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a)});
+ STAT.forEach(([e,x])=>e.innerHTML=tr(x));$('play').textContent=on?tt('Pause'):tt('Lecture');$('spd').setAttribute('aria-label',tt('Vitesse'));
+ cases();fresh=true;scene(cur,step);fresh=false;calc(ci);quiz();tick()}
+function setLang(l){if(l==='fr'||window.NBP_I18N)return lang(l);
+ const j=document.createElement('script');j.src='amso-m236-i18n.js';j.onload=()=>lang(l);j.onerror=()=>j.remove();document.head.appendChild(j)}
+document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 const start=d=>{d=d||{};if(d.vals)vals=d.vals;an=d.an||{};qi=d.qi||0;scene(d.cur||0,d.step??8);calc(d.ci||0);quiz()};
-start();
+start();cases();
+let L0='';try{L0=new URLSearchParams(location.search).get('lang')||localStorage.getItem('nbprof_lang')||''}catch(e){}
+if(L0==='ar'||L0==='en')setLang(L0);
 }
-</script><footer class="foot"><p>© 2026 NBProf · AMSO 2026 · Pr A.A · Document pédagogique non officiel</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="amso2026.html">← Retour à AMSO 2026</a></p></footer>
-<script>
-function googleTranslateElementInit(){
-  new google.translate.TranslateElement({pageLanguage:'fr',includedLanguages:'fr,ar,en',autoDisplay:false},'google_translate_element');
-}
-(function(){
-  function getCookieLang(){
-    var m=document.cookie.match(/(?:^|;\s*)googtrans=\/fr\/(ar|en)(?:;|$)/);
-    return m?m[1]:'fr';
-  }
-  function setGoogCookie(lang){
-    var h=location.hostname;
-    if(lang==='fr'){
-      document.cookie='googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      if(h)document.cookie='googtrans=;path=/;domain=.'+h+';expires=Thu, 01 Jan 1970 00:00:00 GMT';
-    }else{
-      var v='/fr/'+lang;
-      document.cookie='googtrans='+v+';path=/';
-      if(h)document.cookie='googtrans='+v+';path=/;domain=.'+h;
-    }
-  }
-  function markBtn(lang){
-    document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
-    document.documentElement.setAttribute('dir',lang==='ar'?'rtl':'ltr');
-  }
-  function triggerCombo(lang,tries){
-    var sel=document.querySelector('.goog-te-combo');
-    if(sel){
-      sel.value=lang==='fr'?'':lang;
-      sel.dispatchEvent(new Event('change'));
-      return;
-    }
-    if(tries>0)setTimeout(function(){triggerCombo(lang,tries-1);},200);
-  }
-  window.setPageLang=function(lang){
-    setGoogCookie(lang);
-    markBtn(lang);
-    if(lang==='fr'){
-      var sel=document.querySelector('.goog-te-combo');
-      if(sel){sel.value='';sel.dispatchEvent(new Event('change'));}
-      location.reload();
-      return;
-    }
-    if(!document.getElementById('nbp-gt-script')){
-      var s=document.createElement('script');
-      s.id='nbp-gt-script';
-      s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-      s.async=true;
-      document.head.appendChild(s);
-    }
-    triggerCombo(lang,30);
-  };
-  var initLang=getCookieLang();
-  markBtn(initLang);
-  if(initLang!=='fr'){
-    var s=document.createElement('script');
-    s.id='nbp-gt-script';
-    s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-    s.async=true;
-    document.head.appendChild(s);
-  }
-})();
 </script>
 <!-- Cloudflare Web Analytics — nbprof.com -->
 <script data-cf-beacon='{"token":"ecf82d9260a34bfc8a6fc1cbc861f541"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>

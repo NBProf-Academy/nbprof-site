@@ -28,20 +28,15 @@ button{cursor:pointer;min-height:44px}
 .lang-btn{background:transparent;border:0;color:#aebdd1;padding:6px 10px;min-height:34px;border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px;line-height:1;transition:all .2s ease}
 .lang-btn:hover:not(.active){color:#f0f5fc;background:rgba(255,255,255,.08)}
 .lang-btn.active{background:#e8c46d;color:#05131e;font-weight:700}
-#google_translate_element,.goog-te-banner-frame.skiptranslate,.goog-te-balloon-frame,iframe.skiptranslate{display:none!important}
-body{top:0!important}
-.goog-text-highlight{background:none!important;box-shadow:none!important}
-html[dir=rtl] svg,html[dir=rtl] .stage,html[dir=rtl] .calc{direction:ltr}
-html[dir=rtl] #chs button{text-align:right}
+#svg{direction:ltr}html[dir=rtl] body,html[dir=rtl] #svg text{font-family:Arial,"Noto Sans Arabic",Tahoma,sans-serif}html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{line-height:1.45}html[dir=rtl] .top nav{letter-spacing:0}.top .logo{direction:ltr}html[dir=rtl] #qs{direction:ltr;text-align:right}
 </style>
-<header class="top"><a class="logo notranslate" href="index.html">#NBProf</a><nav><a href="index.html">ACCUEIL</a><a href="amso2026.html">AMSO 2026</a><a href="amso-m231-audit-marketing-strategique.html">COURS M231</a><a href="quiz.html?m=m231">QUIZ</a></nav><div class="lang-switcher notranslate" role="group" aria-label="Langue de traduction"><button type="button" class="lang-btn active" data-lang="fr" onclick="setPageLang('fr',this)">🇫🇷 FR</button><button type="button" class="lang-btn" data-lang="ar" onclick="setPageLang('ar',this)">🇲🇦 AR</button><button type="button" class="lang-btn" data-lang="en" onclick="setPageLang('en',this)">🇬🇧 EN</button></div></header>
-<div id="google_translate_element" class="notranslate" aria-hidden="true"></div>
+<header class="top"><a class="logo notranslate" href="index.html">#NBProf</a><nav><a href="index.html">ACCUEIL</a><a href="amso2026.html">AMSO 2026</a><a href="amso-m231-audit-marketing-strategique.html">COURS M231</a><a href="quiz.html?m=m231">QUIZ</a></nav><div class="lang-switcher notranslate" role="group" aria-label="Langue / Language / اللغة"><button type="button" class="lang-btn active" data-lang="fr">🇫🇷 FR</button><button type="button" class="lang-btn" data-lang="ar">🇲🇦 AR</button><button type="button" class="lang-btn" data-lang="en">🇬🇧 EN</button></div></header>
 <style>
 .app{display:grid;grid-template-columns:270px minmax(0,1fr);background:#102137;color:#f0f5fc}
 .side{background:#0c1a2c;padding:22px 14px}
 .side h1{color:#e8c46d;font-size:24px;padding:0 10px 4px}.side p{margin:0 10px 16px;font-size:14px;color:#aebdd1}
 #chs{display:grid;gap:2px}
-#chs button{display:block;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:15px;line-height:1.3;color:#ecf2f9}
+#chs button{display:block;text-align:start;background:none;border:0;border-radius:8px;padding:8px 10px;font-size:15px;line-height:1.3;color:#ecf2f9}
 #chs button[aria-current=true]{background:#e8c46d;color:#05131e;font-weight:700}
 .main{padding:14px clamp(0px,2vw,26px) 18px}
 #scs{display:flex;gap:6px;overflow-x:auto;padding:2px 12px 10px;scrollbar-width:thin}
@@ -80,7 +75,7 @@ html[dir=rtl] #chs button{text-align:right}
 <style>
 .memo{background:var(--soft)}
 .memo .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px}.memo h2{grid-column:1/-1}
-.memo ul{margin:8px 0 0;padding-left:18px}.memo li{margin-bottom:7px}
+.memo ul{margin:8px 0 0;padding-inline-start:18px}.memo li{margin-bottom:7px}
 .trap{background:#e8c46d;color:#05131e;padding:18px 20px;border-radius:10px;align-self:start}
 @media(max-width:900px){.memo .in{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -88,7 +83,7 @@ html[dir=rtl] #chs button{text-align:right}
 
 <style>
 .calc{display:grid;grid-template-columns:260px minmax(0,1fr);gap:34px;margin-top:22px}
-#cl{display:grid;gap:4px;align-content:start}#cl button{text-align:left;background:none;border:0;border-radius:8px;padding:6px 12px}
+#cl{display:grid;gap:4px;align-content:start}#cl button{text-align:start;background:none;border:0;border-radius:8px;padding:6px 12px}
 #cl button[aria-current=true]{background:var(--teal);color:var(--bg);font-weight:700}
 #cf{font-size:19px;font-weight:500;margin:0 0 16px}
 #ci{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;align-items:end}
@@ -105,7 +100,7 @@ html[dir=rtl] #chs button{text-align:right}
 .quiz{background:#102137;color:#f0f5fc}.quiz h2+p{color:#aebdd1}
 .qg{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px}
 #qq{font:700 clamp(22px,3vw,30px)/1.25 Arial,sans-serif;margin:4px 0 18px;min-height:2.5em}
-#qo{display:grid;gap:10px}#qo button{text-align:left;padding:12px 16px;border-radius:10px;border:2px solid #29405a;background:#0c1a2c;color:#f0f5fc}
+#qo{display:grid;gap:10px}#qo button{text-align:start;padding:12px 16px;border-radius:10px;border:2px solid #29405a;background:#0c1a2c;color:#f0f5fc}
 #qo .ok{background:#e8c46d;color:#05131e;border-color:#e8c46d;font-weight:700}#qo .ko{background:#f0846a;color:#05131e;border-color:#f0846a}
 #qf{min-height:3.2em;margin:14px 0}.qb{display:flex;flex-wrap:wrap;gap:10px}
 .quiz .btn{background:#e8c46d;color:#05131e}.quiz .alt{background:#183047;color:#f0f5fc}
@@ -131,11 +126,17 @@ html[dir=rtl] #chs button{text-align:right}
 <details><summary>Comparez les apports et les limites des matrices BCG et McKinsey.</summary><ul><li>BCG : simple, deux critères objectifs, logique financière claire. Limites : réductrice, dépendante de la définition du marché, ignore les niches.</li><li>McKinsey : multicritère, 9 cases, plus nuancée. Limite : subjectivité des critères et des pondérations.</li><li>Conclusion : toutes deux arbitrent l'allocation des ressources ; elles sont complémentaires.</li></ul></details>
 <details><summary>Pourquoi les indicateurs financiers ne suffisent-ils pas à piloter la performance marketing ?</summary><ul><li>Ils mesurent le passé et arrivent trop tard pour corriger.</li><li>Ambler : esprit du client, comportement, finances. Les deux premiers annoncent le troisième.</li><li>Le Balanced Scorecard relie apprentissage, processus, clients et finances par une chaîne de causes.</li><li>Exemple : une baisse de satisfaction annonce une hausse de l'attrition, puis une baisse du CA.</li></ul></details>
 </div></div></section>
+<footer class="foot"><p>© 2026 NBProf · Master AMSO · Document pédagogique non officiel</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="amso2026.html">← Retour à AMSO 2026</a></p></footer>
 <script>
 {
+let LG='fr';const MISS=new Set(),RE_AR=/[\u0600-\u06ff]/;
+// isole les calculs pour qu'ils se lisent de gauche à droite dans un texte arabe
+const iso=s=>s.replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g,'$1\u202f').replace(/(?:[≤≥<>] |§)?[−+]?\(?\d[\d\s\u00a0\u202f.,%÷×=+−()≤≥<>\/–-]*[\d%)]|(?:[≤≥<>] |§)[−+]?\d/g,x=>{let e='';while(x.endsWith(')')&&x.split(')').length>x.split('(').length){e=')'+e;x=x.slice(0,-1)}const o=x.split('(').length,c=x.split(')').length;if(o>c){const i=x.lastIndexOf('(');return iso(x.slice(0,i))+'('+iso(x.slice(i+1))+e}return(o!==c||!/[%÷×=+−<>≤≥\/§–-]|\d\s\d{3}/.test(x)?x:'\u2066'+x+'\u2069')+e});
+const tr=s=>{s=s+'';if(LG==='fr')return s;const v=window.NBP_I18N?.[LG]?.[s];if(v===undefined&&/\p{L}{2}/u.test(s))MISS.add(s);return LG==='ar'&&v!==undefined&&RE_AR.test(v)?iso(v):v??s};
+const tt=(k,...v)=>{const key=typeof k==='string'?k:k.reduce((a,x,i)=>a+'{'+(i-1)+'}'+x);const o=LG==='fr'?key:(window.NBP_I18N?.[LG]?.[key]??(/\p{L}{2}/u.test(key.replace(/\{\d\}/g,''))&&MISS.add(key),key));const z=o.replace(/\{(\d)\}/g,(_,n)=>v[n]);return LG==='ar'?iso(z.replace(/[\u2066\u2069]/g,'')):z};
 const W='#f0f5fc',D='#07111f',M='#0b7285',A='#e8c46d',B='#2d5fa8',K='#f0846a',I='#05131e';
 const ink=f=>[W,A,K].includes(f)?I:W;
-const T=(x,y,t,z=20,c=W,a='middle',w=500)=>{const l=(t+'').split('|');return `<text x="${x}" text-anchor="${a}" font-size="${z}" font-weight="${w}" fill="${c}">${l.map((s,i)=>`<tspan x="${x}" y="${y+(i-(l.length-1)/2)*z*1.18+z*.35}">${s}</tspan>`).join('')}</text>`};
+const T=(x,y,t,z=20,c=W,a='middle',w=500)=>{t=tr(t);const ar=RE_AR.test(t);if(ar&&a!=='middle')a=a==='end'?'start':'end';const l=(t+'').split('|');return `<text ${ar?'direction="rtl"':''} x="${x}" text-anchor="${a}" font-size="${z}" font-weight="${w}" fill="${c}">${l.map((s,i)=>`<tspan x="${x}" y="${y+(i-(l.length-1)/2)*z*1.18+z*.35}">${s}</tspan>`).join('')}</text>`};
 const G=(s,h,fx='pop',e='')=>`<g class="i ${fx}" data-s="${s}" data-e="${e}">${h}</g>`;
 const R=(s,x,y,w,h,t,f=M,z=20,fx='pop',e='')=>G(s,`<rect class="bx" x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f}"/>`+T(x+w/2,y+h/2,t,z,ink(f)),fx,e);
 const C=(s,x,y,r,t,f=M,z=20,fx='pop',e='')=>G(s,`<circle class="bx" cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`+T(x,y,t,z,ink(f)),fx,e);
@@ -206,7 +207,7 @@ k:["<b>Porter, 1980.</b> Il faut choisir son sommet.","<b>Domination par les co�
 {i:'5.6',c:5,t:"Les positions concurrentielles",h:()=>[["Leader",330,A,"Défendre,|élargir la|demande"],["Challenger",250,B,"Attaquer|le leader"],["Suiveur",180,M,"S'aligner"],["Nicheur",130,K,"Dominer|une niche"]].map(([t,h,f,d],i)=>G(i,`<rect class="bx" x="${10+i*157}" y="${470-h}" width="149" height="${h}" rx="12" fill="${f}"/>`+T(84+i*157,470-h+34,t,24,ink(f),'middle',700)+T(84+i*157,470-h/2+22,d,20,ink(f)),'up')+V(`0:${84+i*157},${470-h-24}`,G(i,man(W),'dn'))).join('')+G(4,`<path d="M250 70h360" stroke="${A}" stroke-width="5"/>`,'')+X(4,430,42,"Innovation, levier durable",22,A),
 k:["<b>Leader.</b> Défendre sa position et développer la demande globale.","<b>Challenger.</b> Attaquer le leader, de front ou sur ses points faibles.","<b>Suiveur.</b> S'aligner sur le leader, éviter l'affrontement.","<b>Spécialiste ou nicheur.</b> Dominer une niche.","<b>L'innovation</b>, incrémentale ou de rupture, est le principal levier de différenciation durable. On mesure renouvellement de gamme, succès des lancements, durée de mise sur le marché, effort de R&D."]},
 
-{i:'6.1',c:6,t:"Efficacité ou efficience ?",h:()=>G(0,[110,75,38].map((r,i)=>`<circle cx="160" cy="180" r="${r}" fill="${[W,B,A][i]}"/>`).join(''))+G(1,V('0:20,20;1:160,180',`<path d="M-70-70L0 0" stroke="${K}" stroke-width="10"/><circle r="10" fill="${K}"/>`),'')+X(1,160,330,"Efficacité",28,A)+X(1,160,376,"objectif atteint ?",20)+R(2,360,75,240,84,"Résultats",A,26,'dn')+L(2,'M350 180H610',W,7,0)+R(2,360,201,240,84,"Moyens",B,26,'up')+X(2,480,330,"Efficience",28,A)+X(2,480,376,"à quel coût ?",20)+R(3,120,412,400,58,"Adaptabilité : suivre le marché",M,22,'up'),
+{i:'6.1',c:6,t:"Efficacité ou efficience ?",h:()=>G(0,[110,75,38].map((r,i)=>`<circle cx="160" cy="180" r="${r}" fill="${[W,B,A][i]}"/>`).join(''))+G(1,V('0:20,20;1:160,180',`<path d="M-70-70L0 0" stroke="${K}" stroke-width="10"/><circle r="10" fill="${K}"/>`),'')+X(1,160,330,"Efficacité",28,A)+X(1,160,376,"objectif atteint ?",20)+R(2,360,75,240,84,"Résultats",A,26,'dn')+L(2,'M350 180H610',W,7,0)+R(2,360,201,240,84,"Moyens ",B,26,'up')+X(2,480,330,"Efficience",28,A)+X(2,480,376,"à quel coût ?",20)+R(3,120,412,400,58,"Adaptabilité : suivre le marché",M,22,'up'),
 k:["Piloter, c'est mesurer puis corriger les écarts. Trois dimensions à ne pas confondre.","<b>Efficacité</b> : degré d'atteinte des objectifs. Ex. part de marché obtenue / visée.","<b>Efficience</b> : résultats rapportés aux moyens consommés. Ex. coût par client acquis.","<b>Adaptabilité</b> : capacité à répondre aux évolutions du marché. Ex. taux de renouvellement de la gamme."]},
 {i:'6.2',c:6,t:"Les trois niveaux d'Ambler",h:()=>R(0,10,60,190,220,"Esprit|du client",B,26)+X(0,105,330,"notoriété|image|satisfaction",20)+L(1,'M204 170H226',A,6)+R(1,238,60,176,220,"Compor-|tement",M,26)+X(1,326,330,"achat|fidélité|recommandation",20)+L(2,'M418 170H440',A,6)+R(2,452,60,178,220,"Finances",A,28)+X(2,541,330,"CA|marge|rentabilité",20)+F(3,'M20 410H620')+X(3,90,446,"signal précoce",20,A)+X(3,545,446,"signal tardif",20,K),
 k:["<b>Ambler, 2003.</b> D'abord, ce que le client a en tête.","Ensuite, ce qu'il fait.","Enfin, ce que l'entreprise gagne.","Les indicateurs financiers seuls <b>arrivent trop tard pour corriger</b>. Une baisse de satisfaction annonce l'attrition, puis la baisse du CA. Il faut couvrir les trois niveaux."]},
@@ -240,18 +241,18 @@ const ME=[
 [["Efficacité = objectif atteint ; efficience = résultat / moyens.","Trois niveaux d'Ambler : esprit, comportement, finances.","Quatre axes du BSC : financier, clients, processus internes, apprentissage."],["Un écart entre deux taux se donne en points (85 % → 79 % = −6 points), l'écart relatif en % (−7,1 %).","Le benchmarking fonctionnel compare à d'autres secteurs, pas aux concurrents."],["Marché : PDM en valeur et volume, PMR, distribution numérique et valeur.","Client : notoriété, image, satisfaction ; rétention, attrition, réachat, NPS, part de portefeuille.","Commercial et digital : transformation, panier moyen, trafic, conversion, CPA, engagement.","Financier : marge par produit, client, canal ; ROMI ; CLV ; LTV/CAC."]],
 [["Constat, cause, recommandation précise, chiffrée, datée.","Priorité 1 = fort impact et mise en œuvre facile.","Contrôle stratégique = audit marketing."],["Recommander sur le symptôme sans avoir remonté à la cause.","Croire que la direction lit tout : elle lit surtout la synthèse."],["Recommandations stratégiques : changer de cible, repositionner, abandonner un produit. Opérationnelles : revoir un tarif, former les vendeurs.","Déontologie : signaler aussi les limites du travail."]]];
 
-const f=(x,d=2)=>isFinite(x)?x.toLocaleString('fr-FR',{maximumFractionDigits:d}):'non défini';
+const f=(x,d=2)=>isFinite(x)?x.toLocaleString(LG==='en'?'en-GB':'fr-FR',{maximumFractionDigits:d}):'non défini';
 const CA=[
-["Parts de marché","PDM = ventes de l'entreprise ÷ ventes du marché × 100. PMR = PDM ÷ PDM du 1er concurrent.",[["Marché total (MDH)",850],["Ventes de A (MDH)",170],["Ventes du 1er concurrent (MDH)",255]],(m,a,b)=>[`PDM A = ${f(a)} ÷ ${f(m)} = ${f(a/m*100)} % ; PDM concurrent = ${f(b/m*100)} %`,`PMR = ${f(a/b)}`,a/b>1?`A est leader : elle vend ${f(a/b)} fois ce que vend son premier concurrent.`:a===b?"Les deux entreprises sont à égalité.":`A n'est pas leader : elle vend ${f(a/b*100,0)} % de ce que vend le leader.`]],
-["Classement BCG","Croissance du marché (seuil 10 %) et PMR (seuil 1).",[["Croissance du marché (%)",16],["Ventes (MDH)",10],["1er concurrent (MDH)",30]],(g,a,b)=>[`PMR = ${f(a)} ÷ ${f(b)} = ${f(a/b)} ; croissance ${f(g)} %`,g>10?(a>b?"Vedette":"Dilemme"):(a>b?"Vache à lait":"Poids mort"),g>10?(a>b?"Investir pour garder la position.":"Investir pour percer ou abandonner."):(a>b?"Rentabiliser et investir au minimum.":"Désinvestir.")]],
-["Taux de croissance","(Valeur N − valeur N−1) ÷ valeur N−1 × 100. Exemple ajouté, hors cahier.",[["Valeur N−1",200],["Valeur N",230]],(a,b)=>[`(${f(b)} − ${f(a)}) ÷ ${f(a)} × 100`,`${f((b-a)/a*100,1)} %`,b>=a?"L'activité progresse ; à comparer à la croissance du marché.":"L'activité recule ; à comparer à l'évolution du marché."]],
-["Rétention, attrition, CPA","Attrition = perdus ÷ clients au début. Rétention = conservés ÷ clients au début. CPA = dépenses ÷ nouveaux clients.",[["Clients au début",120000],["Clients perdus",9600],["Nouveaux clients",15000],["Dépenses d'acquisition (MAD)",4500000]],(c,p,n,d)=>[`Attrition = ${f(p/c*100)} % ; rétention = ${f((c-p)/c*100)} % ; fin d'année = ${f(c-p+n)} clients`,`CPA = ${f(d/n)} MAD`,`Chaque nouveau client coûte ${f(d/n)} MAD ; ${f((c-p)/c*100)} % des clients restent fidèles.`]],
-["Panier moyen et conversion","Panier moyen = CA ÷ transactions. Conversion = commandes ÷ visites × 100. Exemple ajouté, hors cahier.",[["CA (MAD)",600000],["Commandes",1500],["Visites",50000]],(a,b,c)=>[`Panier = ${f(a)} ÷ ${f(b)} = ${f(a/b)} MAD`,`Conversion : ${f(b/c*100)} %`,`Sur 100 visites, ${f(b/c*100)} aboutissent à une commande de ${f(a/b)} MAD en moyenne.`]],
-["NPS","NPS = % promoteurs (9-10) − % détracteurs (0-6). Les passifs comptent dans le total des répondants seulement.",[["Promoteurs (9-10)",210],["Passifs (7-8)",170],["Détracteurs (0-6)",120]],(p,n,d)=>{const t=p+n+d,x=(p-d)/t*100;return[`${f(p/t*100,1)} % − ${f(d/t*100,1)} %`,`${x>0?'+':''}${f(x,1)}`,x>0?"Les promoteurs l'emportent sur les détracteurs.":x<0?"Les détracteurs l'emportent : la satisfaction est à traiter.":"Promoteurs et détracteurs s'équilibrent."]}],
-["ROMI","ROMI = (CA additionnel × taux de marge − coût) ÷ coût × 100.",[["Coût de l'action (MAD)",350000],["CA additionnel (MAD)",2000000],["Taux de marge (%)",25]],(c,a,m)=>{const g=a*m/100,r=(g-c)/c;return[`Marge = ${f(g)} MAD ; (${f(g)} − ${f(c)}) ÷ ${f(c)}`,`${f(r*100,1)} %`,r>0?`Chaque dirham investi a rapporté ${f(r)} dirham de marge nette ; la campagne est rentable.`:r<0?"La marge additionnelle ne couvre pas le coût : la campagne n'est pas rentable.":"La marge couvre juste le coût."]}],
-["CLV et LTV/CAC","CLV = Σ marge × r^(t−1) ÷ (1+i)^t − coût d'acquisition. LTV/CAC : seuil usuel 3.",[["Achats par an",5],["Panier (MAD)",400],["Marge (%)",30],["Rétention (%)",80],["Actualisation (%)",10],["Durée (ans, max 30)",3],["CAC (MAD)",500]],(n,p,m,r,i,t,c)=>{t=Math.max(0,Math.min(30,Math.round(t)));const g=n*p*m/100,v=[...Array(t)].map((_,k)=>g*(r/100)**k/(1+i/100)**(k+1)),s=v.reduce((a,b)=>a+b,0);return[`Marge annuelle ${f(g)} MAD ; simplifiée ${f(g*t)} ; actualisée ${v.slice(0,6).map(x=>f(x)).join(' + ')}${t>6?' + …':''} = ${f(s)} ; CLV nette ${f(s-c)} MAD`,`LTV/CAC = ${f(s/c)}`,s/c>=3?"Le ratio atteint le seuil usuel de 3 : l'acquisition est bien rentabilisée.":s>c?"Le client rapporte plus qu'il ne coûte, mais le ratio reste sous le seuil usuel de 3.":"Le client ne rembourse pas son coût d'acquisition."]}],
-["Score McKinsey","Σ (poids × note) sur chaque axe. Les poids de chaque axe doivent totaliser 1.",[["Attrait, poids 1",.3],["Attrait, note 1",4],["Attrait, poids 2",.4],["Attrait, note 2",5],["Attrait, poids 3",.3],["Attrait, note 3",2],["Atouts, poids 1",.4],["Atouts, note 1",3],["Atouts, poids 2",.3],["Atouts, note 2",4],["Atouts, poids 3",.3],["Atouts, note 3",2]],(...v)=>{const s=o=>v[o]*v[o+1]+v[o+2]*v[o+3]+v[o+4]*v[o+5],w=o=>Math.abs(v[o]+v[o+2]+v[o+4]-1)<.001,a=s(0),b=s(6);if(!w(0)||!w(6))return["Vérifiez les poids : leur somme doit être égale à 1 sur chaque axe.","Poids à corriger",""];const l=x=>x>=3.67?0:x>=2.33?1:2;return[`Attrait = ${f(a)} ; atouts = ${f(b)}`,[["Investir, croître","Investir sélectivement","Se renforcer ou se retirer"],["Investir sélectivement","Maintenir sélectivement","Récolter"],["Maintenir, rentabiliser","Rentabiliser","Désinvestir"]][l(a)][l(b)],"Seuils utilisés ici, le cahier n'en fixant pas : fort à partir de 3,67, faible sous 2,33 (échelle de 1 à 5 en trois tiers)."]}],
-["Écart sur un taux","Écart = taux réalisé − taux objectif, en points. Écart relatif = écart ÷ objectif, en %.",[["Objectif (%)",85],["Réalisé (%)",79]],(o,r)=>[`${f(r)} − ${f(o)} ; écart relatif = ${f((r-o)/o*100,1)} %`,`${f(r-o)} points`,r<o?"L'objectif n'est pas atteint : chercher la cause avant de recommander.":"L'objectif est atteint."]]];
+["Parts de marché","PDM = ventes de l'entreprise ÷ ventes du marché × 100. PMR = PDM ÷ PDM du 1er concurrent.",[["Marché total (MDH)",850],["Ventes de A (MDH)",170],["Ventes du 1er concurrent (MDH)",255]],(m,a,b)=>[ tt`PDM A = ${f(a)} ÷ ${f(m)} = ${f(a/m*100)} % ; PDM concurrent = ${f(b/m*100)} %`, tt`PMR = ${f(a/b)}`,a/b>1? tt`A est leader : elle vend ${f(a/b)} fois ce que vend son premier concurrent.`:a===b? tt("Les deux entreprises sont à égalité."): tt`A n'est pas leader : elle vend ${f(a/b*100,0)} % de ce que vend le leader.`]],
+["Classement BCG","Croissance du marché (seuil 10 %) et PMR (seuil 1).",[["Croissance du marché (%)",16],["Ventes (MDH)",10],["1er concurrent (MDH)",30]],(g,a,b)=>[ tt`PMR = ${f(a)} ÷ ${f(b)} = ${f(a/b)} ; croissance ${f(g)} %`,g>10?(a>b? tt("Vedette"): tt("Dilemme")):(a>b? tt("Vache à lait"): tt("Poids mort")),g>10?(a>b? tt("Investir pour garder la position."): tt("Investir pour percer ou abandonner.")):(a>b? tt("Rentabiliser et investir au minimum."): tt("Désinvestir."))]],
+["Taux de croissance","(Valeur N − valeur N−1) ÷ valeur N−1 × 100. Exemple ajouté, hors cahier.",[["Valeur N−1",200],["Valeur N",230]],(a,b)=>[`(${f(b)} − ${f(a)}) ÷ ${f(a)} × 100`,`${f((b-a)/a*100,1)} %`,b>=a? tt("L'activité progresse ; à comparer à la croissance du marché."): tt("L'activité recule ; à comparer à l'évolution du marché.")]],
+["Rétention, attrition, CPA","Attrition = perdus ÷ clients au début. Rétention = conservés ÷ clients au début. CPA = dépenses ÷ nouveaux clients.",[["Clients au début",120000],["Clients perdus",9600],["Nouveaux clients",15000],["Dépenses d'acquisition (MAD)",4500000]],(c,p,n,d)=>[ tt`Attrition = ${f(p/c*100)} % ; rétention = ${f((c-p)/c*100)} % ; fin d'année = ${f(c-p+n)} clients`, tt`CPA = ${f(d/n)} MAD`, tt`Chaque nouveau client coûte ${f(d/n)} MAD ; ${f((c-p)/c*100)} % des clients restent fidèles.`]],
+["Panier moyen et conversion","Panier moyen = CA ÷ transactions. Conversion = commandes ÷ visites × 100. Exemple ajouté, hors cahier.",[["CA (MAD)",600000],["Commandes",1500],["Visites",50000]],(a,b,c)=>[ tt`Panier = ${f(a)} ÷ ${f(b)} = ${f(a/b)} MAD`, tt`Conversion : ${f(b/c*100)} %`, tt`Sur 100 visites, ${f(b/c*100)} aboutissent à une commande de ${f(a/b)} MAD en moyenne.`]],
+["NPS","NPS = % promoteurs (9-10) − % détracteurs (0-6). Les passifs comptent dans le total des répondants seulement.",[["Promoteurs (9-10)",210],["Passifs (7-8)",170],["Détracteurs (0-6)",120]],(p,n,d)=>{const t=p+n+d,x=(p-d)/t*100;return[`${f(p/t*100,1)} % − ${f(d/t*100,1)} %`,`${x>0?'+':''}${f(x,1)}`,x>0? tt("Les promoteurs l'emportent sur les détracteurs."):x<0? tt("Les détracteurs l'emportent : la satisfaction est à traiter."): tt("Promoteurs et détracteurs s'équilibrent.")]}],
+["ROMI","ROMI = (CA additionnel × taux de marge − coût) ÷ coût × 100.",[["Coût de l'action (MAD)",350000],["CA additionnel (MAD)",2000000],["Taux de marge (%)",25]],(c,a,m)=>{const g=a*m/100,r=(g-c)/c;return[ tt`Marge = ${f(g)} MAD ; (${f(g)} − ${f(c)}) ÷ ${f(c)}`,`${f(r*100,1)} %`,r>0? tt`Chaque dirham investi a rapporté ${f(r)} dirham de marge nette ; la campagne est rentable.`:r<0? tt("La marge additionnelle ne couvre pas le coût : la campagne n'est pas rentable."): tt("La marge couvre juste le coût.")]}],
+["CLV et LTV/CAC","CLV = Σ marge × r^(t−1) ÷ (1+i)^t − coût d'acquisition. LTV/CAC : seuil usuel 3.",[["Achats par an",5],["Panier (MAD)",400],["Marge (%)",30],["Rétention (%)",80],["Actualisation (%)",10],["Durée (ans, max 30)",3],["CAC (MAD)",500]],(n,p,m,r,i,t,c)=>{t=Math.max(0,Math.min(30,Math.round(t)));const g=n*p*m/100,v=[...Array(t)].map((_,k)=>g*(r/100)**k/(1+i/100)**(k+1)),s=v.reduce((a,b)=>a+b,0);return[ tt`Marge annuelle ${f(g)} MAD ; simplifiée ${f(g*t)} ; actualisée ${v.slice(0,6).map(x=>f(x)).join(' + ')}${t>6?' + …':''} = ${f(s)} ; CLV nette ${f(s-c)} MAD`, tt`LTV/CAC = ${f(s/c)}`,s/c>=3? tt("Le ratio atteint le seuil usuel de 3 : l'acquisition est bien rentabilisée."):s>c? tt("Le client rapporte plus qu'il ne coûte, mais le ratio reste sous le seuil usuel de 3."): tt("Le client ne rembourse pas son coût d'acquisition.")]}],
+["Score McKinsey","Σ (poids × note) sur chaque axe. Les poids de chaque axe doivent totaliser 1.",[["Attrait, poids 1",.3],["Attrait, note 1",4],["Attrait, poids 2",.4],["Attrait, note 2",5],["Attrait, poids 3",.3],["Attrait, note 3",2],["Atouts, poids 1",.4],["Atouts, note 1",3],["Atouts, poids 2",.3],["Atouts, note 2",4],["Atouts, poids 3",.3],["Atouts, note 3",2]],(...v)=>{const s=o=>v[o]*v[o+1]+v[o+2]*v[o+3]+v[o+4]*v[o+5],w=o=>Math.abs(v[o]+v[o+2]+v[o+4]-1)<.001,a=s(0),b=s(6);if(!w(0)||!w(6))return[ tt("Vérifiez les poids : leur somme doit être égale à 1 sur chaque axe."), tt("Poids à corriger"),""];const l=x=>x>=3.67?0:x>=2.33?1:2;return[ tt`Attrait = ${f(a)} ; atouts = ${f(b)}`,[[ tt("Investir, croître"), tt("Investir sélectivement"), tt("Se renforcer ou se retirer")],[ tt("Investir sélectivement"), tt("Maintenir sélectivement"), tt("Récolter")],[ tt("Maintenir, rentabiliser"), tt("Rentabiliser"), tt("Désinvestir")]][l(a)][l(b)], tt("Seuils utilisés ici, le cahier n'en fixant pas : fort à partir de 3,67, faible sous 2,33 (échelle de 1 à 5 en trois tiers).")]}],
+["Écart sur un taux","Écart = taux réalisé − taux objectif, en points. Écart relatif = écart ÷ objectif, en %.",[["Objectif (%)",85],["Réalisé (%)",79]],(o,r)=>[ tt`${f(r)} − ${f(o)} ; écart relatif = ${f((r-o)/o*100,1)} %`, tt`${f(r-o)} points`,r<o? tt("L'objectif n'est pas atteint : chercher la cause avant de recommander."): tt("L'objectif est atteint.")]]];
 
 const Q=`L'article fondateur sur l'audit marketing (1977) est de :|Porter|*Kotler, Gregor et Rodgers|Ansoff|2.1
 L'audit marketing est généralement :|obligatoire|*volontaire|imposé par l'administration fiscale|2.2
@@ -294,26 +295,29 @@ Une recommandation « quick win » est :|*à fort impact et facile à mettre en 
 La partie du rapport la plus lue par la direction est :|les annexes|*la synthèse pour la direction|la méthodologie|7.5
 Le diagramme d'Ishikawa sert à :|*remonter du symptôme aux causes|calculer le ROMI|segmenter le marché|7.1`.split('\n').map(l=>{const p=l.split('|');return{q:p[0],o:p.slice(1,4).map(x=>x.replace('*','')),r:p.slice(1,4).findIndex(x=>x[0]==='*'),s:p[4]}});
 
-const $=i=>document.getElementById(i),svg=$('svg');let cur=0,step=0,on=false,tm,ci=0,vals=CA.map(c=>c[2].map(x=>x[1])),qi=0,an={};
+let fresh=false;
+// réduit un texte trop large pour son cadre
+const fit=()=>svg.querySelectorAll('.i').forEach(e=>{const b=e.querySelector(':scope>.bx');if(!b||b.tagName==='path')return;const w=b.getBBox().width-(b.tagName==='circle'?14:12);e.querySelectorAll(':scope>text').forEach(x=>{const q=x.getBBox();if(q.width>w&&q.x>b.getBBox().x-60){const k=w/q.width,cx=b.getBBox().x+b.getBBox().width/2,cy=q.y+q.height/2;x.setAttribute('transform',`translate(${cx} ${cy}) scale(${k}) translate(${-(q.x+q.width/2)} ${-cy})`)}})});
+const cases=()=>{};const $=i=>document.getElementById(i),svg=$('svg');let cur=0,step=0,on=false,tm,ci=0,vals=CA.map(c=>c[2].map(x=>x[1])),qi=0,an={};
 const pick=(s,n)=>{let v;for(const p of s.split(';')){const k=p.indexOf(':');if(+p.slice(0,k)<=n||v===undefined)v=p.slice(k+1)}return v};
 function show(n){const s=S[cur];step=Math.max(0,Math.min(n,s.k.length-1));
  svg.querySelectorAll('.i').forEach(e=>{const a=+e.dataset.s,z=e.dataset.e===''?99:+e.dataset.e;e.classList.toggle('on',a<=step&&step<z);e.classList.toggle('now',a===step&&step>0)});
  svg.querySelectorAll('.mv').forEach(e=>{const[x,y]=pick(e.dataset.m,step).split(',');e.style.transform=`translate(${x}px,${y}px)`});
  svg.querySelectorAll('.gw').forEach(e=>e.style.width=pick(e.dataset.w,step)+'px');
- $('cap').innerHTML=s.k[step];$('dots').innerHTML=s.k.map((_,i)=>`<button class="${i<=step?'d':''}" data-i="${i}" aria-label="Étape ${i+1}"><i></i></button>`).join('');
+ $('cap').innerHTML=tr(s.k[step]);$('dots').innerHTML=s.k.map((_,i)=>`<button class="${i<=step?'d':''}" data-i="${i}" aria-label="${tt`Étape ${i+1}`}"><i></i></button>`).join('');
  $('prev').disabled=!cur&&!step;}
 function scene(i,n=0){const pc=S[cur].c,first=!svg.childElementCount;cur=i;const s=S[i];svg.classList.add('snap');
  svg.innerHTML=`<defs><marker id="mw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${W}"/></marker><marker id="ma" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${A}"/></marker></defs>`+s.h();
- svg.setAttribute('aria-label',s.t);
+ svg.setAttribute('aria-label',tr(s.t));fit();
  svg.querySelectorAll('.mv').forEach(e=>{const[x,y]=pick(e.dataset.m,0).split(',');e.style.transform=`translate(${x}px,${y}px)`});svg.querySelectorAll('.gw').forEach(e=>e.style.width=pick(e.dataset.w,0)+'px');
  svg.getBoundingClientRect();svg.classList.remove('snap');show(n);
- $('chs').innerHTML=CH.map((t,k)=>`<button data-c="${k}" aria-current="${k===s.c}">${t}</button>`).join('');
- $('scs').innerHTML=S.map((x,k)=>x.c===s.c?`<button data-k="${k}" aria-current="${k===i}">${x.t}</button>`:'').join('');
- for(const id of['chs','scs']){const b=$(id).querySelector('[aria-current=true]');if(b)$(id).scrollLeft=b.offsetLeft-$(id).offsetLeft-20}
- if(first||pc!==s.c){const m=ME[s.c],u=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';$('memo').innerHTML=`<h2>${CH[s.c]}</h2><div><h3>À retenir</h3>${u(m[0])}</div><div class="trap"><h3>Pièges à l'examen</h3>${u(m[1])}</div><div><h3>${s.c?'Pour compléter':'Comment réviser'}</h3>${u(m[2])}</div>`}}
+ $('chs').innerHTML=CH.map((t,k)=>`<button data-c="${k}" aria-current="${k===s.c}">${tr(t)}</button>`).join('');
+ $('scs').innerHTML=S.map((x,k)=>x.c===s.c?`<button data-k="${k}" aria-current="${k===i}">${tr(x.t)}</button>`:'').join('');
+ for(const id of['chs','scs']){const b=$(id).querySelector('[aria-current=true]');if(b){const q=$(id).getBoundingClientRect(),z=b.getBoundingClientRect();$(id).scrollLeft+=LG==='ar'?z.right-q.right+20:z.left-q.left-20}}
+ if(first||pc!==s.c||fresh){const m=ME[s.c],u=a=>'<ul>'+a.map(x=>`<li>${tr(x)}</li>`).join('')+'</ul>';$('memo').innerHTML=`<h2>${tr(CH[s.c])}</h2><div><h3>${tt('À retenir')}</h3>${u(m[0])}</div><div class="trap"><h3>${tt("Pièges à l'examen")}</h3>${u(m[1])}</div><div><h3>${s.c?tt('Pour compléter'):tt('Comment réviser')}</h3>${u(m[2])}</div>`}}
 function fwd(){if(step<S[cur].k.length-1)show(step+1);else if(cur<S.length-1)scene(cur+1);else play(false)}
 function tick(){clearTimeout(tm);if(on)tm=setTimeout(()=>{fwd();tick()},(1800+$('cap').textContent.length*52)/$('spd').value)}
-function play(v){on=v;$('play').textContent=on?'Pause':'Lecture';if(on&&cur===0&&step===S[0].k.length-1)scene(0);tick()}
+function play(v){on=v;$('play').textContent=on?tt('Pause'):tt('Lecture');if(on&&cur===0&&step===S[0].k.length-1)scene(0);tick()}
 $('play').onclick=()=>play(!on);$('next').onclick=()=>{fwd();tick()};$('rep').onclick=()=>{scene(cur);play(true)};$('spd').onchange=tick;
 $('prev').onclick=()=>{if(step)show(step-1);else if(cur)scene(cur-1,S[cur-1].k.length-1);tick()};
 $('fs').onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():$('st').requestFullscreen?.();p?.catch?.(()=>{})};if(!document.fullscreenEnabled)$('fs').hidden=true;
@@ -322,18 +326,18 @@ $('chs').onclick=e=>{const b=e.target.closest('button');if(b){scene(S.findIndex(
 $('scs').onclick=e=>{const b=e.target.closest('button');if(b){scene(+b.dataset.k);play(true)}};
 addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName)||scrollY>500)return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '&&!/BUTTON|SUMMARY/.test(e.target.tagName)){e.preventDefault();$('play').click()}});
 
-function res(){const r=CA[ci][3](...vals[ci]);$('cr').innerHTML=`<p>${r[0]}</p><p><strong>${r[1]}</strong></p><p>${r[2]}</p>`}
-function calc(i){ci=i;$('cl').innerHTML=CA.map((c,k)=>`<button data-k="${k}" aria-current="${k===i}">${c[0]}</button>`).join('');$('cf').textContent=CA[i][1];
- $('ci').innerHTML=CA[i][2].map((x,k)=>`<label>${x[0]}<input id="c${i}-${k}" type="number" step="any" min="0" value="${vals[i][k]}"></label>`).join('');res()}
+function res(){const r=CA[ci][3](...vals[ci]);$('cr').innerHTML=[r[0],`<strong>${r[1]}</strong>`,r[2]].map(x=>`<p${LG==='ar'?` dir="${RE_AR.test(x)?'rtl':'ltr'}" style="text-align:right"`:''}>${x}</p>`).join('')}
+function calc(i){ci=i;$('cl').innerHTML=CA.map((c,k)=>`<button data-k="${k}" aria-current="${k===i}">${tr(c[0])}</button>`).join('');$('cf').textContent=tr(CA[i][1]);
+ $('ci').innerHTML=CA[i][2].map((x,k)=>`<label>${tr(x[0])}<input id="c${i}-${k}" type="number" step="any" min="0" value="${vals[i][k]}"></label>`).join('');res()}
 $('cl').onclick=e=>{const b=e.target.closest('button');if(b)calc(+b.dataset.k)};
 $('ci').oninput=e=>{vals[ci][+e.target.id.split('-')[1]]=+e.target.value;res()};
 
 function quiz(){const x=Q[qi],a=an[qi],d=a!==undefined,n=Object.keys(an).length,g=Object.entries(an).filter(([k,v])=>Q[k].r===v).length;
- $('qn').textContent=`Question ${qi+1} sur 40`;$('qq').textContent=x.q;
- $('qo').innerHTML=[0,1,2].map(k=>`<button data-k="${k}" ${d?'disabled':''} class="${d?(k===x.r?'ok':k===a?'ko':''):''}">${x.o[k]}</button>`).join('');
- $('qf').textContent=d?(a===x.r?"Exact.":`La bonne réponse : ${x.o[x.r]}.`)+(n===40?` QCM terminé : ${g} sur 40.`:''):'';
- $('qv').hidden=!d;$('qs').textContent=`${g} / ${n}`;$('ql').textContent=n?`bonnes réponses, ${40-n} questions restantes`:'Choisissez une réponse pour commencer';
- $('qm').innerHTML=Q.map((y,k)=>`<button data-k="${k}" aria-label="Question ${k+1}" aria-current="${k===qi}" class="${an[k]===undefined?'':an[k]===y.r?'ok':'ko'}">${k+1}</button>`).join('');
+ $('qn').textContent=tt`Question ${qi+1} sur 40`;$('qq').textContent=tr(x.q);
+ $('qo').innerHTML=[0,1,2].map(k=>`<button data-k="${k}" ${d?'disabled':''} class="${d?(k===x.r?'ok':k===a?'ko':''):''}">${tr(x.o[k])}</button>`).join('');
+ $('qf').textContent=d?(a===x.r?tt("Exact."):tt`La bonne réponse : ${tr(x.o[x.r])}.`)+(n===40?' '+tt`QCM terminé : ${g} sur 40.`:''):'';
+ $('qv').hidden=!d;$('qs').textContent=`${g} / ${n}`;$('ql').textContent=n?tt`bonnes réponses, ${40-n} questions restantes`:tt('Choisissez une réponse pour commencer');
+ $('qm').innerHTML=Q.map((y,k)=>`<button data-k="${k}" aria-label="${tt`Question ${k+1}`}" aria-current="${k===qi}" class="${an[k]===undefined?'':an[k]===y.r?'ok':'ko'}">${k+1}</button>`).join('');
  $('qr').hidden=g===n}
 $('qo').onclick=e=>{const b=e.target.closest('button');if(b&&an[qi]===undefined){an[qi]=+b.dataset.k;quiz()}};
 $('qx').onclick=()=>{for(let k=1;k<=40;k++){const j=(qi+k)%40;if(an[j]===undefined||k===40){qi=k===40?(qi+1)%40:j;break}}quiz()};
@@ -342,71 +346,20 @@ $('qr').onclick=()=>{const w=Object.keys(an).filter(k=>an[k]!==Q[k].r);w.forEach
 $('q0').onclick=()=>{an={};qi=0;quiz()};
 $('qv').onclick=()=>{scene(S.findIndex(s=>s.i===Q[qi].s));scrollTo({top:0,behavior:'smooth'});play(true)};
 
+const STAT=[...document.querySelectorAll('.top nav a,.side h1,.side p,.ctl button:not(#play),#spd option,section:not(#cas-corriges):not(#questions) .in>h2,section .in>h2,#questions h2,#questions h2+p,section .in>p,.quiz .btn,.foot p,#comprehension summary,#comprehension li')].map(e=>[e,e.innerHTML.trim()]);
+const DOC=document.title;
+function lang(l){LG=l;const h=document.documentElement;h.lang=l;h.dir=l==='ar'?'rtl':'ltr';document.title=tr(DOC);try{localStorage.setItem('nbprof_lang',l)}catch(e){}
+ document.querySelectorAll('.lang-btn').forEach(b=>{const a=b.dataset.lang===l;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a)});
+ STAT.forEach(([e,x])=>e.innerHTML=tr(x));$('play').textContent=on?tt('Pause'):tt('Lecture');$('spd').setAttribute('aria-label',tt('Vitesse'));
+ cases();fresh=true;scene(cur,step);fresh=false;calc(ci);quiz();tick()}
+function setLang(l){if(l==='fr'||window.NBP_I18N)return lang(l);
+ const j=document.createElement('script');j.src='amso-m231-i18n.js';j.onload=()=>lang(l);j.onerror=()=>j.remove();document.head.appendChild(j)}
+document.querySelectorAll('.lang-btn').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 const start=d=>{d=d||{};if(d.vals)vals=d.vals;an=d.an||{};qi=d.qi||0;scene(d.cur||0,d.step??5);calc(d.ci||0);quiz()};
-start();
+start();cases();
+let L0='';try{L0=new URLSearchParams(location.search).get('lang')||localStorage.getItem('nbprof_lang')||''}catch(e){}
+if(L0==='ar'||L0==='en')setLang(L0);
 }
-</script><footer class="foot"><p>© 2026 NBProf · Master AMSO · Document pédagogique non officiel</p><p><a href="confidentialite.html">Politique de confidentialité</a> · <a href="amso2026.html">← Retour à AMSO 2026</a></p></footer>
-<script>
-function googleTranslateElementInit(){
-  new google.translate.TranslateElement({pageLanguage:'fr',includedLanguages:'fr,ar,en',autoDisplay:false},'google_translate_element');
-}
-(function(){
-  function getCookieLang(){
-    var m=document.cookie.match(/(?:^|;\s*)googtrans=\/fr\/(ar|en)(?:;|$)/);
-    return m?m[1]:'fr';
-  }
-  function setGoogCookie(lang){
-    var h=location.hostname;
-    if(lang==='fr'){
-      document.cookie='googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      if(h)document.cookie='googtrans=;path=/;domain=.'+h+';expires=Thu, 01 Jan 1970 00:00:00 GMT';
-    }else{
-      var v='/fr/'+lang;
-      document.cookie='googtrans='+v+';path=/';
-      if(h)document.cookie='googtrans='+v+';path=/;domain=.'+h;
-    }
-  }
-  function markBtn(lang){
-    document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===lang);});
-    document.documentElement.setAttribute('dir',lang==='ar'?'rtl':'ltr');
-  }
-  function triggerCombo(lang,tries){
-    var sel=document.querySelector('.goog-te-combo');
-    if(sel){
-      sel.value=lang==='fr'?'':lang;
-      sel.dispatchEvent(new Event('change'));
-      return;
-    }
-    if(tries>0)setTimeout(function(){triggerCombo(lang,tries-1);},200);
-  }
-  window.setPageLang=function(lang){
-    setGoogCookie(lang);
-    markBtn(lang);
-    if(lang==='fr'){
-      var sel=document.querySelector('.goog-te-combo');
-      if(sel){sel.value='';sel.dispatchEvent(new Event('change'));}
-      location.reload();
-      return;
-    }
-    if(!document.getElementById('nbp-gt-script')){
-      var s=document.createElement('script');
-      s.id='nbp-gt-script';
-      s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-      s.async=true;
-      document.head.appendChild(s);
-    }
-    triggerCombo(lang,30);
-  };
-  var initLang=getCookieLang();
-  markBtn(initLang);
-  if(initLang!=='fr'){
-    var s=document.createElement('script');
-    s.id='nbp-gt-script';
-    s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-    s.async=true;
-    document.head.appendChild(s);
-  }
-})();
 </script>
 <!-- Cloudflare Web Analytics — nbprof.com -->
 <script data-cf-beacon='{"token":"ecf82d9260a34bfc8a6fc1cbc861f541"}' src="https://static.cloudflareinsights.com/beacon.min.js" type="module"></script>
